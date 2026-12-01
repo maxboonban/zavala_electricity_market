@@ -1,0 +1,1769 @@
+{
+  "args": {
+    "experiments": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I7",
+      "I9"
+    ],
+    "i9_eps": [
+      0.3
+    ],
+    "scenarios": 60,
+    "eps": 0.3,
+    "beta": 0.95,
+    "seed": 2025,
+    "solver": "GUROBI",
+    "hour_of_day": 18,
+    "season": "summer",
+    "num_solar": 6,
+    "num_wind": 6,
+    "num_thermal": 6,
+    "ad_sizes": [
+      0,
+      1,
+      3,
+      5,
+      10,
+      20,
+      40,
+      60
+    ],
+    "uplift_sizes": [
+      0,
+      3,
+      10,
+      60
+    ],
+    "random_draws": 2,
+    "uplift_random_draws": 1,
+    "greedy_steps": 4,
+    "eps_sweep": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "beta_sweep": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "payout_mult": 10.0,
+    "tol_rel": 1e-07,
+    "with_e1": false,
+    "out": "outputs/results",
+    "tag": "incomplete_9862318_preflight"
+  },
+  "results": {
+    "I0": {
+      "tails": {
+        "n_plus": 3,
+        "n_zero": 0,
+        "n_minus": 57,
+        "level": -21829223.558441017,
+        "gap_above": 309625.7367403917,
+        "gap_below": 156455.84527130798,
+        "gamma_positive": 3,
+        "T0": []
+      },
+      "Delta_energy_only": 43180.66714031994,
+      "U_energy_only": 9468.0299155584,
+      "U_complete": -6.63832815916976e-06,
+      "Delta_complete": -3.4049153327941895e-06,
+      "Delta_agent_PRS": -1.6652047634124756e-06,
+      "Delta_agent_PRS_nonconst": -1.6652047634124756e-06,
+      "n_agent_PRS_nonconst": 14,
+      "eq110": 7.450580596923828e-09,
+      "dual_consistency": 3.725290298461914e-09,
+      "scale": 24920751.06949934,
+      "tol": 2.492075106949934,
+      "regret_energy_only": [
+        783.9081800392914,
+        708.3807790331684,
+        454.7490931094526,
+        454.366719018426,
+        492.2039833575204,
+        482.3929937391381,
+        2206.1575514739197,
+        926.5820711306624,
+        865.5671785015074,
+        676.9949013724436,
+        720.051685842288,
+        453.80308518832317,
+        -8.706473448335917e-13,
+        1.2043316995169889e-12,
+        -5.675246939063072e-10,
+        -9.731593308970332e-11,
+        242.87169376784777,
+        -2.1827872842550278e-11,
+        -1.4901161193847656e-08
+      ],
+      "misalign_energy_only": [
+        3512.466028707743,
+        3173.9429650821066,
+        2422.688780997607,
+        2090.2735264492694,
+        2109.6609849557385,
+        2131.9324867615937,
+        10236.056908085575,
+        4150.054351255316,
+        3343.8406942302154,
+        5048.386560865978,
+        2460.2788463945135,
+        2258.2133127767356,
+        0.0,
+        -1.0097419586828951e-28,
+        -2.9103830456733704e-11,
+        5.002220859751105e-12,
+        242.87169376785744,
+        7.275957614183426e-12,
+        -7.450580596923828e-09
+      ],
+      "g_energy_only": [
+        -2728.5578486684517,
+        -2465.562186048938,
+        -1967.9396878881553,
+        -1635.9068074308434,
+        -1617.457001598219,
+        -1649.5394930224556,
+        -8029.899356611655,
+        -3223.472280124659,
+        -2478.273515728708,
+        -4371.391659493536,
+        -1740.2271605522255,
+        -1804.4102275884125,
+        -8.706473448335917e-13,
+        1.2043316995169889e-12,
+        -5.384208634495735e-10,
+        -1.0277290130034089e-10,
+        -9.777068044058979e-12,
+        -3.637978807091713e-11,
+        -7.450580596923828e-09
+      ],
+      "labels": [
+        "solar#0",
+        "solar#1",
+        "solar#2",
+        "solar#3",
+        "solar#4",
+        "solar#5",
+        "wind#6",
+        "wind#7",
+        "wind#8",
+        "wind#9",
+        "wind#10",
+        "wind#11",
+        "BIT (Bituminous Coal)#12",
+        "NG (Natural Gas)#13",
+        "NUC (Nuclear)#14",
+        "NG (Natural Gas)#15",
+        "NG (Natural Gas)#16",
+        "NUC (Nuclear)#17",
+        "LOAD#0"
+      ],
+      "misaligned_but_zero_regret": []
+    },
+    "I1": {
+      "sizes": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        20,
+        40,
+        60
+      ],
+      "uplift_sizes": [
+        0,
+        3,
+        10,
+        60
+      ],
+      "cover_size": 3,
+      "curves": {
+        "tail_first": [
+          {
+            "m": 0,
+            "Delta": 43180.66713996604,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 9468.029906537035
+          },
+          {
+            "m": 1,
+            "Delta": 27555.406398825347,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 3,
+            "Delta": -2.0489096641540527e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -7.3796674655568495e-06
+          },
+          {
+            "m": 5,
+            "Delta": -1.5981495380401611e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 10,
+            "Delta": -2.4028122425079346e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -8.215522257160046e-06
+          },
+          {
+            "m": 20,
+            "Delta": -3.602355718612671e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 40,
+            "Delta": -1.9073486328125e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 60,
+            "Delta": -2.7082860469818115e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -6.638764716626611e-06
+          }
+        ],
+        "tail_first_mzero": 3,
+        "cover_first": [
+          {
+            "m": 0,
+            "Delta": 43180.66713996604,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 9468.029906537035
+          },
+          {
+            "m": 1,
+            "Delta": 33411.36721492559,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 3,
+            "Delta": -2.246350049972534e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -7.889770301972021e-06
+          },
+          {
+            "m": 5,
+            "Delta": -2.164393663406372e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 10,
+            "Delta": -2.4400651454925537e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -8.403545677992952e-06
+          },
+          {
+            "m": 20,
+            "Delta": -1.560896635055542e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 40,
+            "Delta": -2.808868885040283e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 60,
+            "Delta": -3.0212104320526123e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -6.642344487772789e-06
+          }
+        ],
+        "cover_first_mzero": 3,
+        "nontail_first": [
+          {
+            "m": 0,
+            "Delta": 43180.66713996604,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 9468.029906537035
+          },
+          {
+            "m": 1,
+            "Delta": 43157.87333030626,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 3,
+            "Delta": 41320.192508969456,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 8887.216508313315
+          },
+          {
+            "m": 5,
+            "Delta": 41297.73167062178,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 10,
+            "Delta": 40439.804378610104,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 8481.455934565543
+          },
+          {
+            "m": 20,
+            "Delta": 39827.79800656065,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 40,
+            "Delta": 36493.00090382621,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 60,
+            "Delta": -3.468245267868042e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -6.637193109781947e-06
+          }
+        ],
+        "nontail_first_mzero": 60,
+        "random0": [
+          {
+            "m": 0,
+            "Delta": 43180.66713996604,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 9468.029906537035
+          },
+          {
+            "m": 1,
+            "Delta": 43180.66713893041,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 3,
+            "Delta": 43005.323005821556,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 9370.521135222923
+          },
+          {
+            "m": 5,
+            "Delta": 27457.190800968558,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 10,
+            "Delta": 27457.190801154822,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 6296.274739981396
+          },
+          {
+            "m": 20,
+            "Delta": 27000.237753298134,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 40,
+            "Delta": 24824.531262256205,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 60,
+            "Delta": -3.3527612686157227e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": -7.778412509651389e-06
+          }
+        ],
+        "random0_mzero": 60,
+        "random1": [
+          {
+            "m": 0,
+            "Delta": 43180.66713996604,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 1,
+            "Delta": 43000.022928934544,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 3,
+            "Delta": 42970.82777071372,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 5,
+            "Delta": 42939.81889374927,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 10,
+            "Delta": 42802.71153297275,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 20,
+            "Delta": 42777.97208947316,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 40,
+            "Delta": 27633.738623712212,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 60,
+            "Delta": -5.323439836502075e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random1_mzero": 60
+      }
+    },
+    "I2": {
+      "per_agent": [
+        {
+          "label": "solar#0",
+          "c": -12478.566385519553,
+          "n_viol": 113,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#1",
+          "c": -11275.904092802506,
+          "n_viol": 113,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#2",
+          "c": -9020.251623592616,
+          "n_viol": 113,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#3",
+          "c": -9225.872846263015,
+          "n_viol": 117,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#4",
+          "c": -7337.486418565823,
+          "n_viol": 104,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#5",
+          "c": -7572.147360485617,
+          "n_viol": 114,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#6",
+          "c": -44238.230383839924,
+          "n_viol": 140,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#7",
+          "c": -17750.29612030671,
+          "n_viol": 141,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#8",
+          "c": -15462.220513861808,
+          "n_viol": 102,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#9",
+          "c": -27392.660870361804,
+          "n_viol": 112,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#10",
+          "c": -10438.340720823753,
+          "n_viol": 116,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#11",
+          "c": -10032.309999630334,
+          "n_viol": 122,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "BIT (Bituminous Coal)#12",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NG (Natural Gas)#13",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NUC (Nuclear)#14",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NG (Natural Gas)#15",
+          "c": -2.5920599000528455e-11,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NG (Natural Gas)#16",
+          "c": -809.5723125595259,
+          "n_viol": 87,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "NUC (Nuclear)#17",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "LOAD#0",
+          "c": 191241.28385106847,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        }
+      ],
+      "sum_c": 8207.42420245544,
+      "pairs_per_agent": 171,
+      "Delta_tail_cert": -1.3932585716247559e-06,
+      "violation_edges": 168,
+      "violation_pairs": 171,
+      "koenig_cover": 3,
+      "cover_tail": 3,
+      "cover_nontail": 0,
+      "cover_cond_b": true,
+      "Delta_cover": -2.246350049972534e-06,
+      "closed_form_agree": 40,
+      "closed_form_tested": 40
+    },
+    "I3": {
+      "rows": [
+        {
+          "set": "energy_only",
+          "J": 0,
+          "rank": 0,
+          "Delta": 43180.66714031994,
+          "Delta_rel": 0.0017327193317688177,
+          "gap_rung": "closed-form",
+          "clearing_residual": 0.0,
+          "misalign_by_tech": {
+            "solar": 15440.96477295406,
+            "wind": 27496.830673608332,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 242.87169376786244,
+            "NUC (Nuclear)": -2.1827872842550278e-11,
+            "LOAD": -7.450580596923828e-09
+          },
+          "U": 9468.0299155584,
+          "regret_by_tech": {
+            "solar": 3376.001748296997,
+            "wind": 5849.156473509144,
+            "BIT (Bituminous Coal)": -8.706473448335917e-13,
+            "NG (Natural Gas)": 242.87169376775165,
+            "NUC (Nuclear)": -5.893525667488575e-10,
+            "LOAD": -1.4901161193847656e-08
+          },
+          "g_by_tech": {
+            "solar": -12064.963024657063,
+            "wind": -21647.674200099194,
+            "BIT (Bituminous Coal)": -8.706473448335917e-13,
+            "NG (Natural Gas)": -1.1134563764488288e-10,
+            "NUC (Nuclear)": -5.748006515204906e-10,
+            "LOAD": -7.450580596923828e-09
+          },
+          "n_agents_regret": 13,
+          "bound_active": 0,
+          "inaccurate": 0,
+          "da_shift_max": 1765.1311958163037,
+          "share_closed": 0.0
+        },
+        {
+          "set": "tail_cert",
+          "J": 2,
+          "rank": 2,
+          "Delta": -1.3932585716247559e-06,
+          "Delta_rel": -5.59075674621209e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 8.940696716308594e-07,
+          "misalign_by_tech": {
+            "solar": 1.0913936421275139e-11,
+            "wind": -3.637978807091713e-12,
+            "BIT (Bituminous Coal)": 5.960464477539063e-08,
+            "NG (Natural Gas)": 1.1920928955078125e-07,
+            "NUC (Nuclear)": 2.980232238769531e-07,
+            "LOAD": -9.313225746154785e-10
+          },
+          "U": -7.15335499990033e-06,
+          "regret_by_tech": {
+            "solar": -2.1560808818321675e-06,
+            "wind": -2.310932359250728e-06,
+            "BIT (Bituminous Coal)": -1.0463409125804901e-06,
+            "NG (Natural Gas)": -5.872570909559727e-07,
+            "NUC (Nuclear)": -6.764894351363182e-07,
+            "LOAD": -3.762543201446533e-07
+          },
+          "g_by_tech": {
+            "solar": -2.156366463168524e-06,
+            "wind": -2.3111315385904163e-06,
+            "BIT (Bituminous Coal)": -4.651956260204315e-07,
+            "NG (Natural Gas)": -1.0169059900514791e-06,
+            "NUC (Nuclear)": -6.916161510162055e-07,
+            "LOAD": -3.427267074584961e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 826.4201085674807,
+          "share_closed": 1.0000000000322657
+        },
+        {
+          "set": "tilt",
+          "J": 2,
+          "rank": 2,
+          "Delta": -1.3932585716247559e-06,
+          "Delta_rel": -5.59075674621209e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 8.940696716308594e-07,
+          "misalign_by_tech": {
+            "solar": 1.0913936421275139e-11,
+            "wind": -3.637978807091713e-12,
+            "BIT (Bituminous Coal)": 5.960464477539063e-08,
+            "NG (Natural Gas)": 1.1920928955078125e-07,
+            "NUC (Nuclear)": 2.980232238769531e-07,
+            "LOAD": -9.313225746154785e-10
+          },
+          "U": -7.15335499990033e-06,
+          "regret_by_tech": {
+            "solar": -2.1560808818321675e-06,
+            "wind": -2.310932359250728e-06,
+            "BIT (Bituminous Coal)": -1.0463409125804901e-06,
+            "NG (Natural Gas)": -5.872570909559727e-07,
+            "NUC (Nuclear)": -6.764894351363182e-07,
+            "LOAD": -3.762543201446533e-07
+          },
+          "g_by_tech": {
+            "solar": -2.156366463168524e-06,
+            "wind": -2.3111315385904163e-06,
+            "BIT (Bituminous Coal)": -4.651956260204315e-07,
+            "NG (Natural Gas)": -1.0169059900514791e-06,
+            "NUC (Nuclear)": -6.916161510162055e-07,
+            "LOAD": -3.427267074584961e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 826.4201085674807,
+          "share_closed": 1.0000000000322657
+        },
+        {
+          "set": "iso_ladder",
+          "J": 7,
+          "rank": 7,
+          "Delta": 3682.4499405510724,
+          "Delta_rel": 0.00014776641082290835,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.516674041748047e-06,
+          "misalign_by_tech": {
+            "solar": 2930.8854004751774,
+            "wind": 751.5645450931042,
+            "BIT (Bituminous Coal)": 5.960464477539063e-08,
+            "NG (Natural Gas)": 1.1920928955078125e-07,
+            "NUC (Nuclear)": 1.7881393432617188e-07,
+            "LOAD": -3.725290298461914e-09
+          },
+          "U": 3.1606799175497144,
+          "regret_by_tech": {
+            "solar": 3.1606858339946484,
+            "wind": -2.4556502467021346e-06,
+            "BIT (Bituminous Coal)": -9.685754776000977e-07,
+            "NG (Natural Gas)": -8.791685104370117e-07,
+            "NUC (Nuclear)": -1.1771917343139648e-06,
+            "LOAD": -4.3585896492004395e-07
+          },
+          "g_by_tech": {
+            "solar": -2927.7247146469363,
+            "wind": -751.5645475546444,
+            "BIT (Bituminous Coal)": -4.76837158203125e-07,
+            "NG (Natural Gas)": -1.1747069587878893e-06,
+            "NUC (Nuclear)": -9.38998709898442e-07,
+            "LOAD": -4.209578037261963e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 835.0011340692186,
+          "share_closed": 0.9147199387034809
+        },
+        {
+          "set": "iso_options",
+          "J": 7,
+          "rank": 7,
+          "Delta": 0.00012693926692008972,
+          "Delta_rel": 5.093717543507405e-12,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.7881393432617188e-06,
+          "misalign_by_tech": {
+            "solar": -4.656612873077393e-10,
+            "wind": 2.3283064365386963e-10,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": -2.3283064365386963e-10,
+            "NUC (Nuclear)": 2.3283064365386963e-10,
+            "LOAD": -1.1641532182693481e-10
+          },
+          "U": -7.176597137004137e-06,
+          "regret_by_tech": {
+            "solar": -2.1873856894671917e-06,
+            "wind": -2.058513928204775e-06,
+            "BIT (Bituminous Coal)": -4.6228524297475815e-07,
+            "NG (Natural Gas)": -1.2200325727462769e-06,
+            "NUC (Nuclear)": -8.050701580941677e-07,
+            "LOAD": -4.4330954551696777e-07
+          },
+          "g_by_tech": {
+            "solar": -2.1857031242689118e-06,
+            "wind": -2.0573461370076984e-06,
+            "BIT (Bituminous Coal)": -4.6193599700927734e-07,
+            "NG (Natural Gas)": -1.2194104423694323e-06,
+            "NUC (Nuclear)": -8.048882591538131e-07,
+            "LOAD": -4.507601261138916e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 127.4710582976054,
+          "share_closed": 0.9999999970602754
+        },
+        {
+          "set": "iso_all",
+          "J": 14,
+          "rank": 12,
+          "Delta": -1.3343989849090576e-05,
+          "Delta_rel": -5.354569696505804e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.0265579223632812e-06,
+          "misalign_by_tech": {
+            "solar": 2.3283064365386963e-10,
+            "wind": -9.313225746154785e-10,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": -4.656612873077393e-10,
+            "NUC (Nuclear)": -4.656612873077393e-10,
+            "LOAD": 0.0
+          },
+          "U": -6.195739842951298e-06,
+          "regret_by_tech": {
+            "solar": -1.7702113837003708e-06,
+            "wind": -1.715437974780798e-06,
+            "BIT (Bituminous Coal)": -4.1705789044499397e-07,
+            "NG (Natural Gas)": -1.1002994142472744e-06,
+            "NUC (Nuclear)": -7.755006663501263e-07,
+            "LOAD": -4.172325134277344e-07
+          },
+          "g_by_tech": {
+            "solar": -1.7684706108411774e-06,
+            "wind": -1.7146194295492023e-06,
+            "BIT (Bituminous Coal)": -4.172325134277344e-07,
+            "NG (Natural Gas)": -1.100201152818651e-06,
+            "NUC (Nuclear)": -7.750859367661178e-07,
+            "LOAD": -4.209578037261963e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 825.8129206819942,
+          "share_closed": 1.000000000309027
+        },
+        {
+          "set": "price_swap",
+          "J": 2,
+          "rank": 2,
+          "Delta": 17418.42579541728,
+          "Delta_rel": 0.0006989526819171914,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.2649765014648438e-06,
+          "misalign_by_tech": {
+            "solar": 5748.76220402593,
+            "wind": 11669.663592942117,
+            "BIT (Bituminous Coal)": -5.960464477539063e-08,
+            "NG (Natural Gas)": -1.1920928955078125e-07,
+            "NUC (Nuclear)": 1.1920928955078125e-07,
+            "LOAD": -5.587935447692871e-09
+          },
+          "U": 39.78708999828086,
+          "regret_by_tech": {
+            "solar": 11.273623659450095,
+            "wind": 28.513468782621203,
+            "BIT (Bituminous Coal)": -7.748603820800781e-07,
+            "NG (Natural Gas)": -1.5348196029663086e-06,
+            "NUC (Nuclear)": 2.2351741790771484e-07,
+            "LOAD": -3.5762786865234375e-07
+          },
+          "g_by_tech": {
+            "solar": -5737.488580356241,
+            "wind": -11641.15012414852,
+            "BIT (Bituminous Coal)": -3.5762786865234375e-07,
+            "NG (Natural Gas)": -1.0703988304309557e-06,
+            "NUC (Nuclear)": -6.558766472153366e-07,
+            "LOAD": -3.6135315895080566e-07
+          },
+          "n_agents_regret": 6,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 857.3953822743754,
+          "share_closed": 0.5966151764442559
+        },
+        {
+          "set": "price_options",
+          "J": 5,
+          "rank": 4,
+          "Delta": 17418.425795119256,
+          "Delta_rel": 0.0006989526819052326,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.2649765014648438e-06,
+          "misalign_by_tech": {
+            "solar": 5748.762204025712,
+            "wind": 11669.66359294171,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 1.7881393432617188e-07,
+            "NUC (Nuclear)": 5.960464477539063e-08,
+            "LOAD": 9.313225746154785e-10
+          },
+          "U": 39.78709049838653,
+          "regret_by_tech": {
+            "solar": 11.273624346838915,
+            "wind": 28.51346967194695,
+            "BIT (Bituminous Coal)": -9.5367431640625e-07,
+            "NG (Natural Gas)": -1.1175870895385742e-06,
+            "NUC (Nuclear)": -1.0058283805847168e-06,
+            "LOAD": -4.4330954551696777e-07
+          },
+          "g_by_tech": {
+            "solar": -5737.488579685689,
+            "wind": -11641.150123276802,
+            "BIT (Bituminous Coal)": -4.470348358154297e-07,
+            "NG (Natural Gas)": -1.4578290214709948e-06,
+            "NUC (Nuclear)": -8.868446457199752e-07,
+            "LOAD": -4.246830940246582e-07
+          },
+          "n_agents_regret": 6,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 933.3304011254985,
+          "share_closed": 0.5966151764511576
+        },
+        {
+          "set": "weather_index",
+          "J": 22,
+          "rank": 18,
+          "Delta": 8.828938007354736e-07,
+          "Delta_rel": 3.542805745594292e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.9669532775878906e-06,
+          "misalign_by_tech": {
+            "solar": 1.4551915228366852e-11,
+            "wind": 2.9103830456733704e-11,
+            "BIT (Bituminous Coal)": -1.4551915228366852e-11,
+            "NG (Natural Gas)": -5.820766091346741e-11,
+            "NUC (Nuclear)": -5.820766091346741e-11,
+            "LOAD": 3.725290298461914e-09
+          },
+          "U": -7.467124305549078e-06,
+          "regret_by_tech": {
+            "solar": -2.4528380890842527e-06,
+            "wind": -2.4434993974864483e-06,
+            "BIT (Bituminous Coal)": -4.952580638928339e-07,
+            "NG (Natural Gas)": -1.0474723239894956e-06,
+            "NUC (Nuclear)": -6.331756594590843e-07,
+            "LOAD": -3.948807716369629e-07
+          },
+          "g_by_tech": {
+            "solar": -2.4539240257581696e-06,
+            "wind": -2.4447763280477375e-06,
+            "BIT (Bituminous Coal)": -4.954636096954346e-07,
+            "NG (Natural Gas)": -1.0480470886401842e-06,
+            "NUC (Nuclear)": -6.335249054245651e-07,
+            "LOAD": -3.91155481338501e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 926.6520450997992,
+          "share_closed": 0.9999999999795535
+        },
+        {
+          "set": "load_index",
+          "J": 8,
+          "rank": 7,
+          "Delta": 4.3213367462158203e-07,
+          "Delta_rel": 1.7340315041727336e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.5762786865234375e-07,
+          "misalign_by_tech": {
+            "solar": -3.4924596548080444e-10,
+            "wind": 0.0,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 0.0,
+            "NUC (Nuclear)": -3.4924596548080444e-10,
+            "LOAD": 1.862645149230957e-09
+          },
+          "U": -7.534719770774245e-06,
+          "regret_by_tech": {
+            "solar": -2.4065084289759398e-06,
+            "wind": -2.4389883037656546e-06,
+            "BIT (Bituminous Coal)": -3.9458973333239555e-07,
+            "NG (Natural Gas)": -1.162639819085598e-06,
+            "NUC (Nuclear)": -7.110356818884611e-07,
+            "LOAD": -4.209578037261963e-07
+          },
+          "g_by_tech": {
+            "solar": -2.4092205421766266e-06,
+            "wind": -2.4410510377492756e-06,
+            "BIT (Bituminous Coal)": -3.948807716369629e-07,
+            "NG (Natural Gas)": -1.1635310878925035e-06,
+            "NUC (Nuclear)": -7.117560016922653e-07,
+            "LOAD": -4.1350722312927246e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 893.5114423738779,
+          "share_closed": 0.9999999999899924
+        },
+        {
+          "set": "exchange_all",
+          "J": 33,
+          "rank": 27,
+          "Delta": 1.210719347000122e-06,
+          "Delta_rel": 4.858277921173608e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.291534423828125e-06,
+          "misalign_by_tech": {
+            "solar": -4.656612873077393e-10,
+            "wind": 2.3283064365386963e-10,
+            "BIT (Bituminous Coal)": -2.3283064365386963e-10,
+            "NG (Natural Gas)": 4.656612873077393e-10,
+            "NUC (Nuclear)": 0.0,
+            "LOAD": -5.820766091346741e-11
+          },
+          "U": -5.873269401490688e-06,
+          "regret_by_tech": {
+            "solar": -2.3593311198055744e-06,
+            "wind": -1.7416314221918583e-06,
+            "BIT (Bituminous Coal)": -2.9586954042315483e-07,
+            "NG (Natural Gas)": -7.383641786873341e-07,
+            "NUC (Nuclear)": -5.667097866535187e-07,
+            "LOAD": -1.7136335372924805e-07
+          },
+          "g_by_tech": {
+            "solar": -2.3645170585950837e-06,
+            "wind": -1.7444217519368976e-06,
+            "BIT (Bituminous Coal)": -2.980232238769531e-07,
+            "NG (Natural Gas)": -7.425732841663073e-07,
+            "NUC (Nuclear)": -5.664696800522506e-07,
+            "LOAD": -1.5273690223693848e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 996.0134918785275,
+          "share_closed": 0.9999999999719615
+        },
+        {
+          "set": "tech_PRS",
+          "J": 5,
+          "rank": 5,
+          "Delta": 4.936009645462036e-06,
+          "Delta_rel": 1.9806825370938554e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.3709068298339844e-06,
+          "misalign_by_tech": {
+            "solar": 2.3283064365386963e-10,
+            "wind": -4.656612873077393e-10,
+            "BIT (Bituminous Coal)": -2.3283064365386963e-10,
+            "NG (Natural Gas)": -4.656612873077393e-10,
+            "NUC (Nuclear)": -2.3283064365386963e-10,
+            "LOAD": -6.984919309616089e-10
+          },
+          "U": -8.442788384854794e-06,
+          "regret_by_tech": {
+            "solar": -2.6181223802268505e-06,
+            "wind": -2.7727801352739334e-06,
+            "BIT (Bituminous Coal)": -4.468602128326893e-07,
+            "NG (Natural Gas)": -1.3830140233039856e-06,
+            "NUC (Nuclear)": -8.19680280983448e-07,
+            "LOAD": -4.023313522338867e-07
+          },
+          "g_by_tech": {
+            "solar": -2.617836798890494e-06,
+            "wind": -2.772601874312386e-06,
+            "BIT (Bituminous Coal)": -4.470348358154297e-07,
+            "NG (Natural Gas)": -1.3833232155017565e-06,
+            "NUC (Nuclear)": -8.197894203476608e-07,
+            "LOAD": -4.0605664253234863e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 316.04320151733873,
+          "share_closed": 0.9999999998856893
+        },
+        {
+          "set": "tech_PRS+tail_cert",
+          "J": 6,
+          "rank": 6,
+          "Delta": 1.4454126358032227e-06,
+          "Delta_rel": 5.800036410508799e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.9669532775878906e-06,
+          "misalign_by_tech": {
+            "solar": -2.3283064365386963e-10,
+            "wind": -6.984919309616089e-10,
+            "BIT (Bituminous Coal)": -2.3283064365386963e-10,
+            "NG (Natural Gas)": -6.984919309616089e-10,
+            "NUC (Nuclear)": 2.3283064365386963e-10,
+            "LOAD": -6.984919309616089e-10
+          },
+          "U": -6.950984243303537e-06,
+          "regret_by_tech": {
+            "solar": -2.1195155568420887e-06,
+            "wind": -2.177082933485508e-06,
+            "BIT (Bituminous Coal)": -4.0244776755571365e-07,
+            "NG (Natural Gas)": -1.115316990762949e-06,
+            "NUC (Nuclear)": -7.305643521249294e-07,
+            "LOAD": -4.0605664253234863e-07
+          },
+          "g_by_tech": {
+            "solar": -2.1186478988965973e-06,
+            "wind": -2.1765554265584797e-06,
+            "BIT (Bituminous Coal)": -4.023313522338867e-07,
+            "NG (Natural Gas)": -1.1151023140124987e-06,
+            "NUC (Nuclear)": -7.303824531845748e-07,
+            "LOAD": -4.0605664253234863e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1542.3703089705189,
+          "share_closed": 0.9999999999665264
+        },
+        {
+          "set": "exchange_all+iso_all",
+          "J": 46,
+          "rank": 37,
+          "Delta": -3.0137598514556885e-06,
+          "Delta_rel": -1.209337488685984e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.814697265625e-06,
+          "misalign_by_tech": {
+            "solar": 4.656612873077393e-10,
+            "wind": 3.725290298461914e-09,
+            "BIT (Bituminous Coal)": 4.656612873077393e-10,
+            "NG (Natural Gas)": 1.3969838619232178e-09,
+            "NUC (Nuclear)": -9.313225746154785e-10,
+            "LOAD": -4.470348358154297e-08
+          },
+          "U": -5.347945261746645e-06,
+          "regret_by_tech": {
+            "solar": -1.8848222680389881e-06,
+            "wind": -1.1806841939687729e-06,
+            "BIT (Bituminous Coal)": -2.380693331360817e-07,
+            "NG (Natural Gas)": -9.50181856751442e-07,
+            "NUC (Nuclear)": -5.353940650820732e-07,
+            "LOAD": -5.587935447692871e-07
+          },
+          "g_by_tech": {
+            "solar": -1.8876799003919587e-06,
+            "wind": -1.1781776265706867e-06,
+            "BIT (Bituminous Coal)": -2.384185791015625e-07,
+            "NG (Natural Gas)": -9.511895408801744e-07,
+            "NUC (Nuclear)": -5.366673576645553e-07,
+            "LOAD": -5.401670932769775e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1012.8274538770243,
+          "share_closed": 1.0000000000697942
+        },
+        {
+          "set": "agent_PRS_nonconst",
+          "J": 15,
+          "rank": 15,
+          "Delta": -1.6652047634124756e-06,
+          "Delta_rel": -6.682000710044931e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.7881393432617188e-06,
+          "misalign_by_tech": {
+            "solar": -4.656612873077393e-10,
+            "wind": -9.313225746154785e-10,
+            "BIT (Bituminous Coal)": 4.656612873077393e-10,
+            "NG (Natural Gas)": 2.3283064365386963e-10,
+            "NUC (Nuclear)": -4.656612873077393e-10,
+            "LOAD": 0.0
+          },
+          "U": -9.747978765517473e-06,
+          "regret_by_tech": {
+            "solar": -3.174354787915945e-06,
+            "wind": -3.0699302442371845e-06,
+            "BIT (Bituminous Coal)": -4.5460183173418045e-07,
+            "NG (Natural Gas)": -1.4843535609543324e-06,
+            "NUC (Nuclear)": -1.0282965376973152e-06,
+            "LOAD": -5.364418029785156e-07
+          },
+          "g_by_tech": {
+            "solar": -3.173661752953194e-06,
+            "wind": -3.070625098189339e-06,
+            "BIT (Bituminous Coal)": -4.544854164123535e-07,
+            "NG (Natural Gas)": -1.4839060535602282e-06,
+            "NUC (Nuclear)": -1.028405677061528e-06,
+            "LOAD": -5.401670932769775e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1860.3128625955253,
+          "share_closed": 1.0000000000385636
+        },
+        {
+          "set": "agent_PRS",
+          "J": 15,
+          "rank": 15,
+          "Delta": -1.6652047634124756e-06,
+          "Delta_rel": -6.682000710044931e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.7881393432617188e-06,
+          "misalign_by_tech": {
+            "solar": -4.656612873077393e-10,
+            "wind": -9.313225746154785e-10,
+            "BIT (Bituminous Coal)": 4.656612873077393e-10,
+            "NG (Natural Gas)": 2.3283064365386963e-10,
+            "NUC (Nuclear)": -4.656612873077393e-10,
+            "LOAD": 0.0
+          },
+          "U": -9.747978765517473e-06,
+          "regret_by_tech": {
+            "solar": -3.174354787915945e-06,
+            "wind": -3.0699302442371845e-06,
+            "BIT (Bituminous Coal)": -4.5460183173418045e-07,
+            "NG (Natural Gas)": -1.4843535609543324e-06,
+            "NUC (Nuclear)": -1.0282965376973152e-06,
+            "LOAD": -5.364418029785156e-07
+          },
+          "g_by_tech": {
+            "solar": -3.173661752953194e-06,
+            "wind": -3.070625098189339e-06,
+            "BIT (Bituminous Coal)": -4.544854164123535e-07,
+            "NG (Natural Gas)": -1.4839060535602282e-06,
+            "NUC (Nuclear)": -1.028405677061528e-06,
+            "LOAD": -5.401670932769775e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1860.3128625955253,
+          "share_closed": 1.0000000000385636
+        },
+        {
+          "set": "complete",
+          "J": 61,
+          "rank": 60,
+          "Delta": -3.4049153327941895e-06,
+          "Delta_rel": -1.3662972369085161e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.159046173095703e-06,
+          "misalign_by_tech": {
+            "solar": -1.1641532182693481e-10,
+            "wind": 3.4924596548080444e-10,
+            "BIT (Bituminous Coal)": -1.1641532182693481e-10,
+            "NG (Natural Gas)": -1.1641532182693481e-10,
+            "NUC (Nuclear)": -1.1641532182693481e-10,
+            "LOAD": -1.862645149230957e-09
+          },
+          "U": -6.63832815916976e-06,
+          "regret_by_tech": {
+            "solar": -2.2371841623680666e-06,
+            "wind": -1.9574290490709245e-06,
+            "BIT (Bituminous Coal)": -5.349575076252222e-07,
+            "NG (Natural Gas)": -1.2326754585956223e-06,
+            "NUC (Nuclear)": -4.1531166061758995e-07,
+            "LOAD": -2.60770320892334e-07
+          },
+          "g_by_tech": {
+            "solar": -2.245309588033706e-06,
+            "wind": -1.9649633031804115e-06,
+            "BIT (Bituminous Coal)": -5.364418029785156e-07,
+            "NG (Natural Gas)": -1.2372920177009898e-06,
+            "NUC (Nuclear)": -4.1745806811377406e-07,
+            "LOAD": -2.421438694000244e-07
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 774.4031250595173,
+          "share_closed": 1.0000000000788527
+        }
+      ]
+    },
+    "I4": {
+      "path": [
+        {
+          "step": 0,
+          "added": null,
+          "Delta": 43180.66713996604,
+          "U": 9468.029906537035
+        },
+        {
+          "step": 1,
+          "added": "tail_cert",
+          "family": "ISO",
+          "Delta": -1.3932585716247559e-06,
+          "U": -7.15335499990033e-06
+        }
+      ],
+      "chosen": [
+        "bond",
+        "tail_cert"
+      ],
+      "n_candidates": 49
+    },
+    "I5": {
+      "energy_only": {
+        "misalign": {
+          "solar": 15440.96477295406,
+          "wind": 27496.830673608332,
+          "BIT (Bituminous Coal)": 0.0,
+          "NG (Natural Gas)": 242.87169376786244,
+          "NUC (Nuclear)": -2.1827872842550278e-11,
+          "LOAD": -7.450580596923828e-09
+        },
+        "regret": {
+          "solar": 3376.001748296997,
+          "wind": 5849.156473509144,
+          "BIT (Bituminous Coal)": -8.706473448335917e-13,
+          "NG (Natural Gas)": 242.87169376775165,
+          "NUC (Nuclear)": -5.893525667488575e-10,
+          "LOAD": -1.4901161193847656e-08
+        },
+        "g": {
+          "solar": -12064.963024657063,
+          "wind": -21647.674200099194,
+          "BIT (Bituminous Coal)": -8.706473448335917e-13,
+          "NG (Natural Gas)": -1.1134563764488288e-10,
+          "NUC (Nuclear)": -5.748006515204906e-10,
+          "LOAD": -7.450580596923828e-09
+        }
+      },
+      "tail_cert": {
+        "misalign": {
+          "solar": 1.0913936421275139e-11,
+          "wind": -3.637978807091713e-12,
+          "BIT (Bituminous Coal)": 5.960464477539063e-08,
+          "NG (Natural Gas)": 1.1920928955078125e-07,
+          "NUC (Nuclear)": 2.980232238769531e-07,
+          "LOAD": -9.313225746154785e-10
+        },
+        "regret": {
+          "solar": -2.1560808818321675e-06,
+          "wind": -2.310932359250728e-06,
+          "BIT (Bituminous Coal)": -1.0463409125804901e-06,
+          "NG (Natural Gas)": -5.872570909559727e-07,
+          "NUC (Nuclear)": -6.764894351363182e-07,
+          "LOAD": -3.762543201446533e-07
+        },
+        "g": {
+          "solar": -2.156366463168524e-06,
+          "wind": -2.3111315385904163e-06,
+          "BIT (Bituminous Coal)": -4.651956260204315e-07,
+          "NG (Natural Gas)": -1.0169059900514791e-06,
+          "NUC (Nuclear)": -6.916161510162055e-07,
+          "LOAD": -3.427267074584961e-07
+        }
+      },
+      "price_options": {
+        "misalign": {
+          "solar": 5748.762204025712,
+          "wind": 11669.66359294171,
+          "BIT (Bituminous Coal)": 0.0,
+          "NG (Natural Gas)": 1.7881393432617188e-07,
+          "NUC (Nuclear)": 5.960464477539063e-08,
+          "LOAD": 9.313225746154785e-10
+        },
+        "regret": {
+          "solar": 11.273624346838915,
+          "wind": 28.51346967194695,
+          "BIT (Bituminous Coal)": -9.5367431640625e-07,
+          "NG (Natural Gas)": -1.1175870895385742e-06,
+          "NUC (Nuclear)": -1.0058283805847168e-06,
+          "LOAD": -4.4330954551696777e-07
+        },
+        "g": {
+          "solar": -5737.488579685689,
+          "wind": -11641.150123276802,
+          "BIT (Bituminous Coal)": -4.470348358154297e-07,
+          "NG (Natural Gas)": -1.4578290214709948e-06,
+          "NUC (Nuclear)": -8.868446457199752e-07,
+          "LOAD": -4.246830940246582e-07
+        }
+      },
+      "exchange_all": {
+        "misalign": {
+          "solar": -4.656612873077393e-10,
+          "wind": 2.3283064365386963e-10,
+          "BIT (Bituminous Coal)": -2.3283064365386963e-10,
+          "NG (Natural Gas)": 4.656612873077393e-10,
+          "NUC (Nuclear)": 0.0,
+          "LOAD": -5.820766091346741e-11
+        },
+        "regret": {
+          "solar": -2.3593311198055744e-06,
+          "wind": -1.7416314221918583e-06,
+          "BIT (Bituminous Coal)": -2.9586954042315483e-07,
+          "NG (Natural Gas)": -7.383641786873341e-07,
+          "NUC (Nuclear)": -5.667097866535187e-07,
+          "LOAD": -1.7136335372924805e-07
+        },
+        "g": {
+          "solar": -2.3645170585950837e-06,
+          "wind": -1.7444217519368976e-06,
+          "BIT (Bituminous Coal)": -2.980232238769531e-07,
+          "NG (Natural Gas)": -7.425732841663073e-07,
+          "NUC (Nuclear)": -5.664696800522506e-07,
+          "LOAD": -1.5273690223693848e-07
+        }
+      },
+      "tech_PRS": {
+        "misalign": {
+          "solar": 2.3283064365386963e-10,
+          "wind": -4.656612873077393e-10,
+          "BIT (Bituminous Coal)": -2.3283064365386963e-10,
+          "NG (Natural Gas)": -4.656612873077393e-10,
+          "NUC (Nuclear)": -2.3283064365386963e-10,
+          "LOAD": -6.984919309616089e-10
+        },
+        "regret": {
+          "solar": -2.6181223802268505e-06,
+          "wind": -2.7727801352739334e-06,
+          "BIT (Bituminous Coal)": -4.468602128326893e-07,
+          "NG (Natural Gas)": -1.3830140233039856e-06,
+          "NUC (Nuclear)": -8.19680280983448e-07,
+          "LOAD": -4.023313522338867e-07
+        },
+        "g": {
+          "solar": -2.617836798890494e-06,
+          "wind": -2.772601874312386e-06,
+          "BIT (Bituminous Coal)": -4.470348358154297e-07,
+          "NG (Natural Gas)": -1.3833232155017565e-06,
+          "NUC (Nuclear)": -8.197894203476608e-07,
+          "LOAD": -4.0605664253234863e-07
+        }
+      },
+      "iso_all": {
+        "misalign": {
+          "solar": 2.3283064365386963e-10,
+          "wind": -9.313225746154785e-10,
+          "BIT (Bituminous Coal)": 0.0,
+          "NG (Natural Gas)": -4.656612873077393e-10,
+          "NUC (Nuclear)": -4.656612873077393e-10,
+          "LOAD": 0.0
+        },
+        "regret": {
+          "solar": -1.7702113837003708e-06,
+          "wind": -1.715437974780798e-06,
+          "BIT (Bituminous Coal)": -4.1705789044499397e-07,
+          "NG (Natural Gas)": -1.1002994142472744e-06,
+          "NUC (Nuclear)": -7.755006663501263e-07,
+          "LOAD": -4.172325134277344e-07
+        },
+        "g": {
+          "solar": -1.7684706108411774e-06,
+          "wind": -1.7146194295492023e-06,
+          "BIT (Bituminous Coal)": -4.172325134277344e-07,
+          "NG (Natural Gas)": -1.100201152818651e-06,
+          "NUC (Nuclear)": -7.750859367661178e-07,
+          "LOAD": -4.209578037261963e-07
+        }
+      },
+      "greedy_best": {
+        "misalign": {
+          "solar": 1.0913936421275139e-11,
+          "wind": -3.637978807091713e-12,
+          "BIT (Bituminous Coal)": 5.960464477539063e-08,
+          "NG (Natural Gas)": 1.1920928955078125e-07,
+          "NUC (Nuclear)": 2.980232238769531e-07,
+          "LOAD": -9.313225746154785e-10
+        },
+        "regret": {
+          "solar": -2.1560808818321675e-06,
+          "wind": -2.310932359250728e-06,
+          "BIT (Bituminous Coal)": -1.0463409125804901e-06,
+          "NG (Natural Gas)": -5.872570909559727e-07,
+          "NUC (Nuclear)": -6.764894351363182e-07,
+          "LOAD": -3.762543201446533e-07
+        },
+        "g": {
+          "solar": -2.156366463168524e-06,
+          "wind": -2.3111315385904163e-06,
+          "BIT (Bituminous Coal)": -4.651956260204315e-07,
+          "NG (Natural Gas)": -1.0169059900514791e-06,
+          "NUC (Nuclear)": -6.916161510162055e-07,
+          "LOAD": -3.427267074584961e-07
+        }
+      }
+    },
+    "I7": {
+      "rows": [
+        {
+          "set": "tail_cert",
+          "U": -7.15335499990033e-06,
+          "U_noclear": -1.6152625903487206e-07,
+          "Delta": -1.3932585716247559e-06,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": -2.384185791015625e-06
+        },
+        {
+          "set": "iso_all",
+          "U": -6.195739842951298e-06,
+          "U_noclear": 1.3262033462524414e-06,
+          "Delta": -1.3343989849090576e-05,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": -7.62939453125e-06
+        },
+        {
+          "set": "price_options",
+          "U": 39.78709049838653,
+          "U_noclear": 39.78709657955915,
+          "Delta": 17418.425795119256,
+          "counterparty_needed": true,
+          "iso_risk_cost": -7.867813110351562e-06,
+          "iso_risk_cost_raw": -7.867813110351562e-06
+        },
+        {
+          "set": "exchange_all",
+          "U": -5.873269401490688e-06,
+          "U_noclear": -6.556510925292969e-07,
+          "Delta": 1.210719347000122e-06,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": -2.86102294921875e-06
+        },
+        {
+          "set": "tech_PRS",
+          "U": -8.442788384854794e-06,
+          "U_noclear": -1.9371509552001953e-07,
+          "Delta": 4.936009645462036e-06,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": -8.58306884765625e-06
+        }
+      ]
+    },
+    "I9": {
+      "rows": [
+        {
+          "eps": 0.3,
+          "set": "energy_only",
+          "J_RA": 0,
+          "J_RN": 0,
+          "Delta_RA": 43180.66714031994,
+          "Delta_RN": 42262.328778680414,
+          "W_RA": 24877570.40235902,
+          "W_RN": 24850361.14194764,
+          "dW": 27209.26041138172,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9673509858766456
+        },
+        {
+          "eps": 0.3,
+          "set": "tail_cert",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": -1.3932585716247559e-06,
+          "Delta_RN": 5.587935447692871e-07,
+          "W_RA": 24920751.069500733,
+          "W_RN": 24892623.47072576,
+          "dW": 28127.598774973303,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999997769667
+        },
+        {
+          "eps": 0.3,
+          "set": "iso_ladder",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 3682.4499405510724,
+          "Delta_RN": 3684.724775098264,
+          "W_RA": 24917068.61955879,
+          "W_RN": 24888938.74595122,
+          "dW": 28129.873607568443,
+          "dE": -55765.06901744008,
+          "share_of_complete": 1.0000808752407002
+        },
+        {
+          "eps": 0.3,
+          "set": "iso_options",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 0.00012693926692008972,
+          "Delta_RN": -3.7182122468948364e-05,
+          "W_RA": 24920751.0693724,
+          "W_RN": 24892623.4707635,
+          "dW": 28127.59860889986,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999938726789
+        },
+        {
+          "eps": 0.3,
+          "set": "price_swap",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 17418.42579541728,
+          "Delta_RN": 17402.503951653838,
+          "W_RA": 24903332.643703923,
+          "W_RN": 24875220.966774665,
+          "dW": 28111.67692925781,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.999433942011449
+        },
+        {
+          "eps": 0.3,
+          "set": "price_options",
+          "J_RA": 5,
+          "J_RN": 5,
+          "Delta_RA": 17418.425795119256,
+          "Delta_RN": 17402.503950551152,
+          "W_RA": 24903332.64370422,
+          "W_RN": 24875220.966775768,
+          "dW": 28111.676928453147,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9994339419828414
+        },
+        {
+          "eps": 0.3,
+          "set": "weather_index",
+          "J_RA": 22,
+          "J_RN": 22,
+          "Delta_RA": 8.828938007354736e-07,
+          "Delta_RN": -1.210719347000122e-06,
+          "W_RA": 24920751.069498457,
+          "W_RN": 24892623.47072753,
+          "dW": 28127.598770927638,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999996331342
+        },
+        {
+          "eps": 0.3,
+          "set": "load_index",
+          "J_RA": 8,
+          "J_RN": 8,
+          "Delta_RA": 4.3213367462158203e-07,
+          "Delta_RN": -1.3932585716247559e-06,
+          "W_RA": 24920751.069498908,
+          "W_RN": 24892623.470727712,
+          "dW": 28127.59877119586,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999996426701
+        },
+        {
+          "eps": 0.3,
+          "set": "exchange_all",
+          "J_RA": 33,
+          "J_RN": 33,
+          "Delta_RA": 1.210719347000122e-06,
+          "Delta_RN": 3.8743019104003906e-07,
+          "W_RA": 24920751.06949813,
+          "W_RN": 24892623.47072593,
+          "dW": 28127.59877219796,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999996782971
+        },
+        {
+          "eps": 0.3,
+          "set": "tech_PRS",
+          "J_RA": 5,
+          "J_RN": 5,
+          "Delta_RA": 4.936009645462036e-06,
+          "Delta_RN": 6.745755672454834e-05,
+          "W_RA": 24920751.069494404,
+          "W_RN": 24892623.47065886,
+          "dW": 28127.598835542798,
+          "dE": -55765.06901744008,
+          "share_of_complete": 1.0000000019303499
+        },
+        {
+          "eps": 0.3,
+          "set": "agent_PRS_nonconst",
+          "J_RA": 15,
+          "J_RN": 15,
+          "Delta_RA": -1.6652047634124756e-06,
+          "Delta_RN": 3.6545097827911377e-06,
+          "W_RA": 24920751.069501005,
+          "W_RN": 24892623.470722664,
+          "dW": 28127.598778340966,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999998966949
+        },
+        {
+          "eps": 0.3,
+          "set": "complete",
+          "J_RA": 61,
+          "J_RN": 61,
+          "Delta_RA": -3.4049153327941895e-06,
+          "Delta_RN": 4.820525646209717e-06,
+          "W_RA": 24920751.069502745,
+          "W_RN": 24892623.470721498,
+          "dW": 28127.598781246692,
+          "dE": -55765.06901744008,
+          "share_of_complete": 1.0
+        },
+        {
+          "eps": 0.3,
+          "set": "greedy_best",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": -1.3932585716247559e-06,
+          "Delta_RN": 5.587935447692871e-07,
+          "W_RA": 24920751.069500733,
+          "W_RN": 24892623.47072576,
+          "dW": 28127.598774973303,
+          "dE": -55765.06901744008,
+          "share_of_complete": 0.9999999997769667
+        }
+      ],
+      "verdicts": {
+        "0.3": {
+          "ra_better": [
+            "energy_only",
+            "tail_cert",
+            "iso_ladder",
+            "iso_options",
+            "price_swap",
+            "price_options",
+            "weather_index",
+            "load_index",
+            "exchange_all",
+            "tech_PRS",
+            "agent_PRS_nonconst",
+            "complete",
+            "greedy_best"
+          ],
+          "rn_better": []
+        }
+      }
+    }
+  }
+}

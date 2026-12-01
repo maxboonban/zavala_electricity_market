@@ -1,0 +1,13 @@
+[2026-12-01 12:27:59] Job started — ID: 9862348, Node: node1751
+[2026-12-01 12:27:59] Loading modules...
+[2026-12-01 12:28:03] Conda env 'zavala-market' already exists, skipping creation.
+[2026-12-01 12:28:04] Conda environment activated
+[2026-12-01 12:28:04] Preflight: Gurobi licence check
+[2026-12-01 12:28:05] Theory verification (docs/THEORY_ERRATA.md)
+[2026-12-01 12:28:05]   verify_theory eps=0.1
+[2026-12-01 12:29:00]   verify_theory eps=0.3
+[2026-12-01 12:29:49]   verify_theory eps=0.5
+[2026-12-01 12:30:38] CVaR pricing invariants
+[2026-12-01 12:31:21] D1-D5 decentralisation suite (S=500)
+[2026-12-01 12:36:19] E1-E3,E6 at the headline configuration (summer, delivery hour 18)
+[2026-12-01 13:04:51] E4 out-of-sample validation (30 replications)

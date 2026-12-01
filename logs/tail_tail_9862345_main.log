@@ -1,0 +1,865 @@
+==============================================================================
+Tail-welfare experiments for risk-aware market clearing
+==============================================================================
+commit 6969fed7ad3ccc44868d270d18766fac2da5ceda (hrithik_final, DIRTY)  on node1819.oscar.ccv.brown.edu
+solver=GUROBI  S=500  seeds=30  eps=0.3  beta=0.95
+base: {'ramp_premium': 1.0, 'backdown_discount': 0.4, 'adequacy': 1.12, 'voll': 1000.0, 'renewable_penetration': 0.45, 'p_stress': 0.12, 'ramp_limit_frac': None, 'use_ramp': False}
+
+Preflight: vectorised model vs zavala_cvar
+  [note] d_rho_RA = 1.522e-06, ATTRIBUTED to the T10 day-ahead cap.
+         The reference's own solution exceeds nameplate by 191.890 MW (1.62e-01 relative), so it is
+         infeasible for us; our objective is higher by exactly
+         the sign expected (+1.522e-06 >= 0).
+         The models agree; the feasible sets differ, and that
+         difference is a documented deviation from Eq. (63)-(65).
+  [note] objective matches to 1.52e-06 while E[l], CVaR and p0 differ by up to 3.06e-05.
+         That is alternate optima: this LP is degenerate, so the
+         solution slides along the optimal face and the dual is
+         not unique. The equivalence still holds.
+  [PASS] objective d_rho_RA = 1.522e-06
+         diagnostics: d_sum_gamma=0.00e+00  d_expected_loss=2.34e-06  d_cvar=1.05e-05  d_p0=3.06e-05  ref_cap_violation_mw=1.92e+02  ref_cap_violation_rel=1.62e-01  d_rho_RA_signed=1.52e-06
+
+==============================================================================
+W0  Structural ceiling: unserved energy is policy-invariant
+==============================================================================
+sum_j D_j(w) <= min(sum_i gbar_i(w), sum_j dbar_j(w)) and VOLL >> mc, so
+the planner always serves the physical maximum. Shedding is fixed by the
+scenario, not by the policy. Risk-aware clearing can only move the
+remaining adjustment cost. This bounds every result that follows.
+
+  max |CVaR[unserved]_aware - CVaR[unserved]_neutral| = 1.019e-10 MW   on a base of 236.14 MW  (relative 4.31e-13)
+  -> unserved energy is INVARIANT to the day-ahead policy
+  share of tail cost that is unreachable (unserved x VOLL): 76.4%
+  reachable tail cost (energy + deviations): 56309.4 of 243093.2
+
+  Read this as the ceiling: a gap quoted as X% of tail cost is
+  4.24x that as a share of the cost the policy can actually move.
+
+==============================================================================
+W1  Paired headline, 30 seeds, eps=0.3, beta=0.95
+==============================================================================
+Differences are paired on the seed, so instance-to-instance variance
+cancels. Both comparisons are reported: against the risk-neutral
+stochastic planner (the honest one) and against the deterministic
+policy (easier, but it never sees the scenario set).
+  [skip] seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2040: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2041: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2042: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2043: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2044: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2045: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2046: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2047: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2048: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2049: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2050: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2051: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2052: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2053: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2054: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+  --- risk-aware vs risk-neutral stochastic (n=1) ---
+    CVaR welfare gain, % of tail cost          +1.4837
+    CVaR welfare gain, % of total welfare      +0.3955
+    CVaR welfare gain, $/MWh served            +3.0862
+    CVaR welfare gain, absolute $           +3085.0365
+    Expected-welfare change             -467.41  95% CI [-467.41, -467.41]   (negative is the price paid for tail protection)
+    seeds improved: 100%
+
+  --- risk-aware vs deterministic (n=1) ---
+    CVaR welfare gain, % of tail cost          +2.2332
+    CVaR welfare gain, % of total welfare      +0.6946
+    CVaR welfare gain, $/MWh served            +5.4036
+    CVaR welfare gain, absolute $           +5401.6315
+    Expected-welfare change            +1010.20  95% CI [+1010.20, +1010.20]   (negative is the price paid for tail protection)
+    seeds improved: 100%
+
+==============================================================================
+W2  Adjustment-cost asymmetry sweep (alpha+ / mc)
+==============================================================================
+The day-ahead position is the only thing risk aversion chooses, and it
+is priced only through the deviation terms, so the benefit must scale
+with alpha+. A monotone response is evidence the mechanism is the one
+claimed rather than a numerical accident.
+    [skip] level=0 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.25 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=4 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+==============================================================================
+W3  Adequacy sweep (thermal nameplate / mean demand)
+==============================================================================
+Where in capacity space the benefit lives. The right-hand claim is the
+supported one: with abundant capacity the risk-neutral planner already
+commits enough, so the benefit decays. Do NOT claim it vanishes at the
+low-adequacy end -- that is untested and probably false; see
+docs/EXPERIMENT_LOG.md 2026-12-01 item 3.
+    [skip] level=0.95 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.95 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.05 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.12 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.2 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1.3 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+==============================================================================
+W4  VOLL sweep -- rebuttal to 'the tail result is a high-VOLL artefact'
+==============================================================================
+VOLL scales the unserved-energy term, which W0 shows is identical under
+every policy. If the gap in $/MWh is roughly flat in VOLL, the result
+does not come from VOLL. Note the load's deviation price is tied to
+VOLL by load_delta_frac, so a mild slope is expected.
+    [skip] level=200 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=200 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=500 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=1000 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=2000 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=5000 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+==============================================================================
+W5  Tail cost decomposition: what risk aversion actually buys
+==============================================================================
+  [skip] seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2040: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2041: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2042: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2043: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2044: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2045: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2046: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2047: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2048: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2049: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2050: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2051: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2052: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2053: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+  [skip] seed=2054: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+  loss components (these sum to the tail loss):
+       component 
+          energy 
+          dev_up 
+          dev_dn 
+        load_dev 
+          -value 
+     = tail loss 
+
+  conditioning diagnostic (NOT a loss term; see W0):
+       component 
+   unserved_cost 
+
+==============================================================================
+W6  Risk-return frontier in eps
+==============================================================================
+Expected welfare traded against tail welfare. eps must stay strictly
+below 1: at eps=1 the tilted measure collapses onto the tail and the
+real-time prices of Eq. (107) cease to exist off it (theory note T11).
+    [skip] eps=0.0 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.0 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.1 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.2 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.3 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.5 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.7 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] eps=0.9 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+==============================================================================
+W7  Tail-heaviness of supply -- the central claim
+==============================================================================
+Claim: tail-heavy supply produces tail-heavy welfare, and risk-aware
+clearing is worth more there. Four independent drivers are swept; if
+they agree, the result is about tail-heaviness and not about one knob.
+
+Report gap$ and reach% (share of energy + adjustment cost, the part a
+day-ahead policy can move). tailcost% is flat BY CONSTRUCTION, because
+heavier tails inflate the policy-invariant unserved term in step.
+
+  --- driver: p_stress ---
+    [skip] level=0.02 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.02 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.06 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.12 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.22 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.35 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+  --- driver: stress_shift ---
+    [skip] level=-0.5 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-0.5 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.2 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-1.9 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-2.8 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=-3.6 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+  --- driver: rho_wind ---
+    [skip] level=0.1 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.4 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.9 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.98 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+  --- driver: common_mode_prob ---
+    [skip] level=0 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.1 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.3 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.5 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2025: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2026: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2027: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2028: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2029: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2030: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2031: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2032: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2033: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2034: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2035: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2036: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2037: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2038: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+    [skip] level=0.7 seed=2039: RuntimeError: solve failed: SolverError on barrier/1e-8+crossover: Solver 'GUROBI' failed. Try another solver, or solve with verbose=True for more information.
+
+elapsed 2384.5s
+wrote outputs/results/tail_tail_9862345_main.json

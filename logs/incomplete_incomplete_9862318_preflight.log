@@ -1,0 +1,299 @@
+==============================================================================
+Incomplete insurance markets -- IM3 GO-WEST
+==============================================================================
+  S=60 eps=0.3 beta=0.95 seed=2025 season=summer hour=18 solver=GUROBI
+  planner cleared in 8.3s  (eps=0.3, beta=0.95, season=summer, hour=18)
+
+==============================================================================
+I0  Validation on IM3, and the headline gap
+==============================================================================
+  [PASS] Eq.(110)  sum_k L_k(w) = ell*(w)   max|diff| = 7.451e-09
+  [PASS] dual consistency  E_rho_tilde[ell*] = rho_RA[ell*]  (planner KKT 77)   |diff| = 3.725e-09 on 24,920,751
+  [info] sum(rho_tilde) before normalisation = 1.000000000000
+  [PASS] planner day-ahead quantities are >= 0 (agents' feasible set)   0 negative
+
+  planner tail (from ell*, robust to the solver's dual choice):
+    |T+| = 3   |T0| (tied at VaR, need equality) = 0   |T-| = 57
+    nearest loss gaps around the VaR level: above 309,625.74   below 156,455.85 $/h
+    solver's gamma > 0 on 3 scenarios (cf. E1's '26 of 500')
+
+  agents: 19  (solar:6, wind:6, BIT (Bituminous Coal):1, NG (Natural Gas):3, NUC (Nuclear):2, LOAD:1)
+  agents with a CONSTANT loss across scenarios (trivially aligned): 5  -> ['BIT (Bituminous Coal)#12', 'NG (Natural Gas)#13', 'NUC (Nuclear)#14', 'NG (Natural Gas)#15', 'NUC (Nuclear)#17']
+  instrument library: 63 distinct payoffs after dropping constants/duplicates
+
+  identities the theory guarantees (abort if the Delta machinery breaks):
+    Delta[energy_only         ] =      43,180.6671 $/h   (closed-form)
+    Delta[bond                ] =      43,180.6671 $/h   (barrier-tight)
+    Delta[complete            ] =          -0.0000 $/h   (barrier-tight)
+    Delta[agent_PRS           ] =          -0.0000 $/h   (barrier-tight)
+    Delta[agent_PRS_nonconst  ] =          -0.0000 $/h   (barrier-tight)
+  [PASS] bond neutrality  Delta(bond) = Delta(energy only)
+  [PASS] Theorem: Delta(complete AD market) = 0   -3.405e-06
+  [PASS] Proposition D: Delta(per-agent proxy revenue swaps) = 0   -1.665e-06
+  [PASS] Proposition D: non-constant agents' swaps suffice   -1.665e-06 with 14 instruments (vs 60 Arrow-Debreu securities)
+
+  equilibrium test, Theorem 6 on IM3 (never run on real data before):
+  [PASS] U(complete) = 0   (planner schedule is an R-SCER with full insurance)   U = -6.6383e-06 $/h, max agent regret 5.350e-07
+  [PASS] bond neutrality  U(bond) = U(energy only)
+  [PASS] 0 <= U <= Delta  (Proposition G)
+  [PASS] every g_k <= 0  (no agent beats its complete-market value)   max g_k = 1.204e-12
+
+  HEADLINE -- the energy-only market at the risk-aware schedule:
+    risk-sharing gap  Delta(energy only) =      43,180.67 $/h
+    risk uplift       U(energy only)     =       9,468.03 $/h
+    agents with positive regret            : 13 of 19
+
+  agents whose own loss is NOT tail-aligned but whose regret is 0: 0
+
+==============================================================================
+I1  How many Arrow-Debreu securities, and WHICH ones?
+==============================================================================
+Bond + AD securities on the first m scenarios of each ordering. Delta is
+price-free and monotone in m; U is computed at a subset of sizes.
+
+  tail_first     smallest m with Delta = 0: 3
+    m=   0  Delta      43,180.67  U       9,468.03  closed-form aligned=False (a=False, b=True)
+    m=   1  Delta      27,555.41  closed-form aligned=False (a=False, b=True)
+    m=   3  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+    m=   5  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  10  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  20  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  40  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  60  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+
+  cover_first    smallest m with Delta = 0: 3
+    m=   0  Delta      43,180.67  U       9,468.03  closed-form aligned=False (a=False, b=True)
+    m=   1  Delta      33,411.37  closed-form aligned=False (a=False, b=True)
+    m=   3  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+    m=   5  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  10  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  20  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  40  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+    m=  60  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+
+  nontail_first  smallest m with Delta = 0: 60
+    m=   0  Delta      43,180.67  U       9,468.03  closed-form aligned=False (a=False, b=True)
+    m=   1  Delta      43,157.87  closed-form aligned=False (a=False, b=True)
+    m=   3  Delta      41,320.19  U       8,887.22  closed-form aligned=False (a=False, b=True)
+    m=   5  Delta      41,297.73  closed-form aligned=False (a=False, b=True)
+    m=  10  Delta      40,439.80  U       8,481.46  closed-form aligned=False (a=False, b=True)
+    m=  20  Delta      39,827.80  closed-form aligned=False (a=False, b=True)
+    m=  40  Delta      36,493.00  closed-form aligned=False (a=False, b=True)
+    m=  60  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+
+  random0        smallest m with Delta = 0: 60
+    m=   0  Delta      43,180.67  U       9,468.03  closed-form aligned=False (a=False, b=True)
+    m=   1  Delta      43,180.67  closed-form aligned=False (a=False, b=True)
+    m=   3  Delta      43,005.32  U       9,370.52  closed-form aligned=False (a=False, b=True)
+    m=   5  Delta      27,457.19  closed-form aligned=False (a=False, b=True)
+    m=  10  Delta      27,457.19  U       6,296.27  closed-form aligned=False (a=False, b=True)
+    m=  20  Delta      27,000.24  closed-form aligned=False (a=False, b=True)
+    m=  40  Delta      24,824.53  closed-form aligned=False (a=False, b=True)
+    m=  60  Delta          -0.00  U          -0.00  closed-form aligned=True (a=True, b=True)
+
+  random1        smallest m with Delta = 0: 60
+    m=   0  Delta      43,180.67  closed-form aligned=False (a=False, b=True)
+    m=   1  Delta      43,000.02  closed-form aligned=False (a=False, b=True)
+    m=   3  Delta      42,970.83  closed-form aligned=False (a=False, b=True)
+    m=   5  Delta      42,939.82  closed-form aligned=False (a=False, b=True)
+    m=  10  Delta      42,802.71  closed-form aligned=False (a=False, b=True)
+    m=  20  Delta      42,777.97  closed-form aligned=False (a=False, b=True)
+    m=  40  Delta      27,633.74  closed-form aligned=False (a=False, b=True)
+    m=  60  Delta          -0.00  closed-form aligned=True (a=True, b=True)
+  [PASS] Delta monotone in m along 'tail_first'
+  [PASS] Delta monotone in m along 'cover_first'
+  [PASS] Delta monotone in m along 'nontail_first'
+  [PASS] Delta monotone in m along 'random0'
+  [PASS] Delta monotone in m along 'random1'
+
+==============================================================================
+I2  Tail alignment, the violation graph, and the closed forms
+==============================================================================
+
+  per-agent alignment margin c_k = min_T+ L_k - max_T- L_k  (>= 0: aligned)
+  agent                              c_k $/h   mis-ordered pairs   aligned
+  solar#0                         -12,478.57                 113     False
+  solar#1                         -11,275.90                 113     False
+  solar#2                          -9,020.25                 113     False
+  solar#3                          -9,225.87                 117     False
+  solar#4                          -7,337.49                 104     False
+  solar#5                          -7,572.15                 114     False
+  wind#6                          -44,238.23                 140     False
+  wind#7                          -17,750.30                 141     False
+  wind#8                          -15,462.22                 102     False
+  wind#9                          -27,392.66                 112     False
+  wind#10                         -10,438.34                 116     False
+  wind#11                         -10,032.31                 122     False
+  BIT (Bituminous Coal)#12              0.00                   0      True
+  NG (Natural Gas)#13                   0.00                   0      True
+  NUC (Nuclear)#14                      0.00                   0      True
+  NG (Natural Gas)#15                  -0.00                   0      True
+  NG (Natural Gas)#16                -809.57                  87     False
+  NUC (Nuclear)#17                      0.00                   0      True
+  LOAD#0                          191,241.28                   0      True
+  (171 (tail, non-tail) pairs per agent)
+
+  Proposition F -- ONE tail certificate 1{w in T+} plus the bond:
+    Delta = 0  iff  sum_k c_k >= 0  (needs T0 empty).   sum_k c_k = 8,207.42 $/h
+    LP: Delta(tail certificate) = -0.00 $/h
+  [PASS] Proposition F closed form agrees with the LP
+
+  Proposition E -- the violation graph on (T+, T-):
+    edges (pairs some agent mis-orders): 168 of 171
+    maximum matching = minimum vertex cover (Konig) = 3   (3 tail + 0 non-tail scenarios)
+    => ANY Arrow-Debreu subset that decentralises has >= 3 securities
+    the cover (+T0) satisfies (a); aggregate condition (b): True
+      sum_k lo_k = -21,849,406.94   sum_k hi_k = inf   target [-inf, -21,829,223.56]
+    LP: Delta(bond + AD on the cover) = -0.00 $/h
+  [PASS] Proposition E closed form agrees with the LP on every I1 set   40/40
+
+==============================================================================
+I3  Which standard contracts restore decentralisation?
+==============================================================================
+  instrument set                J  rank       Delta $/h           U $/h  agents>0  Delta closed
+  energy_only                   0     0       43,180.67        9,468.03        13          0.0%
+  tail_cert                     2     2           -0.00           -0.00         0        100.0%  [bound active]
+  tilt                          2     2           -0.00           -0.00         0        100.0%  [bound active]
+  iso_ladder                    7     7        3,682.45            3.16         0         91.5%  [bound active]
+  iso_options                   7     7            0.00           -0.00         0        100.0%  [bound active]
+  iso_all                      14    12           -0.00           -0.00         0        100.0%  [bound active]
+  price_swap                    2     2       17,418.43           39.79         6         59.7%  [bound active]
+  price_options                 5     4       17,418.43           39.79         6         59.7%  [bound active]
+  weather_index                22    18            0.00           -0.00         0        100.0%  [bound active]
+  load_index                    8     7            0.00           -0.00         0        100.0%  [bound active]
+  exchange_all                 33    27            0.00           -0.00         0        100.0%  [bound active]
+  tech_PRS                      5     5            0.00           -0.00         0        100.0%  [bound active]
+  tech_PRS+tail_cert            6     6            0.00           -0.00         0        100.0%  [bound active]
+  exchange_all+iso_all         46    37           -0.00           -0.00         0        100.0%  [bound active]
+  agent_PRS_nonconst           15    15           -0.00           -0.00         0        100.0%  [bound active]
+  agent_PRS                    15    15           -0.00           -0.00         0        100.0%  [bound active]
+  complete                     61    60           -0.00           -0.00         0        100.0%  [bound active]
+
+  rank = dimension of the payoff span, the number that actually matters.
+
+==============================================================================
+I4  Greedy market design: which few contracts close the most gap?
+==============================================================================
+  candidates: 49 market instruments (ISO, exchange, technology PRS); per-agent swaps and AD securities excluded
+    step  0  (bond only)               Delta      43,180.67  U       9,468.03
+    step  1  +tail_cert                Delta          -0.00  U          -0.00   [ISO]
+    Delta = 0 reached
+
+==============================================================================
+I5  Who is left exposed?  (per-technology misalignment and regret)
+==============================================================================
+
+  energy_only
+    technology                misalign delta_k        regret
+    solar                            15,440.96      3,376.00
+    wind                             27,496.83      5,849.16
+    BIT (Bituminous Coal)                 0.00         -0.00
+    NG (Natural Gas)                    242.87        242.87
+    NUC (Nuclear)                        -0.00         -0.00
+    LOAD                                 -0.00         -0.00
+
+  tail_cert
+    technology                misalign delta_k        regret
+    solar                                 0.00         -0.00
+    wind                                 -0.00         -0.00
+    BIT (Bituminous Coal)                 0.00         -0.00
+    NG (Natural Gas)                      0.00         -0.00
+    NUC (Nuclear)                         0.00         -0.00
+    LOAD                                 -0.00         -0.00
+
+  price_options
+    technology                misalign delta_k        regret
+    solar                             5,748.76         11.27
+    wind                             11,669.66         28.51
+    BIT (Bituminous Coal)                 0.00         -0.00
+    NG (Natural Gas)                      0.00         -0.00
+    NUC (Nuclear)                         0.00         -0.00
+    LOAD                                  0.00         -0.00
+
+  exchange_all
+    technology                misalign delta_k        regret
+    solar                                -0.00         -0.00
+    wind                                  0.00         -0.00
+    BIT (Bituminous Coal)                -0.00         -0.00
+    NG (Natural Gas)                      0.00         -0.00
+    NUC (Nuclear)                         0.00         -0.00
+    LOAD                                 -0.00         -0.00
+
+  tech_PRS
+    technology                misalign delta_k        regret
+    solar                                 0.00         -0.00
+    wind                                 -0.00         -0.00
+    BIT (Bituminous Coal)                -0.00         -0.00
+    NG (Natural Gas)                     -0.00         -0.00
+    NUC (Nuclear)                        -0.00         -0.00
+    LOAD                                 -0.00         -0.00
+
+  iso_all
+    technology                misalign delta_k        regret
+    solar                                 0.00         -0.00
+    wind                                 -0.00         -0.00
+    BIT (Bituminous Coal)                 0.00         -0.00
+    NG (Natural Gas)                     -0.00         -0.00
+    NUC (Nuclear)                        -0.00         -0.00
+    LOAD                                  0.00         -0.00
+
+  greedy_best
+    technology                misalign delta_k        regret
+    solar                                 0.00         -0.00
+    wind                                 -0.00         -0.00
+    BIT (Bituminous Coal)                 0.00         -0.00
+    NG (Natural Gas)                      0.00         -0.00
+    NUC (Nuclear)                         0.00         -0.00
+    LOAD                                 -0.00         -0.00
+
+==============================================================================
+I7  The ISO as counterparty of last resort (Ben's risk-adjustment agent)
+==============================================================================
+  Drop the instrument-clearing constraint: agents trade at pi = A' rho_tilde
+  and the ISO holds the net. Compare the uplift with and without clearing,
+  and price the risk the ISO takes on.
+  tail_cert        U          -0.00   U without clearing          -0.00   ISO risk cost             --   (U ~ 0: no counterparty needed)
+  iso_all          U          -0.00   U without clearing           0.00   ISO risk cost             --   (U ~ 0: no counterparty needed)
+  price_options    U          39.79   U without clearing          39.79   ISO risk cost          -0.00
+  exchange_all     U          -0.00   U without clearing          -0.00   ISO risk cost             --   (U ~ 0: no counterparty needed)
+  tech_PRS         U          -0.00   U without clearing          -0.00   ISO risk cost             --   (U ~ 0: no counterparty needed)
+
+==============================================================================
+I9  Is risk-aware clearing still worth it when insurance is incomplete?
+==============================================================================
+E1 values risk-aware clearing assuming COMPLETE risk sharing. Here the same
+risk-averse agents score both clearing rules' allocations when they can
+only share risk through instrument set A:
+    W_A(x) = - min_{theta clears} sum_k rho_RA[ L_k^x - A theta_k ]
+Insurance is a transfer, so each allocation's EXPECTED welfare is the same
+for every A; only risk-adjusted welfare moves. Contracts keep their
+definitions but reference each regime's own observables (RT price, system
+loss, its own beta-tail); weather and load indices are identical in both.
+This scores allocations; it is NOT the welfare of an incomplete-market
+equilibrium, which neither clearing rule's schedule need be.
+  planner cleared in 7.5s  (eps=0.0, beta=0.95, season=summer, hour=18)
+
+  agents' eps = 0.3, beta = 0.95
+    expected welfare, RA minus RN: -55,765.07 $/h   (the same under every A)
+    instrument set         J(RA) J(RN)    Delta at RA    Delta at RN    W(RA)-W(RN)  of complete
+    energy_only                0     0      43,180.67      42,262.33      27,209.26        96.7%
+    tail_cert                  2     2          -0.00           0.00      28,127.60       100.0%
+    iso_ladder                 7     7       3,682.45       3,684.72      28,129.87       100.0%
+    iso_options                7     7           0.00          -0.00      28,127.60       100.0%
+    price_swap                 2     2      17,418.43      17,402.50      28,111.68        99.9%
+    price_options              5     5      17,418.43      17,402.50      28,111.68        99.9%
+    weather_index             22    22           0.00          -0.00      28,127.60       100.0%
+    load_index                 8     8           0.00          -0.00      28,127.60       100.0%
+    exchange_all              33    33           0.00           0.00      28,127.60       100.0%
+    tech_PRS                   5     5           0.00           0.00      28,127.60       100.0%
+    agent_PRS_nonconst        15    15          -0.00           0.00      28,127.60       100.0%
+    complete                  61    61          -0.00           0.00      28,127.60       100.0%
+    greedy_best                2     2          -0.00           0.00      28,127.60       100.0%
+  [PASS] Delta(complete) = 0 at both allocations
+  [PASS] risk-aware allocation wins under complete risk sharing (it minimises rho_RA)   W(RA) - W(RN) = 28,127.60 $/h
+    risk-aware clearing better for these agents under: ['energy_only', 'tail_cert', 'iso_ladder', 'iso_options', 'price_swap', 'price_options', 'weather_index', 'load_index', 'exchange_all', 'tech_PRS', 'agent_PRS_nonconst', 'complete', 'greedy_best']
+    risk-NEUTRAL clearing better under: []
+
+  checks failed: 0
+  elapsed 88.1s
+  wrote outputs/results/incomplete_incomplete_9862318_preflight.json

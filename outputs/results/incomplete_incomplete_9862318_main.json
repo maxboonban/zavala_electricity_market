@@ -1,0 +1,3891 @@
+{
+  "args": {
+    "experiments": [
+      "I0",
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9"
+    ],
+    "i9_eps": [
+      0.1,
+      0.3,
+      0.5,
+      0.9
+    ],
+    "scenarios": 500,
+    "eps": 0.3,
+    "beta": 0.95,
+    "seed": 2025,
+    "solver": "GUROBI",
+    "hour_of_day": 18,
+    "season": "summer",
+    "num_solar": 6,
+    "num_wind": 6,
+    "num_thermal": 6,
+    "ad_sizes": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      25,
+      26,
+      27,
+      30,
+      50,
+      100,
+      200,
+      300,
+      400,
+      450,
+      475,
+      490,
+      500
+    ],
+    "uplift_sizes": [
+      0,
+      5,
+      25,
+      50,
+      100,
+      200,
+      400,
+      500
+    ],
+    "random_draws": 8,
+    "uplift_random_draws": 2,
+    "greedy_steps": 12,
+    "eps_sweep": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "beta_sweep": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "payout_mult": 10.0,
+    "tol_rel": 1e-07,
+    "with_e1": true,
+    "out": "outputs/results",
+    "tag": "incomplete_9862318_main"
+  },
+  "results": {
+    "I0": {
+      "tails": {
+        "n_plus": 20,
+        "n_zero": 10,
+        "n_minus": 470,
+        "level": -20586006.14483218,
+        "gap_above": 344248.0786155611,
+        "gap_below": 887950.544053901,
+        "gamma_positive": 26,
+        "T0": [
+          40,
+          96,
+          123,
+          202,
+          270,
+          314,
+          397,
+          412,
+          452,
+          481
+        ]
+      },
+      "Delta_energy_only": 50809.158290587366,
+      "U_energy_only": 23688.886619655972,
+      "U_complete": 5.140528082847595e-05,
+      "Delta_complete": -5.733221769332886e-06,
+      "Delta_agent_PRS": 2.3469328880310059e-07,
+      "Delta_agent_PRS_nonconst": 2.3469328880310059e-07,
+      "n_agent_PRS_nonconst": 15,
+      "eq110": 3.725290298461914e-09,
+      "dual_consistency": 1.4901161193847656e-08,
+      "scale": 24193203.787858095,
+      "tol": 2.4193203787858093,
+      "regret_energy_only": [
+        1272.4372141369558,
+        1149.8432663701296,
+        1061.0810786402208,
+        565.1431817537314,
+        795.040165190981,
+        769.4196255690877,
+        4286.912013706158,
+        1745.5810018856737,
+        2087.3732078443472,
+        1597.8490970330768,
+        977.8532568487171,
+        764.1799374138845,
+        -1.2813979916482192e-11,
+        1.551188688608817e-12,
+        -1.4551915228366852e-11,
+        6492.672811450177,
+        123.5007618131007,
+        -2.473825588822365e-10,
+        0.0
+      ],
+      "misalign_energy_only": [
+        3371.6345099639184,
+        3046.68764575157,
+        2487.818434302514,
+        1559.2700370319735,
+        2008.212717459884,
+        2038.4176285556114,
+        9645.649027523239,
+        3894.3980703069756,
+        6696.289184961602,
+        4272.520121221032,
+        3033.7045686639294,
+        2067.426893706106,
+        0.0,
+        4.0389678347315804e-28,
+        8.731149137020111e-11,
+        6563.628689326155,
+        123.50076181312565,
+        1.2732925824820995e-10,
+        1.1175870895385742e-08
+      ],
+      "g_energy_only": [
+        -2099.197295826957,
+        -1896.8443793814404,
+        -1426.7373556622933,
+        -994.126855278243,
+        -1213.172552268902,
+        -1268.9980029865237,
+        -5358.737013817088,
+        -2148.8170684213037,
+        -4608.9159771172635,
+        -2674.6710241879555,
+        -2055.8513118152105,
+        -1303.2469562922224,
+        -1.2813979916482192e-11,
+        1.551188688608817e-12,
+        -7.275957614183426e-11,
+        -70.95587787597879,
+        -2.4385826691286638e-11,
+        -1.0550138540565968e-10,
+        -7.450580596923828e-08
+      ],
+      "labels": [
+        "solar#0",
+        "solar#1",
+        "solar#2",
+        "solar#3",
+        "solar#4",
+        "solar#5",
+        "wind#6",
+        "wind#7",
+        "wind#8",
+        "wind#9",
+        "wind#10",
+        "wind#11",
+        "BIT (Bituminous Coal)#12",
+        "NG (Natural Gas)#13",
+        "NUC (Nuclear)#14",
+        "NG (Natural Gas)#15",
+        "NG (Natural Gas)#16",
+        "NUC (Nuclear)#17",
+        "LOAD#0"
+      ],
+      "misaligned_but_zero_regret": [],
+      "E1_gap": 32785.7923194319
+    },
+    "I1": {
+      "sizes": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        25,
+        26,
+        27,
+        30,
+        50,
+        100,
+        200,
+        300,
+        400,
+        450,
+        475,
+        490,
+        500
+      ],
+      "uplift_sizes": [
+        0,
+        5,
+        25,
+        30,
+        50,
+        100,
+        200,
+        400,
+        500
+      ],
+      "cover_size": 30,
+      "curves": {
+        "tail_first": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886667052895
+          },
+          {
+            "m": 1,
+            "Delta": 48744.36396081373,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 46679.14621684328,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 40462.86772358045,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 17270.96779053304
+          },
+          {
+            "m": 10,
+            "Delta": 30255.82968856767,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 10731.12754951045,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 3885.416603459307
+          },
+          {
+            "m": 26,
+            "Delta": 8590.026547670364,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 6443.694962240756,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": -2.812594175338745e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.834811988985166e-05
+          },
+          {
+            "m": 50,
+            "Delta": -3.4943222999572754e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.5533484808402136e-05
+          },
+          {
+            "m": 100,
+            "Delta": -4.507601261138916e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.638406699086772e-05
+          },
+          {
+            "m": 200,
+            "Delta": -4.049390554428101e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.063028947915882e-05
+          },
+          {
+            "m": 300,
+            "Delta": -3.937631845474243e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 400,
+            "Delta": -3.896653652191162e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.993181937607005e-05
+          },
+          {
+            "m": 450,
+            "Delta": -3.2223761081695557e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 475,
+            "Delta": -5.7853758335113525e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": -5.882233381271362e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.368143320083618e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.157769192010164e-05
+          }
+        ],
+        "tail_first_mzero": 30,
+        "cover_first": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886667052895
+          },
+          {
+            "m": 1,
+            "Delta": 50809.15828994289,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.158290311694,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50809.158288832754,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 25457.17764537499
+          },
+          {
+            "m": 10,
+            "Delta": 41625.436278648674,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 25,
+            "Delta": 11771.143494758755,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true,
+            "U": 5996.921475766358
+          },
+          {
+            "m": 26,
+            "Delta": 9397.528782878071,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 27,
+            "Delta": 7018.6834850385785,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 30,
+            "Delta": -1.3485550880432129e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.929078568238765e-05
+          },
+          {
+            "m": 50,
+            "Delta": -3.5800039768218994e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.572707803163212e-05
+          },
+          {
+            "m": 100,
+            "Delta": -4.6193599700927734e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.697186886915006e-05
+          },
+          {
+            "m": 200,
+            "Delta": -4.459172487258911e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.083998166810488e-05
+          },
+          {
+            "m": 300,
+            "Delta": -4.507601261138916e-07,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 400,
+            "Delta": -1.166015863418579e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.143091948411893e-05
+          },
+          {
+            "m": 450,
+            "Delta": -8.67992639541626e-07,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 475,
+            "Delta": -2.596527338027954e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": -5.055218935012817e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.7034194469451904e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.0976406782865524e-05
+          }
+        ],
+        "cover_first_mzero": 30,
+        "nontail_first": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886667052895
+          },
+          {
+            "m": 1,
+            "Delta": 50809.158289622515,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.15828904882,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50809.15828895196,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886669199826
+          },
+          {
+            "m": 10,
+            "Delta": 50793.364921916276,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 49652.70463055745,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23498.281035244436
+          },
+          {
+            "m": 26,
+            "Delta": 49651.987597092986,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 49651.98759752512,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 49651.987596683204,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23497.564002986503
+          },
+          {
+            "m": 50,
+            "Delta": 49651.987597662956,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23497.56399758719
+          },
+          {
+            "m": 100,
+            "Delta": 48399.24608177319,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 22927.70869794523
+          },
+          {
+            "m": 200,
+            "Delta": 47372.880147162825,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 22229.096035060047
+          },
+          {
+            "m": 300,
+            "Delta": 46156.077912230045,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 29040.120039407164,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 14024.172171961589
+          },
+          {
+            "m": 450,
+            "Delta": 16163.975789103657,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 2746.7539916336536,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 490,
+            "Delta": -4.351139068603516e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.39049506187439e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.758621798828244e-05
+          }
+        ],
+        "nontail_first_mzero": 490,
+        "random0": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886667052895
+          },
+          {
+            "m": 1,
+            "Delta": 50785.40315501019,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50785.40315293521,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50600.85766383633,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23654.642410527187
+          },
+          {
+            "m": 10,
+            "Delta": 50593.21157169342,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 46586.638207580894,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 21051.313165838037
+          },
+          {
+            "m": 26,
+            "Delta": 46586.638207145035,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 46586.63820690289,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 46583.62800845131,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 21153.093020146374
+          },
+          {
+            "m": 50,
+            "Delta": 46385.25241063535,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 21173.094359273313
+          },
+          {
+            "m": 100,
+            "Delta": 44291.489136803895,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 21719.220735552255
+          },
+          {
+            "m": 200,
+            "Delta": 37824.04863431677,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 20017.279790710716
+          },
+          {
+            "m": 300,
+            "Delta": 26087.220459520817,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 15593.331918817014,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 6738.814517466351
+          },
+          {
+            "m": 450,
+            "Delta": 9478.133528914303,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 7529.412178397179,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 490,
+            "Delta": 3706.5206424854696,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 500,
+            "Delta": -5.070120096206665e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 4.95465355925262e-05
+          }
+        ],
+        "random0_mzero": 500,
+        "random1": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.886667052895
+          },
+          {
+            "m": 1,
+            "Delta": 50809.15828965977,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.15828914195,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50809.15828920156,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23688.88666870247
+          },
+          {
+            "m": 10,
+            "Delta": 50621.1473521553,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 50599.470896817744,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23732.115367973274
+          },
+          {
+            "m": 26,
+            "Delta": 50599.470895629376,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 50599.47089533508,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 50599.47089579329,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 24744.413931237483
+          },
+          {
+            "m": 50,
+            "Delta": 48572.13775681332,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 23448.60986302081
+          },
+          {
+            "m": 100,
+            "Delta": 44255.183159757406,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 22323.721136460896
+          },
+          {
+            "m": 200,
+            "Delta": 32670.520130302757,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 17209.073386213873
+          },
+          {
+            "m": 300,
+            "Delta": 20106.403321590275,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 9958.948517147452,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null,
+            "U": 4631.030381982215
+          },
+          {
+            "m": 450,
+            "Delta": 5480.477451872081,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 1.1585652828216553e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": -5.7034194469451904e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.4836273193359375e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true,
+            "U": 5.189512739889324e-05
+          }
+        ],
+        "random1_mzero": 475,
+        "random2": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50809.15828929469,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.158288072795,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50809.1582900621,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50626.3779370375,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 50251.99617486447,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 50251.996176641434,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 50251.99617635459,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 48203.55719388649,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 44195.602850269526,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 41906.10389041528,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 31366.640710398555,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 25219.208229940385,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 13668.676531452686,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 450,
+            "Delta": 7978.649556484073,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 5861.476367499679,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": 1761.2659365348518,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.036592483520508e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random2_mzero": 500,
+        "random3": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50800.605849478394,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50800.60584919155,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50590.9184563458,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50564.830013055354,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 50526.96804753691,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 50526.968045927584,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 50526.968047469854,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 50503.43207319826,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 50420.2357577607,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 42303.5096286796,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 34503.28296553716,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 24741.510615382344,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 10232.113127853721,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 450,
+            "Delta": 7586.795581724495,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 3646.852050483227,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 490,
+            "Delta": 2730.43327428028,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 500,
+            "Delta": -4.958361387252808e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random3_mzero": 500,
+        "random4": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50809.1582891494,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.15828904882,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50771.844459269196,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50770.466404456645,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 48689.62996792048,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 48659.3545172289,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 48656.19584461674,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 48653.03717133403,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 46422.995981607586,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 42659.45626184344,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 35518.55485525355,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 23681.576334726065,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 9610.85210832581,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 450,
+            "Delta": 3867.411768697202,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 475,
+            "Delta": 2191.814774956554,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": 2191.814771294594,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.364418029785156e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random4_mzero": 500,
+        "random5": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50809.1582890898,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50789.08419524506,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50785.925522349775,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50785.92552172765,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 50755.34491766244,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 50755.34491825476,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 50755.34491878003,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 48773.27904134244,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 48697.85123439133,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 46995.70049748197,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 33779.190245233476,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 27059.636162418872,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 13452.603830743581,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 450,
+            "Delta": 5799.55242311582,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 475,
+            "Delta": 4299.891006607562,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": 1695.9792495630682,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.89713454246521e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random5_mzero": 500,
+        "random6": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50809.15828919783,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.15828911215,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50806.14808992669,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50759.830532010645,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 50723.38809959963,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 50718.66213641688,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 50718.662136763334,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 50715.50346301496,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 46702.607306759804,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 44513.292005084455,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 34208.31519489363,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 25402.624954331666,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 8068.284978676587,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 450,
+            "Delta": 6430.608454149216,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 4167.065154768527,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": 2108.881917681545,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.044043064117432e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random6_mzero": 500,
+        "random7": [
+          {
+            "m": 0,
+            "Delta": 50809.15828907862,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 1,
+            "Delta": 50809.158289495856,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 2,
+            "Delta": 50809.15828931704,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 5,
+            "Delta": 50806.14808997512,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 10,
+            "Delta": 50806.14809035137,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 25,
+            "Delta": 48410.638732895255,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 26,
+            "Delta": 48410.63873304054,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 27,
+            "Delta": 48410.638733647764,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 30,
+            "Delta": 48220.18581511825,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 50,
+            "Delta": 48176.35658735782,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 100,
+            "Delta": 45686.69097595289,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 200,
+            "Delta": 37541.12499573454,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 300,
+            "Delta": 21318.805339194834,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 400,
+            "Delta": 13077.102973829955,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 450,
+            "Delta": 6125.452702768147,
+            "closed_form": null,
+            "cond_a": null,
+            "cond_b": null
+          },
+          {
+            "m": 475,
+            "Delta": 4177.64263286069,
+            "closed_form": false,
+            "cond_a": false,
+            "cond_b": true
+          },
+          {
+            "m": 490,
+            "Delta": -6.891787052154541e-07,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          },
+          {
+            "m": 500,
+            "Delta": -5.755573511123657e-06,
+            "closed_form": true,
+            "cond_a": true,
+            "cond_b": true
+          }
+        ],
+        "random7_mzero": 490
+      }
+    },
+    "I2": {
+      "per_agent": [
+        {
+          "label": "solar#0",
+          "c": -13106.936962180449,
+          "n_viol": 5392,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#1",
+          "c": -11843.70947514314,
+          "n_viol": 5392,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "solar#2",
+          "c": -9506.309981985718,
+          "n_viol": 7252,
+          "t0_spread": 1.8189894035458565e-12,
+          "aligned": false
+        },
+        {
+          "label": "solar#3",
+          "c": -9015.72057084811,
+          "n_viol": 3432,
+          "t0_spread": 1.8189894035458565e-12,
+          "aligned": false
+        },
+        {
+          "label": "solar#4",
+          "c": -7728.094904970654,
+          "n_viol": 5292,
+          "t0_spread": 9.094947017729282e-13,
+          "aligned": false
+        },
+        {
+          "label": "solar#5",
+          "c": -7924.089189957439,
+          "n_viol": 5392,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#6",
+          "c": -40388.41454235252,
+          "n_viol": 6460,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#7",
+          "c": -16363.218683477065,
+          "n_viol": 6484,
+          "t0_spread": 3.637978807091713e-12,
+          "aligned": false
+        },
+        {
+          "label": "wind#8",
+          "c": -26398.80214634746,
+          "n_viol": 5948,
+          "t0_spread": 3.637978807091713e-12,
+          "aligned": false
+        },
+        {
+          "label": "wind#9",
+          "c": -17565.349202759604,
+          "n_viol": 7478,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#10",
+          "c": -12223.725693886658,
+          "n_viol": 8346,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "wind#11",
+          "c": -9122.182172173567,
+          "n_viol": 6950,
+          "t0_spread": 0.0,
+          "aligned": false
+        },
+        {
+          "label": "BIT (Bituminous Coal)#12",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NG (Natural Gas)#13",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NUC (Nuclear)#14",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "NG (Natural Gas)#15",
+          "c": -34185.5660902404,
+          "n_viol": 7520,
+          "t0_spread": 2.1827872842550278e-11,
+          "aligned": false
+        },
+        {
+          "label": "NG (Natural Gas)#16",
+          "c": -598.995787415663,
+          "n_viol": 6572,
+          "t0_spread": 3.410605131648481e-13,
+          "aligned": false
+        },
+        {
+          "label": "NUC (Nuclear)#17",
+          "c": 0.0,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        },
+        {
+          "label": "LOAD#0",
+          "c": 1256232.525601402,
+          "n_viol": 0,
+          "t0_spread": 0.0,
+          "aligned": true
+        }
+      ],
+      "sum_c": 1040261.4101976635,
+      "pairs_per_agent": 9400,
+      "Delta_tail_cert": 10731.12754965946,
+      "violation_edges": 9400,
+      "violation_pairs": 9400,
+      "koenig_cover": 20,
+      "cover_tail": 20,
+      "cover_nontail": 0,
+      "cover_cond_b": true,
+      "Delta_cover": -2.2202730178833008e-06,
+      "closed_form_agree": 49,
+      "closed_form_tested": 49
+    },
+    "I3": {
+      "rows": [
+        {
+          "set": "energy_only",
+          "J": 0,
+          "rank": 0,
+          "Delta": 50809.158290587366,
+          "Delta_rel": 0.002100141789244428,
+          "gap_rung": "closed-form",
+          "clearing_residual": 0.0,
+          "misalign_by_tech": {
+            "solar": 14512.040973065472,
+            "wind": 29609.987866382882,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 6687.129451139281,
+            "NUC (Nuclear)": 2.1464074961841106e-10,
+            "LOAD": 1.1175870895385742e-08
+          },
+          "U": 23688.886619655972,
+          "regret_by_tech": {
+            "solar": 5612.964531661106,
+            "wind": 11459.748514731857,
+            "BIT (Bituminous Coal)": -1.2813979916482192e-11,
+            "NG (Natural Gas)": 6616.173573263279,
+            "NUC (Nuclear)": -2.6193447411060333e-10,
+            "LOAD": 0.0
+          },
+          "g_by_tech": {
+            "solar": -8899.076441404359,
+            "wind": -18150.239351651046,
+            "BIT (Bituminous Coal)": -1.2813979916482192e-11,
+            "NG (Natural Gas)": -70.95587787600162,
+            "NUC (Nuclear)": -1.7826096154749393e-10,
+            "LOAD": -7.450580596923828e-08
+          },
+          "n_agents_regret": 14,
+          "bound_active": 0,
+          "inaccurate": 0,
+          "da_shift_max": 6521.69,
+          "share_closed": 0.0
+        },
+        {
+          "set": "tail_cert",
+          "J": 2,
+          "rank": 2,
+          "Delta": 10731.12754965946,
+          "Delta_rel": 0.00044355958986486604,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.9073486328125e-06,
+          "misalign_by_tech": {
+            "solar": 3368.7337349723675,
+            "wind": 7357.675166673376,
+            "BIT (Bituminous Coal)": -5.960464477539063e-08,
+            "NG (Natural Gas)": 4.718651711940765,
+            "NUC (Nuclear)": 1.4901161193847656e-06,
+            "LOAD": 1.862645149230957e-09
+          },
+          "U": 1756.293552025978,
+          "regret_by_tech": {
+            "solar": 628.9955374392011,
+            "wind": 1122.5793460067216,
+            "BIT (Bituminous Coal)": 5.185604095458984e-06,
+            "NG (Natural Gas)": 4.718655809760094,
+            "NUC (Nuclear)": 4.887580871582031e-06,
+            "LOAD": 2.6971101760864258e-06
+          },
+          "g_by_tech": {
+            "solar": -2739.7381975505286,
+            "wind": -6235.0958206831665,
+            "BIT (Bituminous Coal)": 2.5779008865356445e-06,
+            "NG (Natural Gas)": 7.623775294587176e-06,
+            "NUC (Nuclear)": 5.0110356824006885e-06,
+            "LOAD": 2.4810433387756348e-06
+          },
+          "n_agents_regret": 13,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1813.4475653232619,
+          "share_closed": 0.7887954079403151
+        },
+        {
+          "set": "tilt",
+          "J": 2,
+          "rank": 2,
+          "Delta": 12657.621812772006,
+          "Delta_rel": 0.0005231891536053823,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.384185791015625e-06,
+          "misalign_by_tech": {
+            "solar": 240.3776530973264,
+            "wind": 554.4505651748623,
+            "BIT (Bituminous Coal)": -5.960464477539063e-08,
+            "NG (Natural Gas)": 163.15072268247604,
+            "NUC (Nuclear)": 3.5762786865234375e-06,
+            "LOAD": 11699.642874982208
+          },
+          "U": 12223.353906142132,
+          "regret_by_tech": {
+            "solar": 126.18385031716025,
+            "wind": 304.1104872074793,
+            "BIT (Bituminous Coal)": 5.185604095458984e-06,
+            "NG (Natural Gas)": 93.41668576002121,
+            "NUC (Nuclear)": 5.960464477539063e-08,
+            "LOAD": 11699.642877612263
+          },
+          "g_by_tech": {
+            "solar": -114.19380279665529,
+            "wind": -250.34007798425864,
+            "BIT (Bituminous Coal)": 2.5779008865356445e-06,
+            "NG (Natural Gas)": -69.73403879071923,
+            "NUC (Nuclear)": 5.070640327176079e-06,
+            "LOAD": 2.4586915969848633e-06
+          },
+          "n_agents_regret": 13,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 99.26914515664849,
+          "share_closed": 0.7508791281213393
+        },
+        {
+          "set": "iso_ladder",
+          "J": 7,
+          "rank": 7,
+          "Delta": 498.6702953539789,
+          "Delta_rel": 2.0611999126971674e-05,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.039836883544922e-06,
+          "misalign_by_tech": {
+            "solar": 161.39136758283712,
+            "wind": 337.27893257234246,
+            "BIT (Bituminous Coal)": -1.1920928955078125e-07,
+            "NG (Natural Gas)": 1.2516975402832031e-06,
+            "NUC (Nuclear)": -1.0132789611816406e-06,
+            "LOAD": -1.1175870895385742e-08
+          },
+          "U": 0.44217552669579163,
+          "regret_by_tech": {
+            "solar": 1.4992605429142714e-05,
+            "wind": 0.4421411514049396,
+            "BIT (Bituminous Coal)": 5.230307579040527e-06,
+            "NG (Natural Gas)": 6.0498714447021484e-06,
+            "NUC (Nuclear)": 5.39049506187439e-06,
+            "LOAD": 2.7120113372802734e-06
+          },
+          "g_by_tech": {
+            "solar": -161.39135251229345,
+            "wind": -336.83679133944224,
+            "BIT (Bituminous Coal)": 2.7418136596679688e-06,
+            "NG (Natural Gas)": 8.413536837861102e-06,
+            "NUC (Nuclear)": 5.350037099560723e-06,
+            "LOAD": 2.5033950805664062e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1038.0868934653147,
+          "share_closed": 0.990185424987716
+        },
+        {
+          "set": "iso_options",
+          "J": 7,
+          "rank": 7,
+          "Delta": -2.115964889526367e-06,
+          "Delta_rel": -8.746112784733008e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.7881393432617188e-06,
+          "misalign_by_tech": {
+            "solar": 4.6566128730773926e-09,
+            "wind": 3.026798367500305e-09,
+            "BIT (Bituminous Coal)": 9.313225746154785e-10,
+            "NG (Natural Gas)": 2.0954757928848267e-09,
+            "NUC (Nuclear)": 3.4924596548080444e-09,
+            "LOAD": 2.3283064365386963e-10
+          },
+          "U": 4.977232310920954e-05,
+          "regret_by_tech": {
+            "solar": 1.571973552927375e-05,
+            "wind": 1.5797733794897795e-05,
+            "BIT (Bituminous Coal)": 2.5788904167711735e-06,
+            "NG (Natural Gas)": 7.85046722739935e-06,
+            "NUC (Nuclear)": 5.340727511793375e-06,
+            "LOAD": 2.4847686290740967e-06
+          },
+          "g_by_tech": {
+            "solar": 1.571292341395747e-05,
+            "wind": 1.579232502990635e-05,
+            "BIT (Bituminous Coal)": 2.5779008865356445e-06,
+            "NG (Natural Gas)": 7.847292712494891e-06,
+            "NUC (Nuclear)": 5.338861228665337e-06,
+            "LOAD": 2.428889274597168e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1299.8330844481466,
+          "share_closed": 1.0000000000416454
+        },
+        {
+          "set": "iso_all",
+          "J": 15,
+          "rank": 13,
+          "Delta": -2.8289854526519775e-05,
+          "Delta_rel": -1.1693306423813814e-12,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.0531158447265625e-06,
+          "misalign_by_tech": {
+            "solar": 9.639188647270203e-08,
+            "wind": 1.0011717677116394e-08,
+            "BIT (Bituminous Coal)": 3.14321368932724e-08,
+            "NG (Natural Gas)": 4.819594323635101e-08,
+            "NUC (Nuclear)": 3.306195139884949e-08,
+            "LOAD": 1.8510036170482635e-08
+          },
+          "U": 5.157478153705597e-05,
+          "regret_by_tech": {
+            "solar": 1.6570265870541334e-05,
+            "wind": 1.6238540410995483e-05,
+            "BIT (Bituminous Coal)": 2.6248162612318993e-06,
+            "NG (Natural Gas)": 8.030736353248358e-06,
+            "NUC (Nuclear)": 5.446840077638626e-06,
+            "LOAD": 2.6635825634002686e-06
+          },
+          "g_by_tech": {
+            "solar": 1.64728826348437e-05,
+            "wind": 1.6224458704527933e-05,
+            "BIT (Bituminous Coal)": 2.592802047729492e-06,
+            "NG (Natural Gas)": 7.98140316323952e-06,
+            "NUC (Nuclear)": 5.413367034634575e-06,
+            "LOAD": 2.592802047729492e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1054.913757044774,
+          "share_closed": 1.0000000005567866
+        },
+        {
+          "set": "price_swap",
+          "J": 2,
+          "rank": 2,
+          "Delta": 9452.79614887014,
+          "Delta_rel": 0.00039072113936452845,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 6.556510925292969e-07,
+          "misalign_by_tech": {
+            "solar": 2705.915894092468,
+            "wind": 6746.880253956304,
+            "BIT (Bituminous Coal)": -5.960464477539063e-08,
+            "NG (Natural Gas)": 9.5367431640625e-07,
+            "NUC (Nuclear)": -4.172325134277344e-07,
+            "LOAD": -1.862645149230957e-09
+          },
+          "U": 3.5704192689881893,
+          "regret_by_tech": {
+            "solar": 0.31877133730449714,
+            "wind": 3.2516339208668796,
+            "BIT (Bituminous Coal)": 4.857778549194336e-06,
+            "NG (Natural Gas)": 4.5299530029296875e-06,
+            "NUC (Nuclear)": 2.9355287551879883e-06,
+            "LOAD": 1.687556505203247e-06
+          },
+          "g_by_tech": {
+            "solar": -2705.5971227664286,
+            "wind": -6743.628620046303,
+            "BIT (Bituminous Coal)": 2.339482307434082e-06,
+            "NG (Natural Gas)": 6.923420718476336e-06,
+            "NUC (Nuclear)": 2.9695765988435596e-06,
+            "LOAD": 1.6093254089355469e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1635.6597584027284,
+          "share_closed": 0.8139548761109606
+        },
+        {
+          "set": "price_options",
+          "J": 5,
+          "rank": 4,
+          "Delta": 9452.796146985143,
+          "Delta_rel": 0.00039072113928661416,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 1.7881393432617188e-06,
+          "misalign_by_tech": {
+            "solar": 2705.915894089907,
+            "wind": 6746.880253952986,
+            "BIT (Bituminous Coal)": -2.384185791015625e-07,
+            "NG (Natural Gas)": 5.364418029785156e-07,
+            "NUC (Nuclear)": 1.7881393432617188e-06,
+            "LOAD": -3.026798367500305e-09
+          },
+          "U": 3.5704257257457357,
+          "regret_by_tech": {
+            "solar": 0.31877449006424285,
+            "wind": 3.2516365637420677,
+            "BIT (Bituminous Coal)": 4.30084764957428e-06,
+            "NG (Natural Gas)": 4.123896360397339e-06,
+            "NUC (Nuclear)": 4.604342393577099e-06,
+            "LOAD": 1.642853021621704e-06
+          },
+          "g_by_tech": {
+            "solar": -2705.5971195477778,
+            "wind": -6743.628617338017,
+            "BIT (Bituminous Coal)": 1.8123537302017212e-06,
+            "NG (Natural Gas)": 6.576968720719378e-06,
+            "NUC (Nuclear)": 4.6681925596203655e-06,
+            "LOAD": 1.4901161193847656e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1893.0671383893687,
+          "share_closed": 0.8139548761480602
+        },
+        {
+          "set": "weather_index",
+          "J": 22,
+          "rank": 18,
+          "Delta": 7.525086402893066e-07,
+          "Delta_rel": 3.110413349500119e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.9802322387695312e-06,
+          "misalign_by_tech": {
+            "solar": 4.511093720793724e-10,
+            "wind": 2.9103830456733704e-10,
+            "BIT (Bituminous Coal)": 1.3969838619232178e-09,
+            "NG (Natural Gas)": 1.6152625903487206e-09,
+            "NUC (Nuclear)": 1.4551915228366852e-11,
+            "LOAD": 1.1175870895385742e-08
+          },
+          "U": 4.513457133725751e-05,
+          "regret_by_tech": {
+            "solar": 1.4232664398150519e-05,
+            "wind": 1.4106886737863533e-05,
+            "BIT (Bituminous Coal)": 2.4208566173911095e-06,
+            "NG (Natural Gas)": 7.14173074811697e-06,
+            "NUC (Nuclear)": 4.729037755168974e-06,
+            "LOAD": 2.5033950805664062e-06
+          },
+          "g_by_tech": {
+            "solar": 1.424021138518583e-05,
+            "wind": 1.4114314581092913e-05,
+            "BIT (Bituminous Coal)": 2.421438694000244e-06,
+            "NG (Natural Gas)": 7.14507549123482e-06,
+            "NUC (Nuclear)": 4.731638910016045e-06,
+            "LOAD": 2.4102628231048584e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 2.4586603193918677,
+          "share_closed": 0.9999999999851895
+        },
+        {
+          "set": "load_index",
+          "J": 8,
+          "rank": 7,
+          "Delta": -2.1979212760925293e-06,
+          "Delta_rel": -9.084870674282526e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.205371856689453e-06,
+          "misalign_by_tech": {
+            "solar": 4.94765117764473e-10,
+            "wind": 9.022187441587448e-10,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 2.9103830456733704e-11,
+            "NUC (Nuclear)": 2.6193447411060333e-10,
+            "LOAD": 7.450580596923828e-09
+          },
+          "U": 4.7533791075693443e-05,
+          "regret_by_tech": {
+            "solar": 1.4993718650657684e-05,
+            "wind": 1.5114099369384348e-05,
+            "BIT (Bituminous Coal)": 2.5235931389033794e-06,
+            "NG (Natural Gas)": 7.366885256487876e-06,
+            "NUC (Nuclear)": 4.957593773724511e-06,
+            "LOAD": 2.5779008865356445e-06
+          },
+          "g_by_tech": {
+            "solar": 1.4997667676652782e-05,
+            "wind": 1.5118047485884745e-05,
+            "BIT (Bituminous Coal)": 2.5257468223571777e-06,
+            "NG (Natural Gas)": 7.370455554291766e-06,
+            "NUC (Nuclear)": 4.958881618222222e-06,
+            "LOAD": 2.4922192096710205e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 40.78115297687074,
+          "share_closed": 1.0000000000432583
+        },
+        {
+          "set": "exchange_all",
+          "J": 33,
+          "rank": 27,
+          "Delta": -2.60770320892334e-07,
+          "Delta_rel": -1.0778660122030115e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.410743713378906e-06,
+          "misalign_by_tech": {
+            "solar": 3.259629011154175e-09,
+            "wind": 5.122274160385132e-09,
+            "BIT (Bituminous Coal)": 1.3969838619232178e-09,
+            "NG (Natural Gas)": 4.190951585769653e-09,
+            "NUC (Nuclear)": 1.6298145055770874e-09,
+            "LOAD": -4.656612873077393e-10
+          },
+          "U": 3.5910168662667274e-05,
+          "regret_by_tech": {
+            "solar": 1.1620984878391027e-05,
+            "wind": 1.1104682926088572e-05,
+            "BIT (Bituminous Coal)": 1.9102590158581734e-06,
+            "NG (Natural Gas)": 5.720939952880144e-06,
+            "NUC (Nuclear)": 3.8061407394707203e-06,
+            "LOAD": 1.7471611499786377e-06
+          },
+          "g_by_tech": {
+            "solar": 1.1615104085649364e-05,
+            "wind": 1.109845925384434e-05,
+            "BIT (Bituminous Coal)": 1.9073486328125e-06,
+            "NG (Natural Gas)": 5.716426661774676e-06,
+            "NUC (Nuclear)": 3.8040416256990284e-06,
+            "LOAD": 1.6987323760986328e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 78.70756209650827,
+          "share_closed": 1.0000000000051323
+        },
+        {
+          "set": "tech_PRS",
+          "J": 5,
+          "rank": 5,
+          "Delta": -5.364418029785156e-06,
+          "Delta_rel": -2.217324367960481e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.708766937255859e-06,
+          "misalign_by_tech": {
+            "solar": 4.423782229423523e-09,
+            "wind": 4.190951585769653e-09,
+            "BIT (Bituminous Coal)": 9.313225746154785e-10,
+            "NG (Natural Gas)": 2.3283064365386963e-10,
+            "NUC (Nuclear)": 1.6298145055770874e-09,
+            "LOAD": 6.984919309616089e-10
+          },
+          "U": 3.897154238075018e-05,
+          "regret_by_tech": {
+            "solar": 1.2279488146305084e-05,
+            "wind": 1.2086238712072372e-05,
+            "BIT (Bituminous Coal)": 2.1194573491811752e-06,
+            "NG (Natural Gas)": 6.2568578869104385e-06,
+            "NUC (Nuclear)": 4.10981010645628e-06,
+            "LOAD": 2.119690179824829e-06
+          },
+          "g_by_tech": {
+            "solar": 1.2255854016984813e-05,
+            "wind": 1.2063309441145975e-05,
+            "BIT (Bituminous Coal)": 2.115964889526367e-06,
+            "NG (Natural Gas)": 6.245417884156268e-06,
+            "NUC (Nuclear)": 4.1020648495759815e-06,
+            "LOAD": 2.115964889526367e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 593.5603310847941,
+          "share_closed": 1.0000000001055798
+        },
+        {
+          "set": "tech_PRS+tail_cert",
+          "J": 6,
+          "rank": 6,
+          "Delta": -1.3493001461029053e-05,
+          "Delta_rel": -5.577186708856154e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.5762786865234375e-06,
+          "misalign_by_tech": {
+            "solar": 3.958120942115784e-09,
+            "wind": 3.725290298461914e-09,
+            "BIT (Bituminous Coal)": 9.313225746154785e-10,
+            "NG (Natural Gas)": 2.7939677238464355e-09,
+            "NUC (Nuclear)": 6.984919309616089e-10,
+            "LOAD": 1.1641532182693481e-09
+          },
+          "U": 4.0471204556524754e-05,
+          "regret_by_tech": {
+            "solar": 1.2803589925169945e-05,
+            "wind": 1.2561504263430834e-05,
+            "BIT (Bituminous Coal)": 2.1053128875792027e-06,
+            "NG (Natural Gas)": 6.4239720813930035e-06,
+            "NUC (Nuclear)": 4.2969477362930775e-06,
+            "LOAD": 2.2798776626586914e-06
+          },
+          "g_by_tech": {
+            "solar": 1.2780654287780635e-05,
+            "wind": 1.253828395419987e-05,
+            "BIT (Bituminous Coal)": 2.101995050907135e-06,
+            "NG (Natural Gas)": 6.413055947587054e-06,
+            "NUC (Nuclear)": 4.289027856430039e-06,
+            "LOAD": 2.2761523723602295e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1537.9195430158725,
+          "share_closed": 1.0000000002655625
+        },
+        {
+          "set": "exchange_all+iso_all",
+          "J": 47,
+          "rank": 37,
+          "Delta": -5.315989255905151e-06,
+          "Delta_rel": -2.197306856305282e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.887580871582031e-06,
+          "misalign_by_tech": {
+            "solar": 7.55535438656807e-08,
+            "wind": 7.532071322202682e-08,
+            "BIT (Bituminous Coal)": 8.149072527885437e-10,
+            "NG (Natural Gas)": 1.3632234185934067e-07,
+            "NUC (Nuclear)": 1.1920928955078125e-07,
+            "LOAD": -9.313225746154785e-09
+          },
+          "U": 5.2286974096205086e-05,
+          "regret_by_tech": {
+            "solar": 1.6012789274100214e-05,
+            "wind": 1.6059508197940886e-05,
+            "BIT (Bituminous Coal)": 2.8619833756238222e-06,
+            "NG (Natural Gas)": 8.802540833130479e-06,
+            "NUC (Nuclear)": 6.247923010960221e-06,
+            "LOAD": 2.302229404449463e-06
+          },
+          "g_by_tech": {
+            "solar": 1.5936440831865184e-05,
+            "wind": 1.598604012542637e-05,
+            "BIT (Bituminous Coal)": 2.86102294921875e-06,
+            "NG (Natural Gas)": 8.666856578156512e-06,
+            "NUC (Nuclear)": 6.128622771939263e-06,
+            "LOAD": 2.2351741790771484e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 2.836313598097661,
+          "share_closed": 1.0000000001046265
+        },
+        {
+          "set": "agent_PRS_nonconst",
+          "J": 16,
+          "rank": 15,
+          "Delta": 2.3469328880310059e-07,
+          "Delta_rel": 9.700794109827103e-15,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.6226043701171875e-06,
+          "misalign_by_tech": {
+            "solar": 7.2177499532699585e-09,
+            "wind": 5.3551048040390015e-09,
+            "BIT (Bituminous Coal)": 9.313225746154785e-10,
+            "NG (Natural Gas)": 3.026798367500305e-09,
+            "NUC (Nuclear)": 1.862645149230957e-09,
+            "LOAD": -2.3283064365386963e-10
+          },
+          "U": 4.080473445355892e-05,
+          "regret_by_tech": {
+            "solar": 1.2818432878702879e-05,
+            "wind": 1.2988573871552944e-05,
+            "BIT (Bituminous Coal)": 2.1782470867037773e-06,
+            "NG (Natural Gas)": 6.34300522506237e-06,
+            "NUC (Nuclear)": 4.2934552766382694e-06,
+            "LOAD": 2.1830201148986816e-06
+          },
+          "g_by_tech": {
+            "solar": 1.2769944078172557e-05,
+            "wind": 1.2938752661284525e-05,
+            "BIT (Bituminous Coal)": 2.209097146987915e-06,
+            "NG (Natural Gas)": 6.357176593110125e-06,
+            "NUC (Nuclear)": 4.2771534936036915e-06,
+            "LOAD": 2.175569534301758e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1675.2832607166338,
+          "share_closed": 0.9999999999953809
+        },
+        {
+          "set": "agent_PRS",
+          "J": 16,
+          "rank": 15,
+          "Delta": 2.3469328880310059e-07,
+          "Delta_rel": 9.700794109827103e-15,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.6226043701171875e-06,
+          "misalign_by_tech": {
+            "solar": 7.2177499532699585e-09,
+            "wind": 5.3551048040390015e-09,
+            "BIT (Bituminous Coal)": 9.313225746154785e-10,
+            "NG (Natural Gas)": 3.026798367500305e-09,
+            "NUC (Nuclear)": 1.862645149230957e-09,
+            "LOAD": -2.3283064365386963e-10
+          },
+          "U": 4.080473445355892e-05,
+          "regret_by_tech": {
+            "solar": 1.2818432878702879e-05,
+            "wind": 1.2988573871552944e-05,
+            "BIT (Bituminous Coal)": 2.1782470867037773e-06,
+            "NG (Natural Gas)": 6.34300522506237e-06,
+            "NUC (Nuclear)": 4.2934552766382694e-06,
+            "LOAD": 2.1830201148986816e-06
+          },
+          "g_by_tech": {
+            "solar": 1.2769944078172557e-05,
+            "wind": 1.2938752661284525e-05,
+            "BIT (Bituminous Coal)": 2.209097146987915e-06,
+            "NG (Natural Gas)": 6.357176593110125e-06,
+            "NUC (Nuclear)": 4.2771534936036915e-06,
+            "LOAD": 2.175569534301758e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1675.2832607166338,
+          "share_closed": 0.9999999999953809
+        },
+        {
+          "set": "complete",
+          "J": 501,
+          "rank": 500,
+          "Delta": -5.733221769332886e-06,
+          "Delta_rel": -2.369765418257764e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.172325134277344e-06,
+          "misalign_by_tech": {
+            "solar": 3.259629011154175e-09,
+            "wind": 1.7462298274040222e-09,
+            "BIT (Bituminous Coal)": 0.0,
+            "NG (Natural Gas)": 1.280568540096283e-09,
+            "NUC (Nuclear)": 6.984919309616089e-10,
+            "LOAD": 7.450580596923828e-09
+          },
+          "U": 5.140528082847595e-05,
+          "regret_by_tech": {
+            "solar": 1.589124440215528e-05,
+            "wind": 1.614689244888723e-05,
+            "BIT (Bituminous Coal)": 2.8921349439769983e-06,
+            "NG (Natural Gas)": 7.88288889452815e-06,
+            "NUC (Nuclear)": 5.779525963589549e-06,
+            "LOAD": 2.812594175338745e-06
+          },
+          "g_by_tech": {
+            "solar": 1.593923479958903e-05,
+            "wind": 1.619453996681841e-05,
+            "BIT (Bituminous Coal)": 2.896413207054138e-06,
+            "NG (Natural Gas)": 7.90317206697182e-06,
+            "NUC (Nuclear)": 5.794743628939614e-06,
+            "LOAD": 2.600252628326416e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 2268.662796314454,
+          "share_closed": 1.0000000001128384
+        },
+        {
+          "set": "tail_cert+tieAD",
+          "J": 12,
+          "rank": 12,
+          "Delta": -3.1404197216033936e-06,
+          "Delta_rel": -1.2980586404101982e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.9802322387695312e-06,
+          "misalign_by_tech": {
+            "solar": -3.637978807091713e-10,
+            "wind": -2.6193447411060333e-10,
+            "BIT (Bituminous Coal)": -2.980232238769531e-07,
+            "NG (Natural Gas)": 2.086162567138672e-06,
+            "NUC (Nuclear)": 3.7550926208496094e-06,
+            "LOAD": 6.51925802230835e-09
+          },
+          "U": 4.74125990876928e-05,
+          "regret_by_tech": {
+            "solar": 1.4852223102934659e-05,
+            "wind": 1.4902499970048666e-05,
+            "BIT (Bituminous Coal)": 5.042180418968201e-06,
+            "NG (Natural Gas)": 9.626150131225586e-06,
+            "NUC (Nuclear)": 2.514570951461792e-07,
+            "LOAD": 2.738088369369507e-06
+          },
+          "g_by_tech": {
+            "solar": 1.4848015780444257e-05,
+            "wind": 1.4897964319970924e-05,
+            "BIT (Bituminous Coal)": 2.6132911443710327e-06,
+            "NG (Natural Gas)": 7.295949748322528e-06,
+            "NUC (Nuclear)": 4.99427187605761e-06,
+            "LOAD": 2.4959444999694824e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 1575.476081089785,
+          "share_closed": 1.0000000000618081
+        },
+        {
+          "set": "iso_all+tieAD",
+          "J": 25,
+          "rank": 21,
+          "Delta": -8.158385753631592e-06,
+          "Delta_rel": -3.372180809606565e-13,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 3.814697265625e-06,
+          "misalign_by_tech": {
+            "solar": 9.057112038135529e-08,
+            "wind": 6.05359673500061e-08,
+            "BIT (Bituminous Coal)": 1.5832483768463135e-08,
+            "NG (Natural Gas)": 5.3783878684043884e-08,
+            "NUC (Nuclear)": 4.98257577419281e-08,
+            "LOAD": 5.5762939155101776e-08
+          },
+          "U": 5.166488699615002e-05,
+          "regret_by_tech": {
+            "solar": 1.6206351574510336e-05,
+            "wind": 1.6047037206590176e-05,
+            "BIT (Bituminous Coal)": 2.6394263841211796e-06,
+            "NG (Natural Gas)": 8.214788977056742e-06,
+            "NUC (Nuclear)": 5.495094228535891e-06,
+            "LOAD": 3.0621886253356934e-06
+          },
+          "g_by_tech": {
+            "solar": 1.6115254766191356e-05,
+            "wind": 1.598604012542637e-05,
+            "BIT (Bituminous Coal)": 2.6226043701171875e-06,
+            "NG (Natural Gas)": 8.160217097565692e-06,
+            "NUC (Nuclear)": 5.4431693570222706e-06,
+            "LOAD": 2.950429916381836e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 862.2593074665729,
+          "share_closed": 1.0000000001605691
+        },
+        {
+          "set": "exchange_all+tieAD",
+          "J": 43,
+          "rank": 37,
+          "Delta": -7.599592208862305e-07,
+          "Delta_rel": -3.141209521277348e-14,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 4.351139068603516e-06,
+          "misalign_by_tech": {
+            "solar": 3.4924596548080444e-09,
+            "wind": 3.725290298461914e-09,
+            "BIT (Bituminous Coal)": 1.3969838619232178e-09,
+            "NG (Natural Gas)": 3.026798367500305e-09,
+            "NUC (Nuclear)": 2.7939677238464355e-09,
+            "LOAD": 2.9103830456733704e-11
+          },
+          "U": 3.534398274496198e-05,
+          "regret_by_tech": {
+            "solar": 1.131970202550292e-05,
+            "wind": 1.1371215805411339e-05,
+            "BIT (Bituminous Coal)": 1.9691651687026024e-06,
+            "NG (Natural Gas)": 5.362322553992271e-06,
+            "NUC (Nuclear)": 3.686174750328064e-06,
+            "LOAD": 1.6354024410247803e-06
+          },
+          "g_by_tech": {
+            "solar": 1.131708086177241e-05,
+            "wind": 1.1366680155333597e-05,
+            "BIT (Bituminous Coal)": 1.9669532775878906e-06,
+            "NG (Natural Gas)": 5.358798793122332e-06,
+            "NUC (Nuclear)": 3.684832336148247e-06,
+            "LOAD": 1.5795230865478516e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 67.50597649617515,
+          "share_closed": 1.0000000000149571
+        },
+        {
+          "set": "tech_PRS+tieAD",
+          "J": 15,
+          "rank": 15,
+          "Delta": 0.0001794956624507904,
+          "Delta_rel": 7.419259723711101e-12,
+          "gap_rung": "barrier-tight",
+          "clearing_residual": 2.2649765014648438e-06,
+          "misalign_by_tech": {
+            "solar": 3.026798367500305e-09,
+            "wind": 1.862645149230957e-09,
+            "BIT (Bituminous Coal)": 6.984919309616089e-10,
+            "NG (Natural Gas)": 1.6298145055770874e-09,
+            "NUC (Nuclear)": 2.3283064365386963e-10,
+            "LOAD": 2.561137080192566e-09
+          },
+          "U": 3.734300844371319e-05,
+          "regret_by_tech": {
+            "solar": 1.2007192708551884e-05,
+            "wind": 1.1584721505641937e-05,
+            "BIT (Bituminous Coal)": 1.9363942556083202e-06,
+            "NG (Natural Gas)": 5.983805749565363e-06,
+            "NUC (Nuclear)": 3.9011938497424126e-06,
+            "LOAD": 1.9297003746032715e-06
+          },
+          "g_by_tech": {
+            "solar": 1.1983907825197093e-05,
+            "wind": 1.1560395250853617e-05,
+            "BIT (Bituminous Coal)": 1.9334256649017334e-06,
+            "NG (Natural Gas)": 5.973471692368548e-06,
+            "NUC (Nuclear)": 3.893448592862114e-06,
+            "LOAD": 1.9297003746032715e-06
+          },
+          "n_agents_regret": 0,
+          "bound_active": 19,
+          "inaccurate": 0,
+          "da_shift_max": 543.8660298228019,
+          "share_closed": 0.9999999964672577
+        }
+      ]
+    },
+    "I4": {
+      "path": [
+        {
+          "step": 0,
+          "added": null,
+          "Delta": 50809.15828907862,
+          "U": 23688.886667052895
+        },
+        {
+          "step": 1,
+          "added": "swap_ell",
+          "family": "ISO",
+          "Delta": -2.775341272354126e-06,
+          "U": 4.3443869799375534e-05
+        }
+      ],
+      "chosen": [
+        "bond",
+        "swap_ell"
+      ],
+      "n_candidates": 50
+    },
+    "I5": {
+      "energy_only": {
+        "misalign": {
+          "solar": 14512.040973065472,
+          "wind": 29609.987866382882,
+          "BIT (Bituminous Coal)": 0.0,
+          "NG (Natural Gas)": 6687.129451139281,
+          "NUC (Nuclear)": 2.1464074961841106e-10,
+          "LOAD": 1.1175870895385742e-08
+        },
+        "regret": {
+          "solar": 5612.964531661106,
+          "wind": 11459.748514731857,
+          "BIT (Bituminous Coal)": -1.2813979916482192e-11,
+          "NG (Natural Gas)": 6616.173573263279,
+          "NUC (Nuclear)": -2.6193447411060333e-10,
+          "LOAD": 0.0
+        },
+        "g": {
+          "solar": -8899.076441404359,
+          "wind": -18150.239351651046,
+          "BIT (Bituminous Coal)": -1.2813979916482192e-11,
+          "NG (Natural Gas)": -70.95587787600162,
+          "NUC (Nuclear)": -1.7826096154749393e-10,
+          "LOAD": -7.450580596923828e-08
+        }
+      },
+      "tail_cert": {
+        "misalign": {
+          "solar": 3368.7337349723675,
+          "wind": 7357.675166673376,
+          "BIT (Bituminous Coal)": -5.960464477539063e-08,
+          "NG (Natural Gas)": 4.718651711940765,
+          "NUC (Nuclear)": 1.4901161193847656e-06,
+          "LOAD": 1.862645149230957e-09
+        },
+        "regret": {
+          "solar": 628.9955374392011,
+          "wind": 1122.5793460067216,
+          "BIT (Bituminous Coal)": 5.185604095458984e-06,
+          "NG (Natural Gas)": 4.718655809760094,
+          "NUC (Nuclear)": 4.887580871582031e-06,
+          "LOAD": 2.6971101760864258e-06
+        },
+        "g": {
+          "solar": -2739.7381975505286,
+          "wind": -6235.0958206831665,
+          "BIT (Bituminous Coal)": 2.5779008865356445e-06,
+          "NG (Natural Gas)": 7.623775294587176e-06,
+          "NUC (Nuclear)": 5.0110356824006885e-06,
+          "LOAD": 2.4810433387756348e-06
+        }
+      },
+      "price_options": {
+        "misalign": {
+          "solar": 2705.915894089907,
+          "wind": 6746.880253952986,
+          "BIT (Bituminous Coal)": -2.384185791015625e-07,
+          "NG (Natural Gas)": 5.364418029785156e-07,
+          "NUC (Nuclear)": 1.7881393432617188e-06,
+          "LOAD": -3.026798367500305e-09
+        },
+        "regret": {
+          "solar": 0.31877449006424285,
+          "wind": 3.2516365637420677,
+          "BIT (Bituminous Coal)": 4.30084764957428e-06,
+          "NG (Natural Gas)": 4.123896360397339e-06,
+          "NUC (Nuclear)": 4.604342393577099e-06,
+          "LOAD": 1.642853021621704e-06
+        },
+        "g": {
+          "solar": -2705.5971195477778,
+          "wind": -6743.628617338017,
+          "BIT (Bituminous Coal)": 1.8123537302017212e-06,
+          "NG (Natural Gas)": 6.576968720719378e-06,
+          "NUC (Nuclear)": 4.6681925596203655e-06,
+          "LOAD": 1.4901161193847656e-06
+        }
+      },
+      "exchange_all": {
+        "misalign": {
+          "solar": 3.259629011154175e-09,
+          "wind": 5.122274160385132e-09,
+          "BIT (Bituminous Coal)": 1.3969838619232178e-09,
+          "NG (Natural Gas)": 4.190951585769653e-09,
+          "NUC (Nuclear)": 1.6298145055770874e-09,
+          "LOAD": -4.656612873077393e-10
+        },
+        "regret": {
+          "solar": 1.1620984878391027e-05,
+          "wind": 1.1104682926088572e-05,
+          "BIT (Bituminous Coal)": 1.9102590158581734e-06,
+          "NG (Natural Gas)": 5.720939952880144e-06,
+          "NUC (Nuclear)": 3.8061407394707203e-06,
+          "LOAD": 1.7471611499786377e-06
+        },
+        "g": {
+          "solar": 1.1615104085649364e-05,
+          "wind": 1.109845925384434e-05,
+          "BIT (Bituminous Coal)": 1.9073486328125e-06,
+          "NG (Natural Gas)": 5.716426661774676e-06,
+          "NUC (Nuclear)": 3.8040416256990284e-06,
+          "LOAD": 1.6987323760986328e-06
+        }
+      },
+      "tech_PRS": {
+        "misalign": {
+          "solar": 4.423782229423523e-09,
+          "wind": 4.190951585769653e-09,
+          "BIT (Bituminous Coal)": 9.313225746154785e-10,
+          "NG (Natural Gas)": 2.3283064365386963e-10,
+          "NUC (Nuclear)": 1.6298145055770874e-09,
+          "LOAD": 6.984919309616089e-10
+        },
+        "regret": {
+          "solar": 1.2279488146305084e-05,
+          "wind": 1.2086238712072372e-05,
+          "BIT (Bituminous Coal)": 2.1194573491811752e-06,
+          "NG (Natural Gas)": 6.2568578869104385e-06,
+          "NUC (Nuclear)": 4.10981010645628e-06,
+          "LOAD": 2.119690179824829e-06
+        },
+        "g": {
+          "solar": 1.2255854016984813e-05,
+          "wind": 1.2063309441145975e-05,
+          "BIT (Bituminous Coal)": 2.115964889526367e-06,
+          "NG (Natural Gas)": 6.245417884156268e-06,
+          "NUC (Nuclear)": 4.1020648495759815e-06,
+          "LOAD": 2.115964889526367e-06
+        }
+      },
+      "iso_all": {
+        "misalign": {
+          "solar": 9.639188647270203e-08,
+          "wind": 1.0011717677116394e-08,
+          "BIT (Bituminous Coal)": 3.14321368932724e-08,
+          "NG (Natural Gas)": 4.819594323635101e-08,
+          "NUC (Nuclear)": 3.306195139884949e-08,
+          "LOAD": 1.8510036170482635e-08
+        },
+        "regret": {
+          "solar": 1.6570265870541334e-05,
+          "wind": 1.6238540410995483e-05,
+          "BIT (Bituminous Coal)": 2.6248162612318993e-06,
+          "NG (Natural Gas)": 8.030736353248358e-06,
+          "NUC (Nuclear)": 5.446840077638626e-06,
+          "LOAD": 2.6635825634002686e-06
+        },
+        "g": {
+          "solar": 1.64728826348437e-05,
+          "wind": 1.6224458704527933e-05,
+          "BIT (Bituminous Coal)": 2.592802047729492e-06,
+          "NG (Natural Gas)": 7.98140316323952e-06,
+          "NUC (Nuclear)": 5.413367034634575e-06,
+          "LOAD": 2.592802047729492e-06
+        }
+      },
+      "greedy_best": {
+        "misalign": {
+          "solar": 3.4924596548080444e-09,
+          "wind": 4.6566128730773926e-09,
+          "BIT (Bituminous Coal)": 4.656612873077393e-10,
+          "NG (Natural Gas)": 2.3283064365386963e-10,
+          "NUC (Nuclear)": 1.1641532182693481e-09,
+          "LOAD": 9.313225746154785e-10
+        },
+        "regret": {
+          "solar": 1.3797020073980093e-05,
+          "wind": 1.3757438864558935e-05,
+          "BIT (Bituminous Coal)": 2.1766754798591137e-06,
+          "NG (Natural Gas)": 6.67286803945899e-06,
+          "NUC (Nuclear)": 4.610978066921234e-06,
+          "LOAD": 2.428889274597168e-06
+        },
+        "g": {
+          "solar": 1.3790673619951122e-05,
+          "wind": 1.3750865946349222e-05,
+          "BIT (Bituminous Coal)": 2.175569534301758e-06,
+          "NG (Natural Gas)": 6.670100978180926e-06,
+          "NUC (Nuclear)": 4.608704330166802e-06,
+          "LOAD": 2.3692846298217773e-06
+        }
+      }
+    },
+    "I7": {
+      "rows": [
+        {
+          "set": "tail_cert",
+          "U": 1756.293552025978,
+          "U_noclear": 1756.2935037016869,
+          "Delta": 10731.12754965946,
+          "counterparty_needed": true,
+          "iso_risk_cost": 1.7642974853515625e-05,
+          "iso_risk_cost_raw": 1.7642974853515625e-05
+        },
+        {
+          "set": "iso_all",
+          "U": 5.157478153705597e-05,
+          "U_noclear": 2.8312206268310547e-07,
+          "Delta": -2.8289854526519775e-05,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": 4.863739013671875e-05
+        },
+        {
+          "set": "price_options",
+          "U": 3.5704257257457357,
+          "U_noclear": 3.5703928413568065,
+          "Delta": 9452.796146985143,
+          "counterparty_needed": true,
+          "iso_risk_cost": 1.33514404296875e-05,
+          "iso_risk_cost_raw": 1.33514404296875e-05
+        },
+        {
+          "set": "exchange_all",
+          "U": 3.5910168662667274e-05,
+          "U_noclear": 6.258487701416016e-07,
+          "Delta": -2.60770320892334e-07,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": 2.288818359375e-05
+        },
+        {
+          "set": "tech_PRS",
+          "U": 3.897154238075018e-05,
+          "U_noclear": -1.0058283805847168e-07,
+          "Delta": -5.364418029785156e-06,
+          "counterparty_needed": false,
+          "iso_risk_cost": 0.0,
+          "iso_risk_cost_raw": 4.673004150390625e-05
+        }
+      ]
+    },
+    "I6": {
+      "rows": [
+        {
+          "eps": 0.1,
+          "beta": 0.95,
+          "tail": 20,
+          "tie": 10,
+          "Delta_energy_only": 17527.992857772857,
+          "Delta_tail_cert": 3575.3920329660177,
+          "Delta_price_options": 3148.1581738740206,
+          "Delta_exchange_all": -1.6540288925170898e-06,
+          "Delta_iso_all": -4.3686479330062866e-05,
+          "Delta_tech_PRS": -2.6036053895950317e-05,
+          "Delta_agent_PRS_nonconst": 2.504885196685791e-05,
+          "Delta_complete": 3.46451997756958e-07,
+          "U_energy_only": 7282.284430764845,
+          "U_tail_cert": 349.62973227730254,
+          "U_exchange_all": -7.002718484727666e-05,
+          "U_tech_PRS": -4.712957888841629e-05
+        },
+        {
+          "eps": 0.3,
+          "beta": 0.95,
+          "tail": 20,
+          "tie": 10,
+          "Delta_energy_only": 50809.158290587366,
+          "Delta_tail_cert": 10731.12754965946,
+          "Delta_price_options": 9452.796146985143,
+          "Delta_exchange_all": -2.60770320892334e-07,
+          "Delta_iso_all": -2.8289854526519775e-05,
+          "Delta_tech_PRS": -5.364418029785156e-06,
+          "Delta_agent_PRS_nonconst": 2.3469328880310059e-07,
+          "Delta_complete": -5.733221769332886e-06,
+          "U_energy_only": 23688.886619655972,
+          "U_tail_cert": 1756.293552025978,
+          "U_exchange_all": 3.5910168662667274e-05,
+          "U_tech_PRS": 3.897154238075018e-05
+        },
+        {
+          "eps": 0.5,
+          "beta": 0.95,
+          "tail": 20,
+          "tie": 10,
+          "Delta_energy_only": 80425.09873036668,
+          "Delta_tail_cert": 18287.886806052178,
+          "Delta_price_options": 4223.09842608124,
+          "Delta_exchange_all": -1.519918441772461e-06,
+          "Delta_iso_all": 2.5898218154907227e-05,
+          "Delta_tech_PRS": 1.2479722499847412e-06,
+          "Delta_agent_PRS_nonconst": 1.993030309677124e-06,
+          "Delta_complete": -1.0505318641662598e-06,
+          "U_energy_only": 35701.71564312582,
+          "U_tail_cert": 3703.105445103167,
+          "U_exchange_all": 4.278495907783508e-06,
+          "U_tech_PRS": -1.0445073712617159e-05
+        },
+        {
+          "eps": 0.7,
+          "beta": 0.95,
+          "tail": 20,
+          "tie": 10,
+          "Delta_energy_only": 115984.71229536086,
+          "Delta_tail_cert": 26646.631703604013,
+          "Delta_price_options": 11572.753757935017,
+          "Delta_exchange_all": -2.641230821609497e-06,
+          "Delta_iso_all": 3.737105529755354,
+          "Delta_tech_PRS": 8.270144462585449e-07,
+          "Delta_agent_PRS_nonconst": 2.767890691757202e-06,
+          "Delta_complete": 3.6545097827911377e-06,
+          "U_energy_only": 47489.589789775935,
+          "U_tail_cert": 2364.8350750895916,
+          "U_exchange_all": -5.531171336770058e-05,
+          "U_tech_PRS": -4.411174450069666e-05
+        },
+        {
+          "eps": 0.9,
+          "beta": 0.95,
+          "tail": 20,
+          "tie": 10,
+          "Delta_energy_only": 145225.43879374862,
+          "Delta_tail_cert": 34225.69259618968,
+          "Delta_price_options": 35157.57091966644,
+          "Delta_exchange_all": 1.255422830581665e-06,
+          "Delta_iso_all": 9.678304195404053e-06,
+          "Delta_tech_PRS": -3.9249658584594727e-05,
+          "Delta_agent_PRS_nonconst": 2.551823854446411e-06,
+          "Delta_complete": 2.261251211166382e-06,
+          "U_energy_only": 53147.462471056846,
+          "U_tail_cert": 1263.5570852981182,
+          "U_exchange_all": 4.589336458593607e-05,
+          "U_tech_PRS": 3.993767313659191e-05
+        },
+        {
+          "eps": 0.3,
+          "beta": 0.9,
+          "tail": 47,
+          "tie": 6,
+          "Delta_energy_only": 42855.75815599784,
+          "Delta_tail_cert": 7381.633253317326,
+          "Delta_price_options": 8039.2874401807785,
+          "Delta_exchange_all": -1.344829797744751e-06,
+          "Delta_iso_all": -7.79181718826294e-05,
+          "Delta_tech_PRS": -6.966292858123779e-07,
+          "Delta_agent_PRS_nonconst": 3.9283186197280884e-05,
+          "Delta_complete": -5.476176738739014e-07,
+          "U_energy_only": 17001.03765254192,
+          "U_tail_cert": 4549.427887180995,
+          "U_exchange_all": 2.6500929379835725e-05,
+          "U_tech_PRS": 5.147996125742793e-05
+        },
+        {
+          "eps": 0.3,
+          "beta": 0.99,
+          "tail": 0,
+          "tie": 6,
+          "Delta_energy_only": 59488.40725113824,
+          "Delta_tail_cert": 59488.40724982321,
+          "Delta_price_options": 2464.5202159397304,
+          "Delta_exchange_all": -5.088746547698975e-06,
+          "Delta_iso_all": -6.239861249923706e-06,
+          "Delta_tech_PRS": 7.453933358192444e-05,
+          "Delta_agent_PRS_nonconst": -7.864832878112793e-05,
+          "Delta_complete": -4.675239324569702e-06,
+          "U_energy_only": 32606.876415149865,
+          "U_tail_cert": 32606.876453960547,
+          "U_exchange_all": 4.5991939259693027e-05,
+          "U_tech_PRS": 4.069328133482486e-05
+        }
+      ]
+    },
+    "I9": {
+      "rows": [
+        {
+          "eps": 0.1,
+          "set": "energy_only",
+          "J_RA": 0,
+          "J_RN": 0,
+          "Delta_RA": 17527.992857772857,
+          "Delta_RN": 17453.18981540948,
+          "W_RA": 25519678.221658904,
+          "W_RN": 25518278.363362417,
+          "dW": 1399.8582964874804,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9492744248655482
+        },
+        {
+          "eps": 0.1,
+          "set": "tail_cert",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 3575.3920329660177,
+          "Delta_RN": 3536.6536402329803,
+          "W_RA": 25533630.82248371,
+          "W_RN": 25532194.899537593,
+          "dW": 1435.9229461178184,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9737306499146976
+        },
+        {
+          "eps": 0.1,
+          "set": "iso_ladder",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 165.9091449007392,
+          "Delta_RN": 165.8956071138382,
+          "W_RA": 25537040.305371776,
+          "W_RN": 25535565.657570712,
+          "dW": 1474.6478010639548,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9999908181754671
+        },
+        {
+          "eps": 0.1,
+          "set": "iso_options",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 2.473592758178711e-06,
+          "Delta_RN": 6.817281246185303e-07,
+          "W_RA": 25537206.214514203,
+          "W_RN": 25535731.553177144,
+          "dW": 1474.6613370589912,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.999999997228758
+        },
+        {
+          "eps": 0.1,
+          "set": "price_swap",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 3148.1581756547093,
+          "Delta_RN": 3146.2015970274806,
+          "W_RA": 25534058.056341022,
+          "W_RN": 25532585.3515808,
+          "dW": 1472.704760223627,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9986731998273668
+        },
+        {
+          "eps": 0.1,
+          "set": "price_options",
+          "J_RA": 5,
+          "J_RN": 6,
+          "Delta_RA": 3148.1581738740206,
+          "Delta_RN": 3146.201596662402,
+          "W_RA": 25534058.056342803,
+          "W_RN": 25532585.351581164,
+          "dW": 1472.7047616392374,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.998673200787323
+        },
+        {
+          "eps": 0.1,
+          "set": "weather_index",
+          "J_RA": 22,
+          "J_RN": 22,
+          "Delta_RA": -2.115964889526367e-06,
+          "Delta_RN": 9.909272193908691e-07,
+          "W_RA": 25537206.214518793,
+          "W_RN": 25535731.553176835,
+          "dW": 1474.661341957748,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 1.0000000005507117
+        },
+        {
+          "eps": 0.1,
+          "set": "load_index",
+          "J_RA": 8,
+          "J_RN": 8,
+          "Delta_RA": 1.0058283805847168e-06,
+          "Delta_RN": 1.9669532775878906e-06,
+          "W_RA": 25537206.21451567,
+          "W_RN": 25535731.55317586,
+          "dW": 1474.6613398119807,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9999999990956202
+        },
+        {
+          "eps": 0.1,
+          "set": "exchange_all",
+          "J_RA": 33,
+          "J_RN": 34,
+          "Delta_RA": -1.6540288925170898e-06,
+          "Delta_RN": 4.939734935760498e-06,
+          "W_RA": 25537206.21451833,
+          "W_RN": 25535731.553172886,
+          "dW": 1474.6613454446197,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 1.0000000029152354
+        },
+        {
+          "eps": 0.1,
+          "set": "tech_PRS",
+          "J_RA": 5,
+          "J_RN": 5,
+          "Delta_RA": -2.6036053895950317e-05,
+          "Delta_RN": 1.6763806343078613e-06,
+          "W_RA": 25537206.214542713,
+          "W_RN": 25535731.55317615,
+          "dW": 1474.6613665632904,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 1.0000000172362664
+        },
+        {
+          "eps": 0.1,
+          "set": "agent_PRS_nonconst",
+          "J_RA": 16,
+          "J_RN": 16,
+          "Delta_RA": 2.504885196685791e-05,
+          "Delta_RN": 2.205371856689453e-06,
+          "W_RA": 25537206.214491628,
+          "W_RN": 25535731.55317562,
+          "dW": 1474.6613160073757,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 0.9999999829531987
+        },
+        {
+          "eps": 0.1,
+          "set": "complete",
+          "J_RA": 501,
+          "J_RN": 501,
+          "Delta_RA": 3.46451997756958e-07,
+          "Delta_RN": 2.641230821609497e-06,
+          "W_RA": 25537206.21451633,
+          "W_RN": 25535731.553175185,
+          "dW": 1474.6613411456347,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 1.0
+        },
+        {
+          "eps": 0.1,
+          "set": "greedy_best",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": -1.7546117305755615e-05,
+          "Delta_RN": 3.982335329055786e-06,
+          "W_RA": 25537206.214534223,
+          "W_RN": 25535731.553173844,
+          "dW": 1474.6613603793085,
+          "dE": -1745.6688326261938,
+          "share_of_complete": 1.0000000130427735
+        },
+        {
+          "eps": 0.3,
+          "set": "energy_only",
+          "J_RA": 0,
+          "J_RN": 0,
+          "Delta_RA": 50809.158290587366,
+          "Delta_RN": 52359.56944623962,
+          "W_RA": 24142394.629567508,
+          "W_RN": 24108058.426092423,
+          "dW": 34336.203475084156,
+          "dE": -48995.91945365444,
+          "share_of_complete": 1.0472891163431746
+        },
+        {
+          "eps": 0.3,
+          "set": "tail_cert",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 10731.12754965946,
+          "Delta_RN": 10609.960917122662,
+          "W_RA": 24182472.660308436,
+          "W_RN": 24149808.03462154,
+          "dW": 32664.625686895102,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9963042942744877
+        },
+        {
+          "eps": 0.3,
+          "set": "iso_ladder",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 498.6702953539789,
+          "Delta_RN": 497.68682154640555,
+          "W_RA": 24192705.11756274,
+          "W_RN": 24159920.308717117,
+          "dW": 32784.80884562433,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999700028085193
+        },
+        {
+          "eps": 0.3,
+          "set": "iso_options",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": -2.115964889526367e-06,
+          "Delta_RN": 4.3958425521850586e-07,
+          "W_RA": 24193203.78786021,
+          "W_RN": 24160417.995538224,
+          "dW": 32785.79232198745,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999999998375161
+        },
+        {
+          "eps": 0.3,
+          "set": "price_swap",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 9452.79614887014,
+          "Delta_RN": 9438.604785513133,
+          "W_RA": 24183750.991709225,
+          "W_RN": 24150979.39075315,
+          "dW": 32771.60095607489,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9995671487485176
+        },
+        {
+          "eps": 0.3,
+          "set": "price_options",
+          "J_RA": 5,
+          "J_RN": 6,
+          "Delta_RA": 9452.796146985143,
+          "Delta_RN": 9438.604784458876,
+          "W_RA": 24183750.99171111,
+          "W_RN": 24150979.390754204,
+          "dW": 32771.60095690563,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.999567148773856
+        },
+        {
+          "eps": 0.3,
+          "set": "weather_index",
+          "J_RA": 22,
+          "J_RN": 22,
+          "Delta_RA": 7.525086402893066e-07,
+          "Delta_RN": 2.201646566390991e-06,
+          "W_RA": 24193203.787857343,
+          "W_RN": 24160417.99553646,
+          "dW": 32785.79232088104,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999999998037694
+        },
+        {
+          "eps": 0.3,
+          "set": "load_index",
+          "J_RA": 8,
+          "J_RN": 8,
+          "Delta_RA": -2.1979212760925293e-06,
+          "Delta_RN": 3.0249357223510742e-06,
+          "W_RA": 24193203.787860293,
+          "W_RN": 24160417.99553564,
+          "dW": 32785.79232465476,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999999999188717
+        },
+        {
+          "eps": 0.3,
+          "set": "exchange_all",
+          "J_RA": 33,
+          "J_RN": 34,
+          "Delta_RA": -2.60770320892334e-07,
+          "Delta_RN": 7.3052942752838135e-06,
+          "W_RA": 24193203.787858356,
+          "W_RN": 24160417.995531358,
+          "dW": 32785.792326997966,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999999999903418
+        },
+        {
+          "eps": 0.3,
+          "set": "tech_PRS",
+          "J_RA": 5,
+          "J_RN": 5,
+          "Delta_RA": -5.364418029785156e-06,
+          "Delta_RN": 4.101544618606567e-06,
+          "W_RA": 24193203.78786346,
+          "W_RN": 24160417.99553456,
+          "dW": 32785.79232889786,
+          "dE": -48995.91945365444,
+          "share_of_complete": 1.0000000000482907
+        },
+        {
+          "eps": 0.3,
+          "set": "agent_PRS_nonconst",
+          "J_RA": 16,
+          "J_RN": 16,
+          "Delta_RA": 2.3469328880310059e-07,
+          "Delta_RN": 1.251325011253357e-05,
+          "W_RA": 24193203.78785786,
+          "W_RN": 24160417.99552615,
+          "dW": 32785.79233171046,
+          "dE": -48995.91945365444,
+          "share_of_complete": 1.0000000001340776
+        },
+        {
+          "eps": 0.3,
+          "set": "complete",
+          "J_RA": 501,
+          "J_RN": 501,
+          "Delta_RA": -5.733221769332886e-06,
+          "Delta_RN": 2.1494925022125244e-06,
+          "W_RA": 24193203.78786383,
+          "W_RN": 24160417.995536514,
+          "dW": 32785.792327314615,
+          "dE": -48995.91945365444,
+          "share_of_complete": 1.0
+        },
+        {
+          "eps": 0.3,
+          "set": "greedy_best",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": -2.775341272354126e-06,
+          "Delta_RN": 9.611248970031738e-07,
+          "W_RA": 24193203.78786087,
+          "W_RN": 24160417.995537702,
+          "dW": 32785.79232316837,
+          "dE": -48995.91945365444,
+          "share_of_complete": 0.9999999998735353
+        },
+        {
+          "eps": 0.5,
+          "set": "energy_only",
+          "J_RA": 0,
+          "J_RN": 0,
+          "Delta_RA": 80425.09873036668,
+          "Delta_RN": 87265.94907706976,
+          "W_RA": 22849444.734271795,
+          "W_RN": 22697838.488822434,
+          "dW": 151606.24544936046,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.047254734721567
+        },
+        {
+          "eps": 0.5,
+          "set": "tail_cert",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 18287.886806052178,
+          "Delta_RN": 17683.268195196986,
+          "W_RA": 22911581.94619611,
+          "W_RN": 22767421.169704307,
+          "dW": 144160.7764918022,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9958234589524577
+        },
+        {
+          "eps": 0.5,
+          "set": "iso_ladder",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 957.9315859638155,
+          "Delta_RN": 829.4780380129814,
+          "W_RA": 22928911.901416197,
+          "W_RN": 22784274.95986149,
+          "dW": 144636.94155470654,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9991126777782227
+        },
+        {
+          "eps": 0.5,
+          "set": "iso_options",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 1.341104507446289e-06,
+          "Delta_RN": 1.0058283805847168e-06,
+          "W_RA": 22929869.83300082,
+          "W_RN": 22785104.437898498,
+          "dW": 144765.3951023221,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9999999999695575
+        },
+        {
+          "eps": 0.5,
+          "set": "price_swap",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 4980.791451510042,
+          "Delta_RN": 15731.007971201092,
+          "W_RA": 22924889.04155065,
+          "W_RN": 22769373.429928303,
+          "dW": 155515.61162234843,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0742595736204337
+        },
+        {
+          "eps": 0.5,
+          "set": "price_options",
+          "J_RA": 6,
+          "J_RN": 6,
+          "Delta_RA": 4223.09842608124,
+          "Delta_RN": 15731.007973846048,
+          "W_RA": 22925646.73457608,
+          "W_RN": 22769373.429925658,
+          "dW": 156273.3046504222,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0794935111060817
+        },
+        {
+          "eps": 0.5,
+          "set": "weather_index",
+          "J_RA": 22,
+          "J_RN": 22,
+          "Delta_RA": -2.7902424335479736e-06,
+          "Delta_RN": 3.5353004932403564e-06,
+          "W_RA": 22929869.83300495,
+          "W_RN": 22785104.43789597,
+          "dW": 144765.39510898292,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0000000000155687
+        },
+        {
+          "eps": 0.5,
+          "set": "load_index",
+          "J_RA": 8,
+          "J_RN": 8,
+          "Delta_RA": -1.687556505203247e-06,
+          "Delta_RN": 2.384185791015625e-07,
+          "W_RA": 22929869.83300385,
+          "W_RN": 22785104.437899265,
+          "dW": 144765.39510458335,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9999999999851776
+        },
+        {
+          "eps": 0.5,
+          "set": "exchange_all",
+          "J_RA": 34,
+          "J_RN": 34,
+          "Delta_RA": -1.519918441772461e-06,
+          "Delta_RN": 6.355345249176025e-06,
+          "W_RA": 22929869.83300368,
+          "W_RN": 22785104.43789315,
+          "dW": 144765.39511053264,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0000000000262736
+        },
+        {
+          "eps": 0.5,
+          "set": "tech_PRS",
+          "J_RA": 5,
+          "J_RN": 5,
+          "Delta_RA": 1.2479722499847412e-06,
+          "Delta_RN": 3.746896982192993e-05,
+          "W_RA": 22929869.833000913,
+          "W_RN": 22785104.437862035,
+          "dW": 144765.39513887838,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0000000002220784
+        },
+        {
+          "eps": 0.5,
+          "set": "agent_PRS_nonconst",
+          "J_RA": 16,
+          "J_RN": 16,
+          "Delta_RA": 1.993030309677124e-06,
+          "Delta_RN": -5.8881938457489014e-05,
+          "W_RA": 22929869.83300017,
+          "W_RN": 22785104.437958386,
+          "dW": 144765.3950417824,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9999999995513658
+        },
+        {
+          "eps": 0.5,
+          "set": "complete",
+          "J_RA": 501,
+          "J_RN": 501,
+          "Delta_RA": -1.0505318641662598e-06,
+          "Delta_RN": 3.0212104320526123e-06,
+          "W_RA": 22929869.83300321,
+          "W_RN": 22785104.437896483,
+          "dW": 144765.39510672912,
+          "dE": -355522.2331892997,
+          "share_of_complete": 1.0
+        },
+        {
+          "eps": 0.5,
+          "set": "greedy_best",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": -7.562339305877686e-07,
+          "Delta_RN": 6.295740604400635e-07,
+          "W_RA": 22929869.833002917,
+          "W_RN": 22785104.437898874,
+          "dW": 144765.3951040432,
+          "dE": -355522.2331892997,
+          "share_of_complete": 0.9999999999814463
+        },
+        {
+          "eps": 0.9,
+          "set": "energy_only",
+          "J_RA": 0,
+          "J_RN": 0,
+          "Delta_RA": 145225.43879374862,
+          "Delta_RN": 157078.7083387263,
+          "W_RA": 20466078.930724885,
+          "W_RN": 19877398.614282455,
+          "dW": 588680.31644243,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0205490876493335
+        },
+        {
+          "eps": 0.9,
+          "set": "tail_cert",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 34225.69259618968,
+          "Delta_RN": 31829.882751185447,
+          "W_RA": 20577078.676922444,
+          "W_RN": 20002647.439869996,
+          "dW": 574431.2370524481,
+          "dE": -486440.58539315313,
+          "share_of_complete": 0.9958465715890551
+        },
+        {
+          "eps": 0.9,
+          "set": "iso_ladder",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 1866.8406363129616,
+          "Delta_RN": 1493.0604657568038,
+          "W_RA": 20609437.52888232,
+          "W_RN": 20032984.262155425,
+          "dW": 576453.2667268962,
+          "dE": -486440.58539315313,
+          "share_of_complete": 0.9993520065115759
+        },
+        {
+          "eps": 0.9,
+          "set": "iso_options",
+          "J_RA": 7,
+          "J_RN": 7,
+          "Delta_RA": 6.668269634246826e-07,
+          "Delta_RN": 2.734363079071045e-06,
+          "W_RA": 20611304.369517967,
+          "W_RN": 20034477.322618447,
+          "dW": 576827.0468995199,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000000039653
+        },
+        {
+          "eps": 0.9,
+          "set": "price_swap",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 35157.570918340236,
+          "Delta_RN": 28315.81434913352,
+          "W_RA": 20576146.798600294,
+          "W_RN": 20006161.508272048,
+          "dW": 569985.2903282456,
+          "dE": -486440.58539315313,
+          "share_of_complete": 0.988138980989555
+        },
+        {
+          "eps": 0.9,
+          "set": "price_options",
+          "J_RA": 5,
+          "J_RN": 6,
+          "Delta_RA": 35157.57091966644,
+          "Delta_RN": 28315.81434870884,
+          "W_RA": 20576146.798598967,
+          "W_RN": 20006161.508272473,
+          "dW": 569985.2903264947,
+          "dE": -486440.58539315313,
+          "share_of_complete": 0.9881389809865196
+        },
+        {
+          "eps": 0.9,
+          "set": "weather_index",
+          "J_RA": 22,
+          "J_RN": 22,
+          "Delta_RA": 2.7865171432495117e-06,
+          "Delta_RN": 6.0908496379852295e-06,
+          "W_RA": 20611304.369515847,
+          "W_RN": 20034477.32261509,
+          "dW": 576827.0469007567,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000000061096
+        },
+        {
+          "eps": 0.9,
+          "set": "load_index",
+          "J_RA": 8,
+          "J_RN": 8,
+          "Delta_RA": 9.350478649139404e-07,
+          "Delta_RN": 1.948326826095581e-06,
+          "W_RA": 20611304.3695177,
+          "W_RN": 20034477.322619233,
+          "dW": 576827.0468984656,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000000021376
+        },
+        {
+          "eps": 0.9,
+          "set": "exchange_all",
+          "J_RA": 33,
+          "J_RN": 34,
+          "Delta_RA": 1.255422830581665e-06,
+          "Delta_RN": 6.493180990219116e-06,
+          "W_RA": 20611304.36951738,
+          "W_RN": 20034477.32261469,
+          "dW": 576827.0469026901,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000000094613
+        },
+        {
+          "eps": 0.9,
+          "set": "tech_PRS",
+          "J_RA": 6,
+          "J_RN": 5,
+          "Delta_RA": -3.9249658584594727e-05,
+          "Delta_RN": 6.037205457687378e-05,
+          "W_RA": 20611304.369557884,
+          "W_RN": 20034477.32256081,
+          "dW": 576827.046997074,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000001730873
+        },
+        {
+          "eps": 0.9,
+          "set": "agent_PRS_nonconst",
+          "J_RA": 17,
+          "J_RN": 16,
+          "Delta_RA": 2.551823854446411e-06,
+          "Delta_RN": -6.51329755783081e-05,
+          "W_RA": 20611304.369516082,
+          "W_RN": 20034477.322686315,
+          "dW": 576827.0468297675,
+          "dE": -486440.58539315313,
+          "share_of_complete": 0.9999999998830412
+        },
+        {
+          "eps": 0.9,
+          "set": "complete",
+          "J_RA": 501,
+          "J_RN": 501,
+          "Delta_RA": 2.261251211166382e-06,
+          "Delta_RN": 2.041459083557129e-06,
+          "W_RA": 20611304.369516373,
+          "W_RN": 20034477.32261914,
+          "dW": 576827.0468972325,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0
+        },
+        {
+          "eps": 0.9,
+          "set": "greedy_best",
+          "J_RA": 2,
+          "J_RN": 2,
+          "Delta_RA": 2.0973384380340576e-06,
+          "Delta_RN": 2.8833746910095215e-06,
+          "W_RA": 20611304.369516537,
+          "W_RN": 20034477.3226183,
+          "dW": 576827.0468982384,
+          "dE": -486440.58539315313,
+          "share_of_complete": 1.0000000000017437
+        }
+      ],
+      "verdicts": {
+        "0.1": {
+          "ra_better": [
+            "energy_only",
+            "tail_cert",
+            "iso_ladder",
+            "iso_options",
+            "price_swap",
+            "price_options",
+            "weather_index",
+            "load_index",
+            "exchange_all",
+            "tech_PRS",
+            "agent_PRS_nonconst",
+            "complete",
+            "greedy_best"
+          ],
+          "rn_better": []
+        },
+        "0.3": {
+          "ra_better": [
+            "energy_only",
+            "tail_cert",
+            "iso_ladder",
+            "iso_options",
+            "price_swap",
+            "price_options",
+            "weather_index",
+            "load_index",
+            "exchange_all",
+            "tech_PRS",
+            "agent_PRS_nonconst",
+            "complete",
+            "greedy_best"
+          ],
+          "rn_better": []
+        },
+        "0.5": {
+          "ra_better": [
+            "energy_only",
+            "tail_cert",
+            "iso_ladder",
+            "iso_options",
+            "price_swap",
+            "price_options",
+            "weather_index",
+            "load_index",
+            "exchange_all",
+            "tech_PRS",
+            "agent_PRS_nonconst",
+            "complete",
+            "greedy_best"
+          ],
+          "rn_better": []
+        },
+        "0.9": {
+          "ra_better": [
+            "energy_only",
+            "tail_cert",
+            "iso_ladder",
+            "iso_options",
+            "price_swap",
+            "price_options",
+            "weather_index",
+            "load_index",
+            "exchange_all",
+            "tech_PRS",
+            "agent_PRS_nonconst",
+            "complete",
+            "greedy_best"
+          ],
+          "rn_better": []
+        }
+      }
+    },
+    "I8": {
+      "rows": [
+        {
+          "season": "winter",
+          "hour": 8,
+          "tail": 22,
+          "tie": 11,
+          "n_nonconst": 14,
+          "Delta_energy_only": 35170.663047499955,
+          "Delta_tail_cert": 7521.3986657857895,
+          "Delta_iso_all": 172.65174013376236,
+          "Delta_exchange_all": 4.582107067108154e-06,
+          "Delta_tech_PRS": -9.052455425262451e-07,
+          "Delta_agent_PRS_nonconst": -0.0018584579229354858,
+          "Delta_complete": -3.4868717193603516e-06,
+          "U_energy_only": 8598.51972106275,
+          "U_tail_cert": 3198.163846106705,
+          "U_exchange_all": 4.685239400714636e-05,
+          "U_tech_PRS": 4.259502748027444e-05
+        },
+        {
+          "season": "winter",
+          "hour": 18,
+          "tail": 25,
+          "tie": 0,
+          "n_nonconst": 8,
+          "Delta_energy_only": 22272.928300146013,
+          "Delta_tail_cert": 137.3042535111308,
+          "Delta_iso_all": -6.176158785820007e-05,
+          "Delta_exchange_all": -2.980232238769531e-07,
+          "Delta_tech_PRS": 1.385807991027832e-06,
+          "Delta_agent_PRS_nonconst": 2.518296241760254e-06,
+          "Delta_complete": 3.5688281059265137e-06,
+          "U_energy_only": 4622.874941463382,
+          "U_tail_cert": 137.3043019514531,
+          "U_exchange_all": 5.11429097969085e-05,
+          "U_tech_PRS": 3.8345810025930405e-05
+        },
+        {
+          "season": "summer",
+          "hour": 8,
+          "tail": 23,
+          "tie": 6,
+          "n_nonconst": 15,
+          "Delta_energy_only": 41227.92165122181,
+          "Delta_tail_cert": 4000.326610572636,
+          "Delta_iso_all": 1.0818243026733398e-05,
+          "Delta_exchange_all": 5.677342414855957e-06,
+          "Delta_tech_PRS": 1.5124678611755371e-06,
+          "Delta_agent_PRS_nonconst": 3.945082426071167e-06,
+          "Delta_complete": 2.566725015640259e-06,
+          "U_energy_only": 12967.676202774957,
+          "U_tail_cert": 747.2782776117456,
+          "U_exchange_all": 2.45212868321687e-05,
+          "U_tech_PRS": -4.145083948969841e-06
+        },
+        {
+          "season": "summer",
+          "hour": 18,
+          "tail": 20,
+          "tie": 10,
+          "n_nonconst": 15,
+          "Delta_energy_only": 50809.158290587366,
+          "Delta_tail_cert": 10731.12754965946,
+          "Delta_iso_all": -2.8289854526519775e-05,
+          "Delta_exchange_all": -2.60770320892334e-07,
+          "Delta_tech_PRS": -5.364418029785156e-06,
+          "Delta_agent_PRS_nonconst": 2.3469328880310059e-07,
+          "Delta_complete": -5.733221769332886e-06,
+          "U_energy_only": 23688.886619655972,
+          "U_tail_cert": 1756.293552025978,
+          "U_exchange_all": 3.5910168662667274e-05,
+          "U_tech_PRS": 3.897154238075018e-05
+        }
+      ]
+    }
+  }
+}

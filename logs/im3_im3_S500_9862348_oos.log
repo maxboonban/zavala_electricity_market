@@ -1,0 +1,21 @@
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=500  eps=0.3  beta=0.95
+  delivery hour=18  season=summer  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 6,510 MW  (share 15.1%)
+  mean load 26,818 MW  (real WECC shape, level scaled by 0.2363 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E4  Out-of-sample validation
+==============================================================================
+  TRUE holdout: the 92-day conditional pool is split
+  46/46 by calendar day at each replication; train and test draw
+  from opposite halves, so day overlap is ZERO by construction.
+  load_scale pinned at 0.236268 for BOTH halves, so
+  the two instances describe the same physical system.
+  Differences are paired by replication.

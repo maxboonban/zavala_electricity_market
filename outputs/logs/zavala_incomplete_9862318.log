@@ -1,0 +1,6 @@
+[2026-12-01 12:26:53] Job 9862318 on node2322, workdir /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 12:26:56] Preflight: Gurobi licence
+[2026-12-01 12:26:57] Stage 1: preflight (S=60, all experiments, reduced sweeps)
+[2026-12-01 12:28:38] Stage 2: headline I0-I9 (S=500)
+[2026-12-01 13:17:48] All stages finished.
+[2026-12-01 13:17:48] Committing results (exit status 0; push happens on a login node)

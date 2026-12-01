@@ -1,0 +1,4 @@
+[2026-12-01 12:27:59] Job 9862345 on node1819, workdir /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 12:28:03] Preflight: Gurobi licence
+[2026-12-01 12:28:04] W0-W7 headline (S=500, 30 seeds, eps=0.3, beta=0.95)
+[2026-12-01 13:08:05] W0-W6 with the start-up constraint (EXTENSION, reported separately)

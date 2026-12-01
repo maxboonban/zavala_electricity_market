@@ -1,0 +1,763 @@
+{
+  "args": {
+    "experiments": [
+      "W0",
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7"
+    ],
+    "scenarios": 500,
+    "seeds": 30,
+    "seed0": 2025,
+    "sweep_seeds": 15,
+    "eps": 0.3,
+    "beta": 0.95,
+    "solver": "GUROBI",
+    "ramp_premium": 1.0,
+    "backdown_discount": 0.4,
+    "adequacy": 1.12,
+    "voll": 1000.0,
+    "renewable_penetration": 0.45,
+    "p_stress": 0.12,
+    "ramp_limit_frac": null,
+    "asymmetry_levels": [
+      0.0,
+      0.25,
+      0.4,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "adequacy_levels": [
+      0.95,
+      1.0,
+      1.05,
+      1.12,
+      1.2,
+      1.3
+    ],
+    "voll_levels": [
+      200.0,
+      500.0,
+      1000.0,
+      2000.0,
+      5000.0
+    ],
+    "eps_levels": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "stress_prob_levels": [
+      0.02,
+      0.06,
+      0.12,
+      0.22,
+      0.35
+    ],
+    "stress_depth_levels": [
+      -0.5,
+      -1.2,
+      -1.9,
+      -2.8,
+      -3.6
+    ],
+    "correlation_levels": [
+      0.1,
+      0.4,
+      0.7,
+      0.9,
+      0.98
+    ],
+    "outage_levels": [
+      0.0,
+      0.1,
+      0.3,
+      0.5,
+      0.7
+    ],
+    "out": "outputs/results",
+    "tag": "tail_9862345_main",
+    "check_reference": true
+  },
+  "provenance": {
+    "commit": "6969fed7ad3ccc44868d270d18766fac2da5ceda",
+    "branch": "hrithik_final",
+    "dirty": true,
+    "python": "3.11.18",
+    "cvxpy": "1.9.3",
+    "numpy": "2.4.6",
+    "node": "node1819.oscar.ccv.brown.edu",
+    "timestamp": "2026-12-01T12:28:14"
+  },
+  "base_kw": {
+    "ramp_premium": 1.0,
+    "backdown_discount": 0.4,
+    "adequacy": 1.12,
+    "voll": 1000.0,
+    "renewable_penetration": 0.45,
+    "p_stress": 0.12,
+    "ramp_limit_frac": null,
+    "use_ramp": false
+  },
+  "seeds": [
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054
+  ],
+  "results": {
+    "W0": {
+      "rows": [
+        {
+          "seed": 2025,
+          "unserved_rn": 250.0682063203663,
+          "unserved_ra": 250.0682063203663,
+          "unserved_det": 250.0682063203663,
+          "d_unserved": 0.0,
+          "unserved_cost": 162188.64437961316,
+          "reachable_cost": 45743.90768980092,
+          "tail_cost": 207932.5520694141,
+          "unreachable_share": 0.7800060296738422
+        },
+        {
+          "seed": 2026,
+          "unserved_rn": 217.92048030172458,
+          "unserved_ra": 217.92048030172458,
+          "unserved_det": 217.92048030172458,
+          "d_unserved": 0.0,
+          "unserved_cost": 161867.3382518671,
+          "reachable_cost": 60576.19961144254,
+          "tail_cost": 222443.53786330964,
+          "unreachable_share": 0.7276783124683699
+        },
+        {
+          "seed": 2027,
+          "unserved_rn": 178.1608341523098,
+          "unserved_ra": 178.1608341523098,
+          "unserved_det": 178.16083415230995,
+          "d_unserved": 0.0,
+          "unserved_cost": 135663.95105237787,
+          "reachable_cost": 46557.32306008414,
+          "tail_cost": 182221.274112462,
+          "unreachable_share": 0.7445011660309749
+        },
+        {
+          "seed": 2028,
+          "unserved_rn": 186.97048438068185,
+          "unserved_ra": 186.9704843806819,
+          "unserved_det": 186.97048438068182,
+          "d_unserved": 5.684341886080802e-14,
+          "unserved_cost": 117808.25642191837,
+          "reachable_cost": 50114.840795867,
+          "tail_cost": 167923.09721778537,
+          "unreachable_share": 0.701560764265375
+        },
+        {
+          "seed": 2029,
+          "unserved_rn": 257.7320235805104,
+          "unserved_ra": 257.7320235805104,
+          "unserved_det": 257.7320235805104,
+          "d_unserved": 0.0,
+          "unserved_cost": 192816.1032024233,
+          "reachable_cost": 59941.56103929027,
+          "tail_cost": 252757.6642417136,
+          "unreachable_share": 0.7628496796759136
+        },
+        {
+          "seed": 2030,
+          "unserved_rn": 238.42681710501208,
+          "unserved_ra": 238.42681710501208,
+          "unserved_det": 238.42681710501208,
+          "d_unserved": 0.0,
+          "unserved_cost": 188145.0952870894,
+          "reachable_cost": 48108.169513596295,
+          "tail_cost": 236253.2648006857,
+          "unreachable_share": 0.796370350461897
+        },
+        {
+          "seed": 2031,
+          "unserved_rn": 216.55765524320577,
+          "unserved_ra": 216.55765524320574,
+          "unserved_det": 216.55765524320577,
+          "d_unserved": -2.842170943040401e-14,
+          "unserved_cost": 148998.41217926212,
+          "reachable_cost": 48646.646530828504,
+          "tail_cost": 197645.0587100906,
+          "unreachable_share": 0.7538686428675948
+        },
+        {
+          "seed": 2032,
+          "unserved_rn": 276.6821669297326,
+          "unserved_ra": 276.6821669297326,
+          "unserved_det": 276.6821669297326,
+          "d_unserved": 0.0,
+          "unserved_cost": 232939.5003226972,
+          "reachable_cost": 61564.77683807431,
+          "tail_cost": 294504.2771607715,
+          "unreachable_share": 0.7909545578366397
+        },
+        {
+          "seed": 2033,
+          "unserved_rn": 278.97349188158114,
+          "unserved_ra": 278.97349188158114,
+          "unserved_det": 278.97349188158114,
+          "d_unserved": 0.0,
+          "unserved_cost": 216960.35080425875,
+          "reachable_cost": 56811.999963786264,
+          "tail_cost": 273772.350768045,
+          "unreachable_share": 0.7924845229826715
+        },
+        {
+          "seed": 2034,
+          "unserved_rn": 178.3782871380996,
+          "unserved_ra": 178.37828713809995,
+          "unserved_det": 178.3782871380996,
+          "d_unserved": 3.410605131648481e-13,
+          "unserved_cost": 122780.79754045293,
+          "reachable_cost": 48377.17288485203,
+          "tail_cost": 171157.97042530496,
+          "unreachable_share": 0.7173536659459028
+        },
+        {
+          "seed": 2035,
+          "unserved_rn": 259.80188352214293,
+          "unserved_ra": 259.80188352214293,
+          "unserved_det": 259.80188352214293,
+          "d_unserved": 0.0,
+          "unserved_cost": 231807.01404184158,
+          "reachable_cost": 67813.3309775787,
+          "tail_cost": 299620.34501942026,
+          "unreachable_share": 0.7736691379446103
+        },
+        {
+          "seed": 2036,
+          "unserved_rn": 203.21820691548942,
+          "unserved_ra": 203.21820691548947,
+          "unserved_det": 203.21820691548933,
+          "d_unserved": 5.684341886080802e-14,
+          "unserved_cost": 145440.0109391666,
+          "reachable_cost": 52451.79458770984,
+          "tail_cost": 197891.80552687641,
+          "unreachable_share": 0.7349471118924823
+        },
+        {
+          "seed": 2037,
+          "unserved_rn": 288.18435655061114,
+          "unserved_ra": 288.1843565505093,
+          "unserved_det": 288.18435655050916,
+          "d_unserved": -1.0186340659856796e-10,
+          "unserved_cost": 243570.65760652896,
+          "reachable_cost": 61214.812881977545,
+          "tail_cost": 304785.4704885065,
+          "unreachable_share": 0.7991544256231665
+        },
+        {
+          "seed": 2038,
+          "unserved_rn": 218.62245886227407,
+          "unserved_ra": 218.62245886227407,
+          "unserved_det": 218.622458862274,
+          "d_unserved": 0.0,
+          "unserved_cost": 176556.55207360353,
+          "reachable_cost": 60675.2478612945,
+          "tail_cost": 237231.79993489804,
+          "unreachable_share": 0.7442364477361584
+        },
+        {
+          "seed": 2039,
+          "unserved_rn": 259.73571972555305,
+          "unserved_ra": 259.73571972555305,
+          "unserved_det": 259.73571972555305,
+          "d_unserved": 0.0,
+          "unserved_cost": 223649.1415889076,
+          "reachable_cost": 65088.21429143808,
+          "tail_cost": 288737.3558803457,
+          "unreachable_share": 0.7745763997422939
+        },
+        {
+          "seed": 2040,
+          "unserved_rn": 200.760484864965,
+          "unserved_ra": 200.760484864965,
+          "unserved_det": 200.76048486496506,
+          "d_unserved": 0.0,
+          "unserved_cost": 150622.68727147495,
+          "reachable_cost": 47936.19604198835,
+          "tail_cost": 198558.8833134633,
+          "unreachable_share": 0.7585794438302119
+        },
+        {
+          "seed": 2041,
+          "unserved_rn": 227.51565868734704,
+          "unserved_ra": 227.51565868734704,
+          "unserved_det": 227.5156586873471,
+          "d_unserved": 0.0,
+          "unserved_cost": 189204.2767906328,
+          "reachable_cost": 49393.25849370544,
+          "tail_cost": 238597.53528433826,
+          "unreachable_share": 0.7929850430565296
+        },
+        {
+          "seed": 2042,
+          "unserved_rn": 245.68239410326,
+          "unserved_ra": 245.68239410325998,
+          "unserved_det": 245.68239410326,
+          "d_unserved": -2.842170943040401e-14,
+          "unserved_cost": 201865.9727416045,
+          "reachable_cost": 62920.65489922065,
+          "tail_cost": 264786.6276408251,
+          "unreachable_share": 0.7623722335987052
+        },
+        {
+          "seed": 2043,
+          "unserved_rn": 329.69989934128637,
+          "unserved_ra": 329.69989934128637,
+          "unserved_det": 329.69989934128637,
+          "d_unserved": 0.0,
+          "unserved_cost": 294778.99242729624,
+          "reachable_cost": 77001.81941235751,
+          "tail_cost": 371780.81183965376,
+          "unreachable_share": 0.7928838257377097
+        },
+        {
+          "seed": 2044,
+          "unserved_rn": 283.41511928726834,
+          "unserved_ra": 283.41511928726834,
+          "unserved_det": 283.41511928726834,
+          "d_unserved": 0.0,
+          "unserved_cost": 227728.68068923094,
+          "reachable_cost": 57162.95526512976,
+          "tail_cost": 284891.6359543607,
+          "unreachable_share": 0.7993519357855517
+        },
+        {
+          "seed": 2045,
+          "unserved_rn": 205.863737183376,
+          "unserved_ra": 205.86373718337606,
+          "unserved_det": 205.86373718337597,
+          "d_unserved": 5.684341886080802e-14,
+          "unserved_cost": 185763.40724567565,
+          "reachable_cost": 67618.57976870064,
+          "tail_cost": 253381.9870143763,
+          "unreachable_share": 0.7331358058816386
+        },
+        {
+          "seed": 2046,
+          "unserved_rn": 191.76065460700937,
+          "unserved_ra": 191.76065460700912,
+          "unserved_det": 191.7606546070091,
+          "d_unserved": -2.5579538487363607e-13,
+          "unserved_cost": 131409.61668630454,
+          "reachable_cost": 47464.265995285285,
+          "tail_cost": 178873.8826815898,
+          "unreachable_share": 0.7346495459050578
+        },
+        {
+          "seed": 2047,
+          "unserved_rn": 280.76272690984695,
+          "unserved_ra": 280.76272690984695,
+          "unserved_det": 280.76272690984695,
+          "d_unserved": 0.0,
+          "unserved_cost": 240455.35460787677,
+          "reachable_cost": 57793.60877098075,
+          "tail_cost": 298248.96337885753,
+          "unreachable_share": 0.8062236055534345
+        },
+        {
+          "seed": 2048,
+          "unserved_rn": 184.8358292368822,
+          "unserved_ra": 184.83582923688235,
+          "unserved_det": 184.83582923688226,
+          "d_unserved": 1.4210854715202004e-13,
+          "unserved_cost": 131474.0080806019,
+          "reachable_cost": 44053.845718918914,
+          "tail_cost": 175527.85379952082,
+          "unreachable_share": 0.7490207692664264
+        },
+        {
+          "seed": 2049,
+          "unserved_rn": 270.65066888059914,
+          "unserved_ra": 270.65066888059926,
+          "unserved_det": 270.65066888059926,
+          "d_unserved": 1.1368683772161603e-13,
+          "unserved_cost": 218503.08095198794,
+          "reachable_cost": 60174.84450432583,
+          "tail_cost": 278677.92545631377,
+          "unreachable_share": 0.784070286852487
+        },
+        {
+          "seed": 2050,
+          "unserved_rn": 221.81416477899407,
+          "unserved_ra": 221.8141647789939,
+          "unserved_det": 221.81416477899393,
+          "d_unserved": -1.7053025658242404e-13,
+          "unserved_cost": 178787.33293123453,
+          "reachable_cost": 59247.412861041295,
+          "tail_cost": 238034.74579227582,
+          "unreachable_share": 0.7510976279372914
+        },
+        {
+          "seed": 2051,
+          "unserved_rn": 306.8135426773365,
+          "unserved_ra": 306.8135426773365,
+          "unserved_det": 306.8135426773365,
+          "d_unserved": 0.0,
+          "unserved_cost": 257454.88903418736,
+          "reachable_cost": 61802.452075287605,
+          "tail_cost": 319257.34110947495,
+          "unreachable_share": 0.8064180705743107
+        },
+        {
+          "seed": 2052,
+          "unserved_rn": 213.51691688668666,
+          "unserved_ra": 213.51691688668666,
+          "unserved_det": 213.51691688668666,
+          "d_unserved": 0.0,
+          "unserved_cost": 174113.88808507257,
+          "reachable_cost": 58350.41182429355,
+          "tail_cost": 232464.29990936612,
+          "unreachable_share": 0.7489919447973586
+        },
+        {
+          "seed": 2053,
+          "unserved_rn": 225.8863915293299,
+          "unserved_ra": 225.8863915293299,
+          "unserved_det": 225.8863915293299,
+          "d_unserved": 0.0,
+          "unserved_cost": 177186.1229869591,
+          "reachable_cost": 57092.25637005907,
+          "tail_cost": 234278.37935701816,
+          "unreachable_share": 0.7563059104013357
+        },
+        {
+          "seed": 2054,
+          "unserved_rn": 185.84028663713895,
+          "unserved_ra": 185.84028663713892,
+          "unserved_det": 185.8402866371389,
+          "d_unserved": -2.842170943040401e-14,
+          "unserved_cost": 142972.69384023995,
+          "reachable_cost": 47584.76588704167,
+          "tail_cost": 190557.45972728162,
+          "unreachable_share": 0.7502865227362754
+        }
+      ],
+      "summary": {
+        "max_abs_d_unserved": 1.0186340659856796e-10,
+        "rel_d_unserved": 4.3136556870635146e-13,
+        "mean_unserved": 236.1417182740207,
+        "mean_unreachable_share": 0.7640194595687404,
+        "mean_reachable_cost": 56309.44421386524,
+        "mean_tail_cost": 243093.2052159449,
+        "invariant": true,
+        "reachable_amplification": 4.237637553386724
+      }
+    },
+    "W1": {
+      "vs_risk_neutral": {
+        "d_cvar_welfare": {
+          "n": 1,
+          "mean": 3085.036461951211,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 3085.036461951211,
+          "hi": 3085.036461951211,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_expected_welfare": {
+          "n": 1,
+          "mean": -467.4055669878144,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": -467.4055669878144,
+          "hi": -467.4055669878144,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        },
+        "pct_of_reachable_cost": {
+          "n": 1,
+          "mean": 6.744147183208512,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 6.744147183208512,
+          "hi": 6.744147183208512,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "pct_of_tail_cost": {
+          "n": 1,
+          "mean": 1.4836717152980134,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 1.4836717152980134,
+          "hi": 1.4836717152980134,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "pct_of_total_welfare": {
+          "n": 1,
+          "mean": 0.39551283142238,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 0.39551283142238,
+          "hi": 0.39551283142238,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "dollars_per_mwh": {
+          "n": 1,
+          "mean": 3.0861617854683083,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 3.0861617854683083,
+          "hi": 3.0861617854683083,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_cvar_unserved": {
+          "n": 1,
+          "mean": 0.0,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        },
+        "d_dev_up": {
+          "n": 1,
+          "mean": -788.0808610742438,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": -788.0808610742438,
+          "hi": -788.0808610742438,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        },
+        "d_dev_dn": {
+          "n": 1,
+          "mean": 825.9928698021831,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 825.9928698021831,
+          "hi": 825.9928698021831,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_da_total": {
+          "n": 1,
+          "mean": -34.275669929917626,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": -34.275669929917626,
+          "hi": -34.275669929917626,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        }
+      },
+      "vs_deterministic": {
+        "d_cvar_welfare": {
+          "n": 1,
+          "mean": 5401.631465019658,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 5401.631465019658,
+          "hi": 5401.631465019658,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_expected_welfare": {
+          "n": 1,
+          "mean": 1010.1996510740137,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 1010.1996510740137,
+          "hi": 1010.1996510740137,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "pct_of_reachable_cost": {
+          "n": 1,
+          "mean": 10.497810238091889,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 10.497810238091889,
+          "hi": 10.497810238091889,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "pct_of_tail_cost": {
+          "n": 1,
+          "mean": 2.233202912170962,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 2.233202912170962,
+          "hi": 2.233202912170962,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "pct_of_total_welfare": {
+          "n": 1,
+          "mean": 0.6945715374483947,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 0.6945715374483947,
+          "hi": 0.6945715374483947,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "dollars_per_mwh": {
+          "n": 1,
+          "mean": 5.403601808966399,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 5.403601808966399,
+          "hi": 5.403601808966399,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_cvar_unserved": {
+          "n": 1,
+          "mean": 0.0,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        },
+        "d_dev_up": {
+          "n": 1,
+          "mean": -4679.217668970963,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": -4679.217668970963,
+          "hi": -4679.217668970963,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        },
+        "d_dev_dn": {
+          "n": 1,
+          "mean": 3300.623559235631,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": 3300.623559235631,
+          "hi": 3300.623559235631,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 1.0
+        },
+        "d_da_total": {
+          "n": 1,
+          "mean": -46.850424617273234,
+          "sd": 0.0,
+          "sem": 0.0,
+          "lo": -46.850424617273234,
+          "hi": -46.850424617273234,
+          "t_p": null,
+          "wilcoxon_p": null,
+          "frac_positive": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 2025,
+          "cvar_rn": 780009.1973897576,
+          "cvar_ra": 783094.2338517088,
+          "cvar_det": 777692.6023866892,
+          "exp_rn": 963230.9782530415,
+          "exp_ra": 962763.5726860537,
+          "tail_cost_rn": 207932.5520694141,
+          "prices": {
+            "p0_risk_aware": 275.46996083016126,
+            "p0_risk_neutral": 140.7926356248222,
+            "E_rho_Pi": 136.76391816950735,
+            "E_rhotilde_Pi": 275.69962257617317,
+            "n_priced": 500
+          },
+          "dep": {
+            "corr_demand_renewable": -0.8053380726390379,
+            "net_load_p95_over_p50": 1.792600626537104,
+            "net_load_p99_over_p50": 1.911255513886787,
+            "renewable_cf_p05": 0.031027601706949823,
+            "p_physical_shortfall": 0.09062035583061626,
+            "expected_shortfall_mw": 14.658118118915805
+          }
+        }
+      ]
+    },
+    "W2": [],
+    "W3": [],
+    "W4": [],
+    "W5": {
+      "means": {}
+    },
+    "W6": [],
+    "W7": {
+      "p_stress": {
+        "rows": []
+      },
+      "stress_shift": {
+        "rows": []
+      },
+      "rho_wind": {
+        "rows": []
+      },
+      "common_mode_prob": {
+        "rows": []
+      }
+    }
+  }
+}
