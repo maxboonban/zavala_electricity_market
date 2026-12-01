@@ -5,7 +5,106 @@ cite directly in the paper. Newest entries first.
 
 ---
 
-## 2026-12-01 (latest) — Preparing the next OSCAR run: a real E4 holdout, the missing W2 control, and a W3 claim withdrawn
+## 2026-12-01 (latest) — Incomplete insurance markets: theory, code, and the I0–I8 suite (no IM3 results yet)
+
+The question: what happens to decentralisation when Arrow–Debreu insurance
+exists for only a *subset* of scenarios, or only through a few standard
+contracts, and how can it be fixed? Asked for on the same IM3 instance as
+E1/E2 so the results are comparable. Full theory, with proofs, is in
+`docs/INCOMPLETE_MARKETS.md`. This entry records what was built and checked.
+
+### 1. The theory (proved; see the note)
+
+- **Theorem A.** The planner's allocation is an equilibrium with instrument set
+  A (priced at A^⊤ρ̃) whenever every agent's insured loss is *tail-aligned*:
+  it ranks the planner's CVaR tail above all other scenarios. This is Lemma 5
+  + Theorem 6 with "complete" replaced by "aligned".
+- **Risk-sharing gap Δ(A)** = min over clearing portfolios of
+  Σ_k ρ_RA[L_k − Aθ_k] − ρ_RA[ℓ*]. It is ≥ 0, monotone in span(A),
+  price-free, one LP, and **zero iff tail alignment holds**.
+- **Proposition D.** At most |K_nc| instruments suffice (agents with
+  non-constant loss), independent of the number of scenarios: 16 on IM3
+  against 500. **This contradicts the Conclusions' claim that AD securities
+  for every scenario are *necessary*; they are sufficient.**
+- **Proposition E.** An AD subset M decentralises iff (a) M covers a bipartite
+  "violation graph" on (tail, non-tail) and (b) an aggregate interval
+  condition holds. Minimum size ≥ the König matching number.
+- **Proposition F.** One ISO-issued tail certificate suffices iff
+  Σ_k (min_tail L_k − max_non-tail L_k) ≥ 0.
+- **Proposition G.** Risk uplift U(A), the least make-whole payment that
+  sustains the schedule, satisfies **0 ≤ U ≤ Δ**.
+- **Remark H.** §8.2.2's "(94) if and only if" is only "if". Real-time
+  stationarity survives any positive tilt (bound multipliers rescale), which
+  leaves one scalar day-ahead condition per agent. Practical size unknown: no
+  case of misaligned-but-zero-regret appeared on the toy. Not to be quoted as
+  a finding.
+- Related, for the paper: E1's `max|γ_k − γ| = 0.012` includes the
+  constant-loss coal/nuclear agents, whose γ_k is an arbitrary solver choice
+  (∂CVaR(const) is the whole risk set). Exclude them from that statistic.
+- §8.1.2 states Σρ̃ = 1 + ε. By (69) it is 1. Typo.
+
+### 2. Literature check (sources verified by search)
+
+The general theory exists: Ralph & Smeers 2015; Philpott–Ferris–Wets 2016;
+Gérard–Leclère–Philpott 2018; Ferris & Philpott 2022; Willems & Morbee 2010;
+de Maere d'Aertrycke et al. 2017; Embrechts–Liu–Wang 2018. **Closest:**
+Khajepour, Pritchard, Ralph & Zakeri (2025, arXiv:2504.18436), on monotone
+completion of incomplete risk markets. Read it before claiming novelty for
+Props D–F. **Missing from the paper's references:** Dahlin & Jain (2020, ACC),
+a risk-aware planner with risk-neutral generators in a two-stage market, which
+is Ben's §8.2 concern exactly.
+
+### 3. Code
+
+- `incomplete_markets.py` (new, no jax dependency): tail partition robust to
+  VaR ties, alignment diagnostics, violation graph + König cover, Prop. E
+  closed form, the Δ LP, per-agent best responses, U and its decomposition,
+  and the ISO-counterparty variant.
+- `run_incomplete_experiments.py` (new): I0–I8 (table in the note, §6).
+- `slurm_incomplete.sh` (new): an S=60 preflight that exercises every gate,
+  then the S=500 headline. EXIT-trap commit. Exit code 3 means soft check
+  failures, distinguished from a crash.
+- `tests/smoke_incomplete.py`, `tests/smoke_runner.py` (new): toy planner
+  mirroring `zavala_cvar`, run with CLARABEL/HiGHS.
+
+### 4. Bugs found while building it
+
+- **Latent, no reported number affected:** `im3_experiments.clear()` built
+  agent losses with `planner_losses`' default mc/10, ignoring its own
+  `delta_scale`. It was correct only at the default 0.1. E6 sweeps
+  delta_scale but saves only the fields computed via `evaluate_recourse`,
+  which handles it correctly. Fixed by passing the deviation prices
+  explicitly.
+- **Caught by the new gates before reaching OSCAR:** the instrument library
+  de-duplicated identical payoffs. For a single-agent technology,
+  `agent_swap:k == prs_<tech>`, so the load's (and coal's) swap was silently
+  dropped from the "agent PRS" family, and the Proposition D gate failed
+  (Δ = 115 instead of 0). Fixed by aliasing duplicates instead of dropping
+  them.
+- The ISO-risk LP (I7) is ill-posed when U ≈ 0: a purely relative per-agent
+  slack is below solver noise, so it excluded the optimal clearing portfolio
+  and reported 65k $/h of spurious ISO risk on the toy. Fixed with an absolute
+  slack; when U ≈ 0 the ISO risk is reported as 0 by construction, with the
+  raw LP value kept as `iso_risk_cost_raw`.
+- A same-quote nested f-string that is illegal before Python 3.12 (OSCAR runs
+  3.11). Fixed.
+
+### 5. Local validation (code checks on a toy, NOT results)
+
+All pass: the best-response LP matches `solve_agent` for every agent to about
+1e-6; U(complete) ≈ 0 (Theorem 6); Δ(complete) = Δ(agent PRS) = 0; bond
+neutrality; 0 ≤ U ≤ Δ; g_k ≤ 0; Prop. E closed form vs LP 48/48; Prop. F.
+These run on a synthetic toy (S = 40/60). The toy's numbers are **not**
+predictions for IM3 and must not be quoted.
+
+### 6. Pending
+
+`sbatch slurm_incomplete.sh` on OSCAR. Results go to
+`outputs/results/incomplete_incomplete_<job>_main.json`.
+
+---
+
+## 2026-12-01 — Preparing the next OSCAR run: a real E4 holdout, the missing W2 control, and a W3 claim withdrawn
 
 No new results in this entry — this is the code that the next job runs.
 

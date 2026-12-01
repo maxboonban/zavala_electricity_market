@@ -116,8 +116,17 @@ def clear(inst, eps, beta, solver="GUROBI", delta_scale=0.1):
     out["q"] = out["rho_tilde"].copy()
     out["mc_delta"] = mc * delta_scale
     out["mv_delta"] = mv * delta_scale
+    # Pass the deviation prices explicitly. planner_losses defaults them to
+    # mc/10 and mv/10, which matched only because delta_scale defaulted to 0.1:
+    # any other delta_scale (E6 sweeps it) produced agent losses and an `ell`
+    # priced at the WRONG deviation cost, breaking Eq. (110) against the solve
+    # it came from. No reported number was affected -- E6 saves only the
+    # fields insurance_value computes from evaluate_recourse, which takes
+    # delta_scale correctly -- but the incomplete-market suite reads L_k
+    # directly, so it must be right. Found 2026-12-01.
     out["L_prod"], out["L_cons"], out["ell"] = planner_losses(
-        out["p0"], out["Pi"], mc, mv, out["g"], out["d"], out["G"], out["D"])
+        out["p0"], out["Pi"], mc, mv, out["g"], out["d"], out["G"], out["D"],
+        mc_delta=out["mc_delta"], mv_delta=out["mv_delta"])
     return out
 
 
