@@ -97,7 +97,68 @@ neutrality; 0 ≤ U ≤ Δ; g_k ≤ 0; Prop. E closed form vs LP 48/48; Prop. F.
 These run on a synthetic toy (S = 40/60). The toy's numbers are **not**
 predictions for IM3 and must not be quoted.
 
-### 6. Pending
+### 6. Decision: report observationally, and add I9
+
+The paper will report I0–I9 as measurements rather than develop the theory;
+`docs/INCOMPLETE_MARKETS.md` stays as background. The one fact the framing
+rests on: insurance is a zero-sum transfer, so at a fixed allocation EXPECTED
+welfare is identical under every instrument set, and only risk-adjusted
+(certainty-equivalent) welfare moves. Δ(A) is exactly that loss. The welfare
+of an incomplete-market *equilibrium* is not measured by anything here.
+
+**I9 (new)** asks whether risk-aware clearing is still worth it when insurance
+is incomplete. The same risk-averse agents score the risk-aware and the
+risk-neutral planner's allocations under each instrument set:
+W_A(x) = −min_{θ clears} Σ_k ρ_RA[L_k^x − Aθ_k]. With complete sharing the
+difference is E1's value of insurance, and I9 gates on reproducing it.
+Contracts keep their definitions but reference each regime's own observables.
+`agent_table` gained `agent_eps`/`agent_beta` so the risk-neutral allocation
+can be scored with risk-averse agents while prices keep the planner's
+measure. Planner solves are cached so I6 and I9 share them.
+
+Smoke test on the toy passes all gates, and the toy shows the comparison can
+change sign: at ε = 0.3 with no instruments the risk-NEUTRAL allocation scored
+higher for these agents, and one tail certificate restored 45% of the
+risk-aware advantage. Toy only; not a prediction for IM3.
+
+### 7. Assumption audit: the common prior (raised 2026-12-01)
+
+The paper assumes every agent and the planner share one scenario set Ω and one
+probability vector ρ. Definitions 2 and 3 take a single market
+M = (m, n, Ω, P), every agent problem uses the planner's ρ_ω, and the proof of
+Theorem 6 says so explicitly: "assuming that the agents share knowledge of the
+same probability distribution and ε". It is stated only inside that proof and
+should be promoted to an explicit assumption next to the market definition.
+Strictly it is a common prior (homogeneous beliefs), not common knowledge in
+the game-theoretic sense; price-taking equilibrium needs no knowledge
+hierarchy. A second, related assumption is rational expectations of prices:
+agents know the whole posted vector p* of scenario-contingent real-time prices.
+
+**It is load-bearing for existence, not cosmetic.** With agent-specific
+beliefs ρ_k and complete AD markets, insurance stationarity (108) becomes
+q_ω = (1−ε)ρ_{k,ω} + γ_{k,ω} with 0 ≤ γ_k ≤ ερ_k/(1−β) and Σγ_k = ε. So q must
+lie in every agent's risk set Q_RA(ρ_k). Outside it the agent's insurance
+problem is unbounded: it bets without limit. Each Q_RA(ρ_k) is a box
+intersected with the simplex, so a common q exists iff
+
+- (1−ε) Σ_ω max_k ρ_{k,ω} ≤ 1,
+- (1 + εβ/(1−β)) Σ_ω min_k ρ_{k,ω} ≥ 1,
+- max_k ρ_{k,ω} / min_k ρ_{k,ω} ≤ (1 + εβ/(1−β))/(1−ε) for every ω.
+
+This is the mean-CVaR instance of Ralph & Smeers' (2015) intersection-of-risk-
+sets result. For two agents the first condition is
+**TV(ρ_1, ρ_2) ≤ ε/(1−ε)**: 0.43 at ε = 0.3 and 0.11 at ε = 0.1, and as ε → 0
+any disagreement at all destroys existence. The (1−ε) risk-neutral part makes
+agents bet against each other through the AD securities. Remark 11
+(heterogeneous ε) has the same box structure. Derived here, not yet in the
+paper; worth a short proposition or a limitation paragraph.
+
+Possible extension, not run: renewable owners with private forecasts. Fewer
+instruments also means fewer ways to bet, so incompleteness may *help*
+existence under heterogeneous beliefs, a trade-off against everything in
+I0–I9.
+
+### 8. Pending
 
 `sbatch slurm_incomplete.sh` on OSCAR. Results go to
 `outputs/results/incomplete_incomplete_<job>_main.json`.

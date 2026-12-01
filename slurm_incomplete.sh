@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Incomplete insurance markets I0-I8 on IM3 GO-WEST (extends paper Section 8).
+# Incomplete insurance markets I0-I9 on IM3 GO-WEST (extends paper Section 8).
 #
 #   sbatch slurm_incomplete.sh
 #
@@ -90,11 +90,12 @@ TAG="incomplete_${SLURM_JOB_ID}"
 log "Stage 1: preflight (S=60, all experiments, reduced sweeps)"
 set +e
 python -u run_incomplete_experiments.py \
-  --experiments I0 I1 I2 I3 I4 I5 I7 \
+  --experiments I0 I1 I2 I3 I4 I5 I7 I9 \
   --scenarios 60 --eps 0.3 --beta 0.95 --seed 2025 --solver GUROBI \
   --hour-of-day 18 --season summer \
   --ad-sizes 0 1 3 5 10 20 40 60 --uplift-sizes 0 3 10 60 \
   --random-draws 2 --uplift-random-draws 1 --greedy-steps 4 \
+  --i9-eps 0.3 \
   --tag "${TAG}_preflight"
 rc=$?
 set -e
@@ -111,14 +112,15 @@ fi
 # ---------------------------------------------------------------------------
 # 2. Headline run: the same instance as E1/E2.
 # ---------------------------------------------------------------------------
-log "Stage 2: headline I0-I8 (S=500)"
+log "Stage 2: headline I0-I9 (S=500)"
 set +e
 python -u run_incomplete_experiments.py \
-  --experiments I0 I1 I2 I3 I4 I5 I6 I7 I8 \
+  --experiments I0 I1 I2 I3 I4 I5 I6 I7 I8 I9 \
   --scenarios 500 --eps 0.3 --beta 0.95 --seed 2025 --solver GUROBI \
   --hour-of-day 18 --season summer \
   --random-draws 8 --uplift-random-draws 2 --greedy-steps 12 \
   --eps-sweep 0.1 0.3 0.5 0.7 0.9 --beta-sweep 0.9 0.95 0.99 \
+  --i9-eps 0.1 0.3 0.5 0.9 \
   --with-e1 \
   --tag "${TAG}_main"
 rc=$?

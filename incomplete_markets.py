@@ -97,12 +97,18 @@ def utilities(sign, c, delta, a, X, p0, Pi):
             - delta[None, :] * np.abs(dev))
 
 
-def agent_table(P):
+def agent_table(P, agent_eps=None, agent_beta=None):
     """Everything the LPs need, one column per agent, in the E2 order.
 
     P is the dict returned by im3_experiments.clear (or anything with the same
     keys). Losses are recomputed from primitives with P's OWN deviation prices,
     so this is correct for any delta_scale.
+
+    The AGENTS' risk preferences (eps, beta) default to the planner's, as in
+    Section 8. `agent_eps` / `agent_beta` override them, which is what lets I9
+    score the risk-NEUTRAL planner's allocation through the eyes of the same
+    risk-averse agents. The pricing measure rho_tilde always uses the
+    PLANNER's eps and gamma, because that is what the posted prices are.
     """
     probs = np.asarray(P["probs"], float).reshape(-1)
     mc = np.asarray(P["mc"], float).reshape(-1)
@@ -131,13 +137,16 @@ def agent_table(P):
     tech = [str(t) for t in tech_g] + ["LOAD"] * n
     labels = [f"{tech[k]}#{k}" for k in range(m)] + [f"LOAD#{i}" for i in range(n)]
 
-    eps = float(P["eps"])
+    planner_eps = float(P["eps"])
     gamma = np.asarray(P["gamma"], float).reshape(-1)
-    rt = (1.0 - eps) * probs + gamma
+    rt = (1.0 - planner_eps) * probs + gamma
     rt_sum = float(rt.sum())
+    eps = planner_eps if agent_eps is None else float(agent_eps)
+    beta = float(P["beta"]) if agent_beta is None else float(agent_beta)
     return dict(probs=probs, S=probs.size, N=m + n, m=m, n=n, sign=sign, c=c,
                 delta=delta, cap=cap, a=a, X=X, p0=p0, Pi=Pi, L=L, ell=ell,
-                tech=tech, labels=labels, eps=eps, beta=float(P["beta"]),
+                tech=tech, labels=labels, eps=eps, beta=beta,
+                planner_eps=planner_eps, planner_beta=float(P["beta"]),
                 gamma=gamma, rho_tilde=rt / rt_sum, rho_tilde_sum=rt_sum,
                 is_const=np.ptp(L, axis=1) <= 1e-9 * max(1.0, float(np.abs(L).max())))
 

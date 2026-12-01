@@ -345,6 +345,17 @@ Same instance as E1/E2: summer, hour 18, S = 500, seed 2025, ε = 0.3,
 | I6 | Δ and U across ε ∈ {0.1 … 0.9}, β ∈ {0.9, 0.95, 0.99} | scaling |
 | I7 | ISO as counterparty of last resort: U with and without clearing, ISO's risk cost | Ben's §8.7 agent |
 | I8 | four season × hour instances | robustness |
+| I9 | the same risk-averse agents score the risk-aware and risk-neutral allocations under each instrument set; with complete sharing the difference is E1's value of insurance, so I9 shows how much of E1 survives with only realistic contracts, at ε ∈ {0.1, 0.3, 0.5, 0.9} | observational welfare comparison |
+
+**Observational framing (chosen 2026-12-01).** The paper can report I0–I9 as
+measurements without the proofs above. Only the definitions of Δ and U are
+needed, plus the one fact that drives the framing: insurance is a zero-sum
+transfer, so at a fixed allocation *expected* welfare does not depend on the
+instruments at all, and only risk-adjusted (certainty-equivalent) welfare
+does. Δ(A) is exactly that welfare loss. What none of the experiments measure
+is the welfare of the incomplete-market *equilibrium* (open problem 1). I9
+scores the two clearing rules' allocations; it does not claim either is what
+an unaided market would reach.
 
 ### Predictions [prediction — not results]
 

@@ -32,6 +32,11 @@ Experiments
   I6  Risk aversion: Delta and U across eps and beta.
   I7  The ISO as counterparty of last resort (the "risk-adjustment agent").
   I8  Season / delivery-hour robustness on the four seasonal instances.
+  I9  Is risk-aware clearing still worth it when insurance is incomplete?
+      The same risk-averse agents score the risk-aware and risk-neutral
+      allocations under each instrument set; with complete sharing the
+      difference is E1's value of insurance, so I9 shows how much of E1
+      survives with only the contracts a real market could offer.
 
 Usage
     python run_incomplete_experiments.py --experiments I0 I1 I2 I3 I4 I5 I6 I7 I8 \
@@ -233,9 +238,9 @@ def build_families(lib, fam, alias, T, tails):
 # ---------------------------------------------------------------------------
 
 class Ctx:
-    def __init__(self, P, args, rep, label="headline"):
+    def __init__(self, P, args, rep, label="headline", agent_eps=None, agent_beta=None):
         self.P, self.args, self.rep, self.label = P, args, rep, label
-        self.T = IM.agent_table(P)
+        self.T = IM.agent_table(P, agent_eps=agent_eps, agent_beta=agent_beta)
         T = self.T
         self.rho_ell = IM.rho_ra(T["ell"], T["probs"], T["eps"], T["beta"])
         self.scale = max(1.0, abs(self.rho_ell))
@@ -309,9 +314,17 @@ class Ctx:
         return r
 
 
+_CLEARED = {}
+
+
 def clear_instance(args, rep, eps=None, beta=None, season=None, hour=None):
+    """Build and clear one IM3 instance. Cached: I6 and I9 share planner solves."""
     eps = args.eps if eps is None else eps
     beta = args.beta if beta is None else beta
+    key = (float(eps), float(beta), season or args.season,
+           args.hour_of_day if hour is None else hour, args.scenarios, args.seed)
+    if key in _CLEARED:
+        return _CLEARED[key]
     inst = D.build_instance(
         n_scenarios=args.scenarios, num_solar=args.num_solar, num_wind=args.num_wind,
         num_thermal=args.num_thermal,
@@ -322,6 +335,7 @@ def clear_instance(args, rep, eps=None, beta=None, season=None, hour=None):
     P = X.clear(inst, eps, beta, args.solver)
     rep(f"  planner cleared in {time.time() - t0:.1f}s  (eps={eps}, beta={beta},"
         f" season={season or args.season}, hour={args.hour_of_day if hour is None else hour})")
+    _CLEARED[key] = (inst, P)
     return inst, P
 
 
@@ -793,11 +807,105 @@ def exp_I8(args, rep):
 
 
 # ---------------------------------------------------------------------------
+# I9 : is risk-aware clearing still worth it when insurance is incomplete?
+# ---------------------------------------------------------------------------
+
+I9_SETS = ("energy_only", "tail_cert", "iso_ladder", "iso_options", "price_swap",
+           "price_options", "weather_index", "load_index", "exchange_all",
+           "tech_PRS", "agent_PRS_nonconst", "complete")
+
+
+def exp_I9(C, args, rep, i0=None, i4=None):
+    rep("\n" + "=" * 78)
+    rep("I9  Is risk-aware clearing still worth it when insurance is incomplete?")
+    rep("=" * 78)
+    rep("E1 values risk-aware clearing assuming COMPLETE risk sharing. Here the same")
+    rep("risk-averse agents score both clearing rules' allocations when they can")
+    rep("only share risk through instrument set A:")
+    rep("    W_A(x) = - min_{theta clears} sum_k rho_RA[ L_k^x - A theta_k ]")
+    rep("Insurance is a transfer, so each allocation's EXPECTED welfare is the same")
+    rep("for every A; only risk-adjusted welfare moves. Contracts keep their")
+    rep("definitions but reference each regime's own observables (RT price, system")
+    rep("loss, its own beta-tail); weather and load indices are identical in both.")
+    rep("This scores allocations; it is NOT the welfare of an incomplete-market")
+    rep("equilibrium, which neither clearing rule's schedule need be.")
+
+    _, P_rn = clear_instance(args, rep, eps=0.0)
+    greedy = (i4 or {}).get("chosen")
+    e1_gap = (i0 or {}).get("E1_gap")
+    rows, verdicts = [], {}
+    for e in (args.i9_eps or [args.eps]):
+        try:
+            if abs(e - C.T["eps"]) < 1e-12:
+                C_ra = C
+            else:
+                C_ra = Ctx(clear_instance(args, rep, eps=e)[1], args, rep, label=f"RA_eps{e}")
+            C_rn = Ctx(P_rn, args, rep, label=f"RN_scored_at_eps{e}",
+                       agent_eps=e, agent_beta=args.beta)
+        except Exception as exc:                                    # noqa: BLE001
+            rep(f"  [skip] eps={e}: {type(exc).__name__}: {exc}")
+            continue
+        probs = C_ra.T["probs"]
+        dE = -(float(probs @ C_ra.T["ell"]) - float(probs @ C_rn.T["ell"]))
+        rep(f"\n  agents' eps = {e}, beta = {args.beta}")
+        rep(f"    expected welfare, RA minus RN: {dE:,.2f} $/h   (the same under every A)")
+        rep(f"    {'instrument set':<22}{'J(RA)':>6}{'J(RN)':>6}{'Delta at RA':>15}"
+            f"{'Delta at RN':>15}{'W(RA)-W(RN)':>15}{'of complete':>13}")
+        sets = list(I9_SETS) + (["greedy_best"] if greedy else [])
+        erows = []
+        for nm in sets:
+            if nm == "greedy_best":
+                names_ra = list(greedy)
+                names_rn = [n for n in greedy if n in C_rn.lib or n in C_rn.alias]
+            else:
+                names_ra, names_rn = C_ra.families.get(nm), C_rn.families.get(nm)
+            if names_ra is None or names_rn is None:
+                continue
+            try:
+                d_ra = C_ra.gap(names_ra)["Delta"]
+                d_rn = C_rn.gap(names_rn)["Delta"]
+            except Exception as exc:                                # noqa: BLE001
+                rep(f"    {nm:<22} [skip] {type(exc).__name__}: {exc}")
+                continue
+            w_ra, w_rn = -(C_ra.rho_ell + d_ra), -(C_rn.rho_ell + d_rn)
+            erows.append(dict(eps=e, set=nm, J_RA=len(C_ra.resolve(names_ra)),
+                              J_RN=len(C_rn.resolve(names_rn)), Delta_RA=d_ra,
+                              Delta_RN=d_rn, W_RA=w_ra, W_RN=w_rn, dW=w_ra - w_rn,
+                              dE=dE))
+        comp = next((r for r in erows if r["set"] == "complete"), None)
+        dW_c = comp["dW"] if comp else np.nan
+        for r in erows:
+            r["share_of_complete"] = r["dW"] / dW_c if (comp and abs(dW_c) > C.tol) else np.nan
+            rep(f"    {r['set']:<22}{r['J_RA']:>6}{r['J_RN']:>6}{_fmt(r['Delta_RA'], 15)}"
+                f"{_fmt(r['Delta_RN'], 15)}{_fmt(r['dW'], 15)}"
+                f"{100 * r['share_of_complete']:>12.1f}%")
+        if comp:
+            rep.check("Delta(complete) = 0 at both allocations",
+                      abs(comp["Delta_RA"]) <= C_ra.tol and abs(comp["Delta_RN"]) <= C_rn.tol)
+            rep.check("risk-aware allocation wins under complete risk sharing (it minimises rho_RA)",
+                      dW_c >= -C_ra.tol, f"W(RA) - W(RN) = {dW_c:,.2f} $/h")
+            if e1_gap is not None and abs(e - args.eps) < 1e-12:
+                rep.check("complete-sharing difference reproduces E1's value of insurance",
+                          abs(dW_c - e1_gap) <= max(C_ra.tol, 1e-3 * abs(e1_gap)),
+                          f"{dW_c:,.2f} vs E1 {e1_gap:,.2f} $/h")
+        win = [r["set"] for r in erows if r["dW"] > C_ra.tol]
+        lose = [r["set"] for r in erows if r["dW"] < -C_ra.tol]
+        rep(f"    risk-aware clearing better for these agents under: {win}")
+        rep(f"    risk-NEUTRAL clearing better under: {lose}")
+        verdicts[str(e)] = dict(ra_better=win, rn_better=lose)
+        rows.extend(erows)
+    return dict(rows=rows, verdicts=verdicts)
+
+
+# ---------------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--experiments", nargs="+",
-                    default=["I0", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8"])
+                    default=["I0", "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9"])
+    ap.add_argument("--i9-eps", nargs="+", type=float, default=None,
+                    help="I9: agents' risk weights at which to compare the risk-aware "
+                         "and risk-neutral allocations (default: --eps only)")
     ap.add_argument("--scenarios", type=int, default=500)
     ap.add_argument("--eps", type=float, default=0.3)
     ap.add_argument("--beta", type=float, default=0.95)
@@ -860,6 +968,9 @@ def main():
     run("I5", lambda: exp_I5(C, args, rep, results.get("I4")))
     run("I7", lambda: exp_I7(C, args, rep))
     run("I6", lambda: exp_I6(args, rep))
+    # After I6, whose planner solves it reuses through the cache; after I0 and
+    # I4, whose E1 gap and greedy set it compares against.
+    run("I9", lambda: exp_I9(C, args, rep, results.get("I0"), results.get("I4")))
     run("I8", lambda: exp_I8(args, rep))
 
     rep(f"\n  checks failed: {rep.fails}")
