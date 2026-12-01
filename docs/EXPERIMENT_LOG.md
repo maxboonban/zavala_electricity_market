@@ -5,6 +5,184 @@ cite directly in the paper. Newest entries first.
 
 ---
 
+## 2026-12-01 (night) — Job 9862345's headline stage was destroyed by the Gurobi licence and exited 0; root cause and fix
+
+Three jobs were submitted together on 2026-12-01, on my instruction ("they are
+independent and can run concurrently"). Computationally they were; for the
+licence they were not.
+
+| job | script | node | start → end | exit | outcome |
+|---|---|---|---|---|---|
+| 9862318 | `slurm_incomplete.sh` | node2322 | 12:26:53 → 13:17:48 | 0 | complete, 0 skipped, 0 failed checks |
+| 9862345 | `slurm_tail.sh` | node1819 | 12:27:59 → 15:40:31 | 0 | **headline stage invalid**; rampext and beta99 complete |
+| 9862348 | `slurm_im3.sh` | node1751 | 12:27:59 → 15:59:08 | 0 | complete, 0 skipped, 0 failed checks |
+
+### What happened to the tail headline (stage 1, 12:28:04 → 13:08:05)
+
+W0 solved all 30 seeds and W1 solved seed 2025. Every later instance in that
+process failed with the same message, `RuntimeError: solve failed: SolverError
+on barrier/1e-8+crossover: Solver 'GUROBI' failed`, and was skipped:
+
+| experiment | instances attempted | solved |
+|---|---|---|
+| W0 | 30 | 30 |
+| W1 | 30 | **1** (seed 2025) |
+| W2 / W3 / W4 | 105 / 90 / 75 | **0** |
+| W5 / W6 / W7 | 30 / 105 / 300 | **0** |
+
+734 instances were skipped in a row. W1 was printed on n=1 with degenerate
+"confidence intervals", W2–W7 on nothing, the stage took 2,384.5 s instead of
+29,415 s (job 9283898), and the job **exited 0**. The plotting step then
+overwrote `figures/tail/fig1_structural_ceiling.*` and `fig2_headline.*` with
+the n=1 output.
+
+### Root cause: an academic WLS licence allows two concurrent sessions
+
+The `.out` files show the licence: `Set parameter WLSAccessID … Academic
+license 2885856`. That is a Gurobi Web License Service licence. Gurobi
+documents three facts about it that together explain the failure:
+
+- an academic WLS licence allows **two concurrent sessions**;
+- a session's token outlives its process by **5 minutes**
+  (`WLSTokenDuration` cannot go lower);
+- exceeding the cap is tolerated briefly, then refused with error 10030
+  ("Overage for too long, X active sessions …").
+
+Each Python process holds one session. The im3 job alone started 13 Gurobi
+processes (13 licence banners in its `.out`), 7 of them in its first 9
+minutes, each leaving a 5-minute token behind. With the tail and incomplete
+jobs added, the cap was exceeded from 12:28 onward. W0 plus one W1 instance
+take about 23 minutes at ≈45 s per instance, so the server refused the tail
+headline process's session roughly 23 minutes into the overage. From then on
+every `model.optimize()` in that process raised a `GurobiError`. The 734
+failures then took the remaining ≈16 minutes, about 1.3 s each: compiling
+plus three instantly failing rungs.
+
+**Evidence that it was the process, not the model.** The base configuration
+of seed 2025 (W2 level 1.0 is identical to W1's instance) *solved* in W1 and
+*failed* minutes later in W2. Every failure is contiguous, from W1 seed 2026
+to the end of the process. The next two processes ran the same code on the
+same node and solved every instance (0 skipped, below). Rampext started at
+13:08 and overlapped the incomplete job only for that job's last 9 minutes,
+presumably inside the overage grace. Beta99 started at 14:40, when only im3
+remained.
+
+**Why nothing reported it.** cvxpy's Gurobi interface
+(`cvxpy/reductions/solvers/conic_solvers/gurobi_conif.py`, `solve_via_data`)
+wraps the solve in
+
+```python
+try:
+    model.optimize()
+    ...
+except Exception:
+    pass
+solution["status"] = self.STATUS_MAP.get(model.Status, s.SOLVER_ERROR)
+```
+
+so the licence error is discarded, the model stays in status LOADED, and cvxpy
+raises the generic `SolverError("Solver 'GUROBI' failed")`. The tail
+experiments treat a failed solve as one numerically hard instance and skip it,
+which was the right policy for the 45 scattered `user_limit` failures of job
+9283898 and the wrong one here.
+
+**Honesty note.** The actual Gurobi error text was swallowed, so "licence" is
+an inference, not an observation. It is a strong one: process-state failure,
+the timing, the documented two-session cap, and clean solves in the same
+code once the concurrency ended. The probe added below prints the real
+Gurobi error if it ever happens again.
+
+### What is kept and what is not
+
+- `outputs/results/tail_tail_9862345_main.json` → renamed
+  `tail_tail_9862345_main.INVALID-licence-lost.json`. Its W0 (30/30 seeds) is
+  numerically fine but superseded by the re-run; nothing else in it may be
+  used. Its log `logs/tail_tail_9862345_main.log` keeps the old file name in
+  its last line.
+- `figures/tail/fig1_*`, `fig2_*` restored to their job-9283898 versions
+  (`git checkout 6969fed`).
+- **Valid:** `tail_tail_9862345_rampext.json` (W0 W1 W2 W5, 30/15 seeds,
+  0 skipped) and `tail_tail_9862345_beta99.json` (W0 W1 W2, 15 seeds,
+  0 skipped), and `figures/tail_rampext/*`, which replace the duplicates
+  of job 9283898. Results in the next entry.
+- **Valid:** everything from jobs 9862318 and 9862348.
+
+### Reproducibility check that came for free
+
+β = 0.99 ran the same code path as job 9283898. On the 14 seeds both runs
+solved, **every per-seed value is bit-identical** (max relative difference
+0.0). The only difference is seed 2037, which 9283898 lost to `user_limit` and
+the solver ladder (commit 1e0aa46) now recovers: W1 and every W2 level of
+beta99 are n=15, where 9283898 had n=14 in W1 and in three of five W2 levels.
+The ladder does exactly what it was added for, and changes nothing else.
+
+### Fix (this commit)
+
+1. **`gurobi_guard.py` (new).** `probe()` solves a 1-variable LP in the same
+   default environment cvxpy uses. `licence_is_the_problem()` runs it after a
+   solve raised. Gurobi healthy → the failure is the LP's own, handled exactly
+   as before. Probe fails → dispose of the default environment (drops the dead
+   session), wait 1, 2, 4, 8, 16 min, re-probe; on recovery the solve is
+   retried; if the licence stays dead after 31 min it raises
+   `GurobiLicenceLost`, a `SystemExit` subclass so that no
+   `except Exception` skip handler can swallow it.
+2. **`tail_model._solve`, `incomplete_markets._solve`.** After the ladder
+   fails *with an exception* (never after a returned status), ask the guard.
+   On recovery, retry the ladder with `warm_start=False`, because cvxpy's
+   cached Gurobi model belongs to the disposed environment. The first pass
+   keeps cvxpy's default `warm_start=True` and the same parameters, so a run
+   without licence trouble takes exactly the old code path. `gurobipy.
+   GurobiError` is now caught as well as `SolverError`.
+3. **Circuit breaker (`tail_experiments._attempt`).** All five per-instance
+   skip sites go through one helper. 25 consecutive failed instances raise
+   `RunAborted` (also a `SystemExit`): that many in a row is systemic, never
+   hard instances. The worst scattered cluster seen so far was 11 (job
+   9283898, W7, before the ladder).
+4. **`run_tail_experiments.py`** writes the JSON after **every** experiment,
+   with `status` (`partial` / `complete` / `ABORTED during Wk: …`) and
+   `failures` (attempted, failed, which instances). On an abort it saves
+   what exists and re-raises, so the process exits non-zero and `set -e`
+   stops the SLURM job. It also prints `instances attempted N, failed M`
+   at the end.
+5. **W5 label.** W5 printed "NOT a saving. W0 shows unserved energy is
+   policy-invariant" unconditionally. Under the start-up constraint (rampext)
+   that is false: W0 there finds up to 39.6 MW of ΔCVaR[unserved]. W5 now
+   measures it itself and prints the right caveat; the printed label in
+   `logs/tail_tail_9862345_rampext.log` is wrong and is corrected in the next
+   entry.
+6. **`slurm_one_gurobi_job.sh` (new), sourced by all three SLURM scripts.**
+   If one of your zavala jobs that was submitted earlier is running, the job
+   exits 4 immediately. The earlier job always wins, so two jobs that start
+   together never both quit.
+7. **`submit_chain.sh` (new).** `./submit_chain.sh a.sh b.sh c.sh` submits with
+   `--dependency=afterany:<previous>`, so jobs run one after another.
+8. **`slurm_tail.sh` stage selector.** `STAGES=main sbatch slurm_tail.sh` runs
+   only the headline (default: `main rampext beta99`). The headline stage still
+   has no `|| log` fallback: if it aborts, the job fails.
+9. **`tests/smoke_guard.py` (new), 18 checks, all pass offline.** They cover:
+   - healthy / recovered / lost licence;
+   - both aborts escaping `except Exception`;
+   - `_solve` retrying cold after a recovery, not retrying a numerical
+     failure, and never probing after a returned status;
+   - the breaker firing at 25 and resetting on success;
+   - an aborted run writing a partial JSON that keeps W0, is marked
+     `ABORTED during W1`, and exits non-zero.
+
+   The shell guard was tested against a fake `squeue`. An earlier zavala job
+   makes it refuse with exit 4; a later zavala job, a non-zavala job, or a
+   failing `squeue` lets it continue.
+
+### Operational rule
+
+**One Gurobi job at a time.** That includes interactive Gurobi sessions on a
+login node, which the guard cannot see. Re-run of the headline only:
+
+```bash
+STAGES=main sbatch slurm_tail.sh
+```
+
+---
+
 ## 2026-12-01 (latest) — Incomplete insurance markets: theory, code, and the I0–I8 suite (no IM3 results yet)
 
 The question: what happens to decentralisation when Arrow–Debreu insurance

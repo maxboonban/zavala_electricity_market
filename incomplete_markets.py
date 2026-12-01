@@ -355,23 +355,34 @@ def _solve(prob, solver):
     """
     name = "GUROBI" if solver is None else str(solver).upper()
     if name == "GUROBI":
-        last = None
-        for rung, kw in _GRB_LADDER:
-            try:
-                prob.solve(solver=cp.GUROBI, **kw)
-            except cp.error.SolverError as exc:             # noqa: PERF203
-                last = f"{rung}: SolverError {exc}"
-                continue
-            if prob.status == "optimal":
-                return rung
+        from gurobi_guard import licence_is_the_problem, solver_error_types
+        errors = solver_error_types()
+        last, raised = None, False
+        # Up to two licence recoveries per LP; see gurobi_guard.py (job 9862345:
+        # cvxpy reports a dead licence as "Solver 'GUROBI' failed", and the
+        # per-row skip handlers in run_incomplete_experiments would have
+        # swallowed it). The rung names returned are unchanged.
+        for attempt in range(3):
+            for rung, kw in _GRB_LADDER:
+                try:
+                    # Cold start after a recovery: cvxpy's cached model on
+                    # `prob` belongs to the disposed Gurobi environment.
+                    prob.solve(solver=cp.GUROBI, warm_start=(attempt == 0), **kw)
+                except errors as exc:                       # noqa: PERF203
+                    last, raised = f"{rung}: {type(exc).__name__} {exc}", True
+                    continue
+                if prob.status == "optimal":
+                    return rung
+                if prob.status == "optimal_inaccurate":
+                    last, raised = f"{rung}: optimal_inaccurate", False
+                    continue
+                last, raised = f"{rung}: status={prob.status}", False
+                if prob.status not in ("user_limit", "solver_error"):
+                    break
             if prob.status == "optimal_inaccurate":
-                last = f"{rung}: optimal_inaccurate"
-                continue
-            last = f"{rung}: status={prob.status}"
-            if prob.status not in ("user_limit", "solver_error"):
+                return "INACCURATE"
+            if not raised or not licence_is_the_problem():
                 break
-        if prob.status == "optimal_inaccurate":
-            return "INACCURATE"
         raise RuntimeError(f"LP failed: {last}")
     # Open-source path (local testing only): the requested solver, then HiGHS
     # through scipy, then CLARABEL. Interior-point codes occasionally stall on

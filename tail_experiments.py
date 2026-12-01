@@ -49,6 +49,62 @@ from tail_model import (
 
 
 # --------------------------------------------------------------------------
+# failure accounting and the circuit breaker
+# --------------------------------------------------------------------------
+# Every experiment skips an instance whose solve fails, because a few
+# numerically hard instances are expected (job 9283898 lost 45 of ~1,600
+# solves, scattered). That policy is only safe while failures stay rare and
+# scattered. Job 9862345 skipped 734 instances IN A ROW after its Gurobi
+# licence died, reported W1 on n=1 and W2-W7 on nothing, and exited 0. A run
+# of consecutive failures that long is never a property of the instances, so
+# it aborts the run -- loudly, and after the runner has saved what was
+# computed. 25 sits well above the worst scattered cluster seen so far (11
+# seeds of one W7 cell in 9283898, before the solver ladder existed) and far
+# below anything systemic.
+MAX_CONSECUTIVE_FAILURES = 25
+_FAILS = dict(consecutive=0, failed=0, attempted=0, failed_instances=[])
+
+
+class RunAborted(SystemExit):
+    """Too many consecutive failed instances: systemic, not numerical.
+
+    A SystemExit so that no `except Exception` skip handler can swallow it.
+    """
+
+
+def _attempt(rep, label, *args, **kw):
+    """`run_instance(*args, **kw)`, or None when it fails. Counts failures.
+
+    `label` is the line printed on failure, e.g. "  [skip] seed=2026", so the
+    log format is unchanged from earlier runs.
+    """
+    _FAILS["attempted"] += 1
+    try:
+        res = run_instance(*args, **kw)
+    except Exception as exc:                                    # noqa: BLE001
+        _FAILS["consecutive"] += 1
+        _FAILS["failed"] += 1
+        _FAILS["failed_instances"].append(label.replace("[skip]", "").strip())
+        rep(f"{label}: {type(exc).__name__}: {exc}")
+        if _FAILS["consecutive"] >= MAX_CONSECUTIVE_FAILURES:
+            raise RunAborted(
+                f"FATAL: {MAX_CONSECUTIVE_FAILURES} consecutive instances "
+                f"failed (last: {type(exc).__name__}: {exc}). That is "
+                f"systemic -- licence, environment or code -- not hard "
+                f"instances, so it must not be reported as a result.") from exc
+        return None
+    _FAILS["consecutive"] = 0
+    return res
+
+
+def failure_summary():
+    """Counts for the run so far; the runner stores this in the JSON."""
+    return dict(attempted=_FAILS["attempted"], failed=_FAILS["failed"],
+                failed_instances=list(_FAILS["failed_instances"]),
+                max_consecutive_allowed=MAX_CONSECUTIVE_FAILURES)
+
+
+# --------------------------------------------------------------------------
 # core: solve all policies on one instance and score them identically
 # --------------------------------------------------------------------------
 
@@ -171,12 +227,10 @@ def _sweep(seeds, S, beta, solver, varying, base_kw, eps, use_ramp=False,
             # take it from there and fall back to the parameter. Passing both
             # would be a duplicate-keyword TypeError.
             ur = kw.pop("use_ramp", use_ramp)
-            try:
-                res = run_instance(sd, S, e, beta, solver, use_ramp=ur,
-                                   include_deterministic=False, **kw)
-            except Exception as exc:                            # noqa: BLE001
-                rep(f"    [skip] level={level_name} seed={sd}: "
-                    f"{type(exc).__name__}: {exc}")
+            res = _attempt(rep, f"    [skip] level={level_name} seed={sd}",
+                           sd, S, e, beta, solver, use_ramp=ur,
+                           include_deterministic=False, **kw)
+            if res is None:
                 continue
             per_seed.append(gaps(res))
             meta_acc.append(res["_meta"])
@@ -219,10 +273,9 @@ def W0_structural_ceiling(seeds, S, eps, beta, solver, base_kw, rep=print):
 
     rows = []
     for sd in seeds:
-        try:
-            res = run_instance(sd, S, eps, beta, solver, **base_kw)
-        except Exception as exc:                                # noqa: BLE001
-            rep(f"  [skip] seed={sd}: {type(exc).__name__}: {exc}")
+        res = _attempt(rep, f"  [skip] seed={sd}", sd, S, eps, beta, solver,
+                       **base_kw)
+        if res is None:
             continue
         rn, ra = res["risk_neutral"], res["risk_aware"]
         det = res.get("deterministic")
@@ -289,10 +342,9 @@ def W1_headline(seeds, S, eps, beta, solver, base_kw, rep=print):
 
     vs_rn, vs_det, per_seed = [], [], []
     for sd in seeds:
-        try:
-            res = run_instance(sd, S, eps, beta, solver, **base_kw)
-        except Exception as exc:                                # noqa: BLE001
-            rep(f"  [skip] seed={sd}: {type(exc).__name__}: {exc}")
+        res = _attempt(rep, f"  [skip] seed={sd}", sd, S, eps, beta, solver,
+                       **base_kw)
+        if res is None:
             continue
         vs_rn.append(gaps(res, "risk_neutral", "risk_aware"))
         if "deterministic" in res:
@@ -401,12 +453,20 @@ def W5_decomposition(seeds, S, eps, beta, solver, base_kw, rep=print):
     rep("=" * 78)
 
     acc = {}
+    # Whether unserved energy moves with the day-ahead policy decides how the
+    # unserved_cost row may be read. Without the start-up constraint it never
+    # does (W0). With it, it does: job 9862345's ramp-extension W0 found up to
+    # 39.6 MW of CVaR[unserved] between policies, and a hard-coded "W0 shows
+    # unserved energy is policy-invariant" printed under that run was false.
+    d_unserved, base_unserved = [], []
     for sd in seeds:
-        try:
-            res = run_instance(sd, S, eps, beta, solver, **base_kw)
-        except Exception as exc:                                # noqa: BLE001
-            rep(f"  [skip] seed={sd}: {type(exc).__name__}: {exc}")
+        res = _attempt(rep, f"  [skip] seed={sd}", sd, S, eps, beta, solver,
+                       **base_kw)
+        if res is None:
             continue
+        d_unserved.append(abs(res["risk_aware"]["cvar_unserved"]
+                              - res["risk_neutral"]["cvar_unserved"]))
+        base_unserved.append(abs(res["risk_neutral"]["cvar_unserved"]))
         for pol in ("risk_neutral", "risk_aware", "deterministic"):
             if pol in res:
                 acc.setdefault(pol, []).append(res[pol]["tail"])
@@ -426,6 +486,10 @@ def W5_decomposition(seeds, S, eps, beta, solver, base_kw, rep=print):
     #
     # So: print the identity that closes, and print the conditioning
     # diagnostics separately and labelled as such.
+    max_d_unserved = float(max(d_unserved)) if d_unserved else float("nan")
+    unserved_invariant = bool(d_unserved) and (
+        max_d_unserved <= 1e-6 * max(max(base_unserved), 1.0))
+
     comp = ("energy", "dev_up", "dev_dn", "load_dev", "value")
     diag = ("unserved_cost",)
     keys = comp + diag
@@ -460,11 +524,23 @@ def W5_decomposition(seeds, S, eps, beta, solver, base_kw, rep=print):
         rep(f"    {'= tail loss':>14} {d_loss:>+14.1f}   "
             f"(negative = risk aversion helped)")
         d_un = means["risk_aware"]["unserved_cost"] - means["risk_neutral"]["unserved_cost"]
-        rep(f"\n    {'unserved_cost':>14} {d_un:>+14.1f}   "
-            f"<- NOT a saving. W0 shows unserved energy is")
-        rep(f"    {'':>14} {'':>14}      policy-invariant; this is the beta-tail")
-        rep(f"    {'':>14} {'':>14}      conditioning on a different scenario set.")
-    return dict(means=means)
+        pad = f"    {'':>14} {'':>14}      "
+        if unserved_invariant:
+            rep(f"\n    {'unserved_cost':>14} {d_un:>+14.1f}   "
+                f"<- NOT a saving. Unserved energy is")
+            rep(f"{pad}policy-invariant here (max |dCVaR[unserved]| =")
+            rep(f"{pad}{max_d_unserved:.2e} MW); this is the beta-tail")
+            rep(f"{pad}conditioning on a different scenario set.")
+        else:
+            rep(f"\n    {'unserved_cost':>14} {d_un:>+14.1f}   "
+                f"<- NOT a clean saving either. Here unserved")
+            rep(f"{pad}energy DOES move with the day-ahead policy (max")
+            rep(f"{pad}|dCVaR[unserved]| = {max_d_unserved:.2f} MW), so part of")
+            rep(f"{pad}this can be real -- but each policy is still")
+            rep(f"{pad}conditioned on its own beta-tail. Read the")
+            rep(f"{pad}`value` row of the loss identity instead.")
+    return dict(means=means, unserved_invariant=unserved_invariant,
+                max_d_cvar_unserved_mw=max_d_unserved)
 
 
 # --------------------------------------------------------------------------
@@ -549,11 +625,9 @@ def W6_frontier(seeds, S, beta, solver, base_kw, eps_list, rep=print):
             continue
         exp_, cv_, d_exp, d_cv, p0s = [], [], [], [], []
         for sd in seeds:
-            try:
-                res = run_instance(sd, S, e, beta, solver,
-                                   include_deterministic=False, **base_kw)
-            except Exception as exc:                            # noqa: BLE001
-                rep(f"    [skip] eps={e} seed={sd}: {type(exc).__name__}: {exc}")
+            res = _attempt(rep, f"    [skip] eps={e} seed={sd}", sd, S, e, beta,
+                           solver, include_deterministic=False, **base_kw)
+            if res is None:
                 continue
             g = gaps(res)
             exp_.append(res["risk_aware"]["expected_welfare"])

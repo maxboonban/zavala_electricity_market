@@ -53,6 +53,9 @@ trap commit_results EXIT
 
 log "Job ${SLURM_JOB_ID} on ${SLURMD_NODENAME}, workdir ${WORKDIR}"
 
+# One Gurobi job at a time (academic WLS licence, 2 sessions; job 9862345).
+source "${WORKDIR}/slurm_one_gurobi_job.sh"
+
 module load miniforge3/25.3.0-3
 source ${MAMBA_ROOT_PREFIX}/etc/profile.d/conda.sh
 if ! conda env list | grep -q "^zavala-market "; then

@@ -56,6 +56,15 @@ trap commit_results EXIT
 
 log "Job ${SLURM_JOB_ID} on ${SLURMD_NODENAME}, workdir ${WORKDIR}"
 
+# One Gurobi job at a time (academic WLS licence, 2 sessions; job 9862345).
+source "${WORKDIR}/slurm_one_gurobi_job.sh"
+
+# Which stages to run; default all three. Re-run only the headline with
+#   STAGES=main sbatch slurm_tail.sh
+STAGES="${STAGES:-main rampext beta99}"
+want() { [[ " ${STAGES} " == *" $1 "* ]]; }
+log "Stages: ${STAGES}"
+
 module load miniforge3/25.3.0-3
 source ${MAMBA_ROOT_PREFIX}/etc/profile.d/conda.sh
 
@@ -109,7 +118,10 @@ EPS=0.3
 #    same effect found in IM3), and everything above it is the asymmetry
 #    channel this paper claims. See docs/EXPERIMENT_LOG.md 2026-11-19.
 # ---------------------------------------------------------------------------
+if want main; then
 log "W0-W7 headline (S=${S}, ${SEEDS} seeds, eps=${EPS}, beta=${BETA})"
+# No `|| log` here on purpose: if this stage aborts (dead licence, or 25
+# failed instances in a row) the job must FAIL, not carry on to exit 0.
 python -u run_tail_experiments.py \
   --experiments W0 W1 W2 W3 W4 W5 W6 W7 \
   --scenarios $S --seeds $SEEDS --sweep-seeds $SWEEP_SEEDS \
@@ -125,6 +137,7 @@ python -u run_tail_experiments.py \
   --outage-levels 0.0 0.1 0.3 0.5 0.7 \
   --check-reference \
   --tag "${TAG}_main"
+fi
 
 # ---------------------------------------------------------------------------
 # 2. Start-up (ramp-limit) extension. This adds G_i(w) - g_i <= ramp_cap_i,
@@ -132,6 +145,7 @@ python -u run_tail_experiments.py \
 #    which the day-ahead position can change unserved energy, so it is run and
 #    reported separately rather than mixed into the headline.
 # ---------------------------------------------------------------------------
+if want rampext; then
 log "W0-W6 with the start-up constraint (EXTENSION, reported separately)"
 python -u run_tail_experiments.py \
   --experiments W0 W1 W2 W5 \
@@ -142,10 +156,12 @@ python -u run_tail_experiments.py \
   --asymmetry-levels 0.0 0.5 1.0 2.0 4.0 \
   --tag "${TAG}_rampext" \
   || log "[WARN] ramp-extension arm failed; headline results above are unaffected"
+fi
 
 # ---------------------------------------------------------------------------
 # 3. Tail-level robustness: the whole story should not hinge on beta = 0.95.
 # ---------------------------------------------------------------------------
+if want beta99; then
 log "Robustness at beta = 0.99"
 python -u run_tail_experiments.py \
   --experiments W0 W1 W2 \
@@ -155,6 +171,7 @@ python -u run_tail_experiments.py \
   --asymmetry-levels 0.0 0.5 1.0 2.0 4.0 \
   --tag "${TAG}_beta99" \
   || log "[WARN] beta=0.99 arm failed; headline results above are unaffected"
+fi
 
 # ---------------------------------------------------------------------------
 # 4. Figures
@@ -162,14 +179,18 @@ python -u run_tail_experiments.py \
 # Figures are re-renderable from the JSON at any time, so a failure here must
 # never cost the solve. Both are non-fatal.
 log "Rendering figures"
+if want main; then
 python -u plot_tail_figures.py \
   --result "outputs/results/tail_${TAG}_main.json" \
   --outdir figures/tail \
   || log "[WARN] main figures failed; re-render locally from the JSON"
+fi
+if want rampext; then
 python -u plot_tail_figures.py \
   --result "outputs/results/tail_${TAG}_rampext.json" \
   --outdir figures/tail_rampext \
   || log "[WARN] rampext figures failed; re-render locally from the JSON"
+fi
 
 # ---------------------------------------------------------------------------
 # 5. Commit happens in the EXIT trap installed at the top, so that a failure

@@ -39,6 +39,8 @@ from __future__ import annotations
 import numpy as np
 import cvxpy as cp
 
+from gurobi_guard import licence_is_the_problem, solver_error_types
+
 # A scenario counts as priced when the CVaR-tilted measure gives it at least
 # this fraction of total mass; see theory note T11 and `zavala_funcs.py`.
 PRICE_SUPPORT_REL_TOL = 1e-9
@@ -75,6 +77,15 @@ _SOLVE_LADDER = (
 )
 
 
+# How many times ONE solve may wait out a lost Gurobi licence and retry (see
+# gurobi_guard.py). Each wait is bounded there; past this the solve fails.
+_MAX_LICENCE_RECOVERIES = 2
+
+# Where licence messages go. run_tail_experiments points this at its Reporter
+# so they land in logs/tail_*.log, not only in the SLURM .out file.
+LOG = print
+
+
 def _solve(prob, solver, verbose=False):
     name = cp.GUROBI if solver is None else solver
     if name != cp.GUROBI:
@@ -84,21 +95,35 @@ def _solve(prob, solver, verbose=False):
         prob._solve_rung = str(name)
         return prob
 
-    last = None
-    for rung, kw in _SOLVE_LADDER:
-        try:
-            prob.solve(solver=cp.GUROBI, verbose=verbose, **kw)
-        except cp.error.SolverError as exc:                      # noqa: PERF203
-            last = f"SolverError on {rung}: {exc}"
-            continue
-        if prob.status in ("optimal", "optimal_inaccurate"):
-            prob._solve_rung = rung
-            return prob
-        last = f"status={prob.status} on {rung}"
-        # Only a convergence stall is worth retrying at a looser tolerance.
-        # Infeasible or unbounded means the model is wrong, and re-solving it
-        # three times would just hide that.
-        if prob.status not in ("user_limit", "solver_error"):
+    errors = solver_error_types()
+    last, raised = None, False
+    for attempt in range(1 + _MAX_LICENCE_RECOVERIES):
+        for rung, kw in _SOLVE_LADDER:
+            try:
+                # First pass: cvxpy's default warm_start, exactly as before.
+                # After a licence recovery the Gurobi model cvxpy cached on
+                # `prob` belongs to the disposed environment, so the retry
+                # must not touch it: start cold.
+                prob.solve(solver=cp.GUROBI, verbose=verbose,
+                           warm_start=(attempt == 0), **kw)
+            except errors as exc:                                # noqa: PERF203
+                last, raised = f"{type(exc).__name__} on {rung}: {exc}", True
+                continue
+            if prob.status in ("optimal", "optimal_inaccurate"):
+                prob._solve_rung = (rung if attempt == 0
+                                    else f"{rung} (after licence recovery)")
+                return prob
+            last, raised = f"status={prob.status} on {rung}", False
+            # Only a convergence stall is worth retrying at a looser tolerance.
+            # Infeasible or unbounded means the model is wrong, and re-solving it
+            # three times would just hide that.
+            if prob.status not in ("user_limit", "solver_error"):
+                break
+        # A returned status is the LP talking. An exception may be the LICENCE
+        # talking -- cvxpy turns every Gurobi error, licence errors included,
+        # into "Solver 'GUROBI' failed" (job 9862345). Ask Gurobi directly
+        # before treating this as a hard instance.
+        if not raised or not licence_is_the_problem(log=LOG):
             break
     raise RuntimeError(f"solve failed: {last}")
 

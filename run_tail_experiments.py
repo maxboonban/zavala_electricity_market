@@ -20,6 +20,7 @@ import numpy as np
 import cvxpy as cp
 
 import tail_experiments as X
+import tail_model
 
 
 class Reporter:
@@ -131,6 +132,7 @@ def main():
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     rep = Reporter(str(Path("logs") / f"tail_{args.tag}.log"))
+    tail_model.LOG = rep     # licence messages from _solve land in this log too
 
     # gen_kw goes to generate_tail_instance; base_kw is what the W* experiments
     # forward to run_instance, which needs `use_ramp` ON TOP of the generator
@@ -227,55 +229,70 @@ def main():
 
     t0 = time.time()
     results = {}
-
-    if "W0" in args.experiments:
-        results["W0"] = X.W0_structural_ceiling(
-            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)
-
-    if "W1" in args.experiments:
-        results["W1"] = X.W1_headline(
-            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)
-
-    if "W2" in args.experiments:
-        results["W2"] = X.W2_asymmetry(
-            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
-            base_kw, args.asymmetry_levels, rep)
-
-    if "W3" in args.experiments:
-        results["W3"] = X.W3_adequacy(
-            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
-            base_kw, args.adequacy_levels, rep)
-
-    if "W4" in args.experiments:
-        results["W4"] = X.W4_voll(
-            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
-            base_kw, args.voll_levels, rep)
-
-    if "W5" in args.experiments:
-        results["W5"] = X.W5_decomposition(
-            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)
-
-    if "W6" in args.experiments:
-        results["W6"] = X.W6_frontier(
-            sweep_seeds, args.scenarios, args.beta, solver, base_kw,
-            args.eps_levels, rep)
-
-    if "W7" in args.experiments:
-        results["W7"] = X.W7_tail_heaviness(
-            sweep_seeds, args.scenarios, args.eps, args.beta, solver, base_kw,
-            dict(p_stress=args.stress_prob_levels,
-                 stress_shift=args.stress_depth_levels,
-                 rho_wind=args.correlation_levels,
-                 common_mode_prob=args.outage_levels),
-            rep)
-
-    rep(f"\nelapsed {time.time() - t0:.1f}s")
-
-    payload = dict(args=vars(args), provenance=prov, base_kw=base_kw,
-                   seeds=seeds, results=results)
     path = out_dir / f"tail_{args.tag}.json"
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(_json_safe(payload), f, indent=2)
+
+    def _save(status):
+        # Written after EVERY experiment, not once at the end, so an abort
+        # (dead licence, circuit breaker) keeps everything computed before
+        # it. `status` and `failures` say how far the run got and how many
+        # instances each number rests on; read them before quoting anything.
+        payload = dict(args=vars(args), provenance=prov, base_kw=base_kw,
+                       seeds=seeds, results=results, status=status,
+                       failures=X.failure_summary(),
+                       elapsed_s=round(time.time() - t0, 1))
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(_json_safe(payload), f, indent=2)
+
+    drivers = dict(p_stress=args.stress_prob_levels,
+                   stress_shift=args.stress_depth_levels,
+                   rho_wind=args.correlation_levels,
+                   common_mode_prob=args.outage_levels)
+    plan = (
+        ("W0", lambda: X.W0_structural_ceiling(
+            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)),
+        ("W1", lambda: X.W1_headline(
+            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)),
+        ("W2", lambda: X.W2_asymmetry(
+            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
+            base_kw, args.asymmetry_levels, rep)),
+        ("W3", lambda: X.W3_adequacy(
+            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
+            base_kw, args.adequacy_levels, rep)),
+        ("W4", lambda: X.W4_voll(
+            sweep_seeds, args.scenarios, args.eps, args.beta, solver,
+            base_kw, args.voll_levels, rep)),
+        ("W5", lambda: X.W5_decomposition(
+            seeds, args.scenarios, args.eps, args.beta, solver, base_kw, rep)),
+        ("W6", lambda: X.W6_frontier(
+            sweep_seeds, args.scenarios, args.beta, solver, base_kw,
+            args.eps_levels, rep)),
+        ("W7", lambda: X.W7_tail_heaviness(
+            sweep_seeds, args.scenarios, args.eps, args.beta, solver, base_kw,
+            drivers, rep)),
+    )
+    current = None
+    try:
+        for current, run in plan:
+            if current in args.experiments:
+                results[current] = run()
+                _save(f"partial: completed {sorted(results)}")
+    except SystemExit as exc:
+        # GurobiLicenceLost (gurobi_guard.py) or RunAborted (the circuit
+        # breaker in tail_experiments.py). Both are SystemExit so that no
+        # per-instance skip handler can swallow them; re-raising gives the
+        # process a non-zero exit, which stops the SLURM job (`set -e`).
+        rep(f"\n[ABORT] during {current}: {exc}")
+        _save(f"ABORTED during {current}: {exc}")
+        rep(f"wrote {path} -- PARTIAL, only {sorted(results)} completed")
+        raise
+
+    fs = X.failure_summary()
+    rep(f"\nelapsed {time.time() - t0:.1f}s")
+    rep(f"instances attempted {fs['attempted']}, failed {fs['failed']} "
+        f"({100.0 * fs['failed'] / max(fs['attempted'], 1):.2f}%)")
+    if fs["failed"]:
+        rep("  failed: " + "; ".join(fs["failed_instances"]))
+    _save("complete")
     rep(f"wrote {path}")
     return 0
 

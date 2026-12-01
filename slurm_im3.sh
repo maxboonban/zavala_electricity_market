@@ -20,6 +20,11 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
 log "Job started — ID: $SLURM_JOB_ID, Node: $SLURMD_NODENAME"
 
+# One Gurobi job at a time (academic WLS licence, 2 sessions; job 9862345).
+# This script has no EXIT trap, so a refusal here commits nothing: the job's
+# .out/.log say why, and ./push_results.sh sweeps them up.
+source "${WORKDIR}/slurm_one_gurobi_job.sh"
+
 log "Loading modules..."
 module load miniforge3/25.3.0-3
 source ${MAMBA_ROOT_PREFIX}/etc/profile.d/conda.sh
