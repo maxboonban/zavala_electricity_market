@@ -12,3 +12,9 @@
 [2026-12-01 12:36:19] E1-E3,E6 at the headline configuration (summer, delivery hour 18)
 [2026-12-01 13:04:51] E4 out-of-sample validation (30 replications)
 [2026-12-01 14:02:10] E5 paired statistics (30 replications)
+[2026-12-01 15:43:47] E1 robustness: season=winter hour=8
+[2026-12-01 15:47:37] E1 robustness: season=winter hour=18
+[2026-12-01 15:51:26] E1 robustness: season=summer hour=8
+[2026-12-01 15:55:17] E1 robustness: season=summer hour=18
+[2026-12-01 15:59:08] Job completed successfully.
+[2026-12-01 15:59:08] Committing results (push must happen on a login node)

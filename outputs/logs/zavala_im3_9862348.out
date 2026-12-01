@@ -701,3 +701,412 @@ Set parameter WLSAccessID
 Set parameter WLSSecret
 Set parameter LicenseID to value 2885856
 Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  tail loss CVaR_0.95[l] over 30 replications (lower is better)
+  method                          mean    unpaired +/-   paired diff    paired +/-    wins
+  ----------------------------------------------------------------------------------------
+  risk-neutral          -19,731,241.24      113,778.08            --            --      --
+  CVaR eps=0.1          -19,762,884.73      113,482.69    -31,643.48      4,764.87   30/30
+  CVaR eps=0.3          -19,957,863.16      114,123.41   -226,621.92      6,403.70   30/30
+  CVaR eps=0.5          -20,313,667.01       98,670.00   -582,425.77     20,532.33   30/30
+  CVaR eps=1.0          -20,369,988.86       98,598.10   -638,747.62     16,436.47   30/30
+
+  The 'unpaired' column is what Tables 1 and 3 report; the 'paired'
+  column is what the experimental design actually licenses.
+
+==============================================================================
+done in 6092.3s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_paired.json
+Log written to logs/im3_im3_S500_9862348_paired.log
+[2026-12-01 15:43:47] E1 robustness: season=winter hour=8
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=500  eps=0.3  beta=0.95
+  delivery hour=8  season=winter  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 6,225 MW  (share 14.5%)
+  mean load 28,106 MW  (real WECC shape, level scaled by 0.3274 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E1  The price of the missing insurance market
+==============================================================================
+  Without Arrow-Debreu securities Eq. (94) fails and the risk-aware
+  allocation cannot be decentralised. At eps = 0 every agent's gamma is
+  zero, so (94) holds trivially: an energy-only market DOES support the
+  risk-neutral allocation. The risk-adjusted welfare difference between
+  the two is the value of completing the market.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  risk-adjusted loss rho_RA[l]  (eps=0.3, beta=0.95):
+    risk-neutral commitment (energy-only market) :     -26331538.29 $/h
+    risk-aware commitment   (with insurance)     :     -26345390.14 $/h
+    VALUE OF THE INSURANCE MARKET                :         13851.86 $/h   (0.0526% of risk-adjusted welfare)
+    per MWh served (28,106 MWh/h)          :           0.4928 $/MWh
+    annualised (x8760)                           : $121.34 M/yr
+
+  decomposition (loss, so lower is better):
+    E[l]        risk-neutral   -27560323.91   risk-aware   -27520757.22   delta    +39566.69
+    CVaR_b[l]   risk-neutral   -23464371.85   risk-aware   -23602866.98   delta   -138495.13
+    (risk-aware clearing gives up expected welfare to cut the tail;
+     the insurance market is what makes that trade decentralisable.)
+
+  Eq. (94) without insurance, on this fleet:
+    planner tail scenarios: 27 of 500
+    agents' tail scenarios: min 25, max 26  -> the agents do not agree on where the tail is
+    max_k |gamma_k - gamma| = 0.012000   (Eq. 94 requires 0)
+
+==============================================================================
+E2  Risk incidence by generation technology
+==============================================================================
+  At equilibrium the insurance price is q = rho_tilde, so the premium an
+  agent pays in excess of its expected payout is sum_w (q_w - rho_w) r_w.
+  Under the corrected Eq. (111)-(112), r_k = L_k - l/N - delta_k, and that
+  splits exactly into
+      OWN RISK   pi_k := sum_w (q_w - rho_w) L_kw     (agent-specific)
+      POOL SHARE       -(1/N) sum_w (q_w - rho_w) l_w (identical for all)
+  The delta_k drop out of both. pi_k is the economically meaningful term:
+  the equilibrium price of the tail risk that agent k's OWN profit stream
+  brings to the market. The pool share is a flat rebate that the
+  equal-share rule hands every agent regardless of contribution.
+
+  Eq.(95) clearing check: max_w |sum_k r_k(w)| = 1.118e-08
+
+  flat pool share handed to every agent: -61,861.42 $/h
+
+  technology                 n   own risk pi_k $/h   $/MW capacity   equal-share net
+  ----------------------------------------------------------------------------------
+  solar                      6            3,464.11           1.103       -367,704.43
+  wind                       6           -2,670.89          -0.866       -373,839.44
+  BIT (Bituminous Coal)      1                0.00           0.000        -61,861.42
+  NG (Natural Gas)           3               28.96           0.002       -185,555.31
+  NUC (Nuclear)              2               -0.00          -0.000       -123,722.85
+  LOAD                       1        1,174,544.88          41.790      1,112,683.46
+  ----------------------------------------------------------------------------------
+  RENEWABLE (solar+wind)                    793.23           0.127
+  THERMAL                                    28.96           0.001
+  LOAD                                1,174,544.88
+
+  share of total |tail-risk premium|  (renewable share 14.5%):
+    renewables   0.1%    thermal   0.0%    load  99.3%
+  The load is the residual risk bearer: pi_LOAD > 0 means its loss spikes
+  exactly in the scenarios the market prices most heavily, so it is the
+  natural BUYER of cover. Renewables are mildly negative (they earn more
+  in scarcity when they do produce), so they SELL cover.
+  pi is EXACTLY zero for coal and nuclear, and that is a property of the
+  dataset, not of the theory: thermal capacity in thermal_gens.csv is
+  constant across scenarios, so an infra-marginal unit has a constant L
+  and sum_w (q_w - rho_w) L = L * 0 = 0. Modelling forced outages would
+  give thermal genuine tail exposure; we flag this rather than hide it.
+  NOTE the equal-share column is nearly identical across generators: the
+  flat pool share swamps the signal. That is a property of the Eq. (111)
+  rule, not of the market, and is worth saying in the paper -- a
+  contribution-weighted delta_k would allocate the rebate sensibly.
+
+==============================================================================
+done in 224.9s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_winter_h8.json
+Log written to logs/im3_im3_S500_9862348_winter_h8.log
+[2026-12-01 15:47:37] E1 robustness: season=winter hour=18
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=500  eps=0.3  beta=0.95
+  delivery hour=18  season=winter  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 3,278 MW  (share 8.2%)
+  mean load 29,389 MW  (real WECC shape, level scaled by 0.3259 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E1  The price of the missing insurance market
+==============================================================================
+  Without Arrow-Debreu securities Eq. (94) fails and the risk-aware
+  allocation cannot be decentralised. At eps = 0 every agent's gamma is
+  zero, so (94) holds trivially: an energy-only market DOES support the
+  risk-neutral allocation. The risk-adjusted welfare difference between
+  the two is the value of completing the market.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  risk-adjusted loss rho_RA[l]  (eps=0.3, beta=0.95):
+    risk-neutral commitment (energy-only market) :     -27926685.05 $/h
+    risk-aware commitment   (with insurance)     :     -27938158.08 $/h
+    VALUE OF THE INSURANCE MARKET                :         11473.03 $/h   (0.0411% of risk-adjusted welfare)
+    per MWh served (29,389 MWh/h)          :           0.3904 $/MWh
+    annualised (x8760)                           : $100.50 M/yr
+
+  decomposition (loss, so lower is better):
+    E[l]        risk-neutral   -28786662.30   risk-aware   -28770294.36   delta    +16367.93
+    CVaR_b[l]   risk-neutral   -25920071.46   risk-aware   -25996506.74   delta    -76435.28
+    (risk-aware clearing gives up expected welfare to cut the tail;
+     the insurance market is what makes that trade decentralisable.)
+
+  Eq. (94) without insurance, on this fleet:
+    planner tail scenarios: 25 of 500
+    agents' tail scenarios: min 25, max 26  -> the agents do not agree on where the tail is
+    max_k |gamma_k - gamma| = 0.012000   (Eq. 94 requires 0)
+
+==============================================================================
+E2  Risk incidence by generation technology
+==============================================================================
+  At equilibrium the insurance price is q = rho_tilde, so the premium an
+  agent pays in excess of its expected payout is sum_w (q_w - rho_w) r_w.
+  Under the corrected Eq. (111)-(112), r_k = L_k - l/N - delta_k, and that
+  splits exactly into
+      OWN RISK   pi_k := sum_w (q_w - rho_w) L_kw     (agent-specific)
+      POOL SHARE       -(1/N) sum_w (q_w - rho_w) l_w (identical for all)
+  The delta_k drop out of both. pi_k is the economically meaningful term:
+  the equilibrium price of the tail risk that agent k's OWN profit stream
+  brings to the market. The pool share is a flat rebate that the
+  equal-share rule hands every agent regardless of contribution.
+
+  Eq.(95) clearing check: max_w |sum_k r_k(w)| = 7.451e-09
+
+  flat pool share handed to every agent: -43,796.65 $/h
+
+  technology                 n   own risk pi_k $/h   $/MW capacity   equal-share net
+  ----------------------------------------------------------------------------------
+  solar                      6                0.00           0.000       -262,779.88
+  wind                       6           -2,365.26          -0.722       -265,145.14
+  BIT (Bituminous Coal)      1                0.00           0.000        -43,796.65
+  NG (Natural Gas)           3             -103.32          -0.006       -131,493.26
+  NUC (Nuclear)              2                0.00           0.000        -87,593.29
+  LOAD                       1          834,604.86          28.398        790,808.21
+  ----------------------------------------------------------------------------------
+  RENEWABLE (solar+wind)                 -2,365.26          -0.722
+  THERMAL                                  -103.32          -0.003
+  LOAD                                  834,604.86
+
+  share of total |tail-risk premium|  (renewable share 8.2%):
+    renewables   0.3%    thermal   0.0%    load  99.5%
+  The load is the residual risk bearer: pi_LOAD > 0 means its loss spikes
+  exactly in the scenarios the market prices most heavily, so it is the
+  natural BUYER of cover. Renewables are mildly negative (they earn more
+  in scarcity when they do produce), so they SELL cover.
+  pi is EXACTLY zero for coal and nuclear, and that is a property of the
+  dataset, not of the theory: thermal capacity in thermal_gens.csv is
+  constant across scenarios, so an infra-marginal unit has a constant L
+  and sum_w (q_w - rho_w) L = L * 0 = 0. Modelling forced outages would
+  give thermal genuine tail exposure; we flag this rather than hide it.
+  NOTE the equal-share column is nearly identical across generators: the
+  flat pool share swamps the signal. That is a property of the Eq. (111)
+  rule, not of the market, and is worth saying in the paper -- a
+  contribution-weighted delta_k would allocate the rebate sensibly.
+
+==============================================================================
+done in 224.5s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_winter_h18.json
+Log written to logs/im3_im3_S500_9862348_winter_h18.log
+[2026-12-01 15:51:26] E1 robustness: season=summer hour=8
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=500  eps=0.3  beta=0.95
+  delivery hour=8  season=summer  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 10,129 MW  (share 21.6%)
+  mean load 26,866 MW  (real WECC shape, level scaled by 0.3193 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E1  The price of the missing insurance market
+==============================================================================
+  Without Arrow-Debreu securities Eq. (94) fails and the risk-aware
+  allocation cannot be decentralised. At eps = 0 every agent's gamma is
+  zero, so (94) holds trivially: an energy-only market DOES support the
+  risk-neutral allocation. The risk-adjusted welfare difference between
+  the two is the value of completing the market.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  risk-adjusted loss rho_RA[l]  (eps=0.3, beta=0.95):
+    risk-neutral commitment (energy-only market) :     -24996025.65 $/h
+    risk-aware commitment   (with insurance)     :     -25026147.80 $/h
+    VALUE OF THE INSURANCE MARKET                :         30122.15 $/h   (0.1205% of risk-adjusted welfare)
+    per MWh served (26,866 MWh/h)          :           1.1212 $/MWh
+    annualised (x8760)                           : $263.87 M/yr
+
+  decomposition (loss, so lower is better):
+    E[l]        risk-neutral   -26387295.54   risk-aware   -26352700.54   delta    +34594.99
+    CVaR_b[l]   risk-neutral   -21749729.24   risk-aware   -21930858.05   delta   -181128.81
+    (risk-aware clearing gives up expected welfare to cut the tail;
+     the insurance market is what makes that trade decentralisable.)
+
+  Eq. (94) without insurance, on this fleet:
+    planner tail scenarios: 25 of 500
+    agents' tail scenarios: min 25, max 26  -> the agents do not agree on where the tail is
+    max_k |gamma_k - gamma| = 0.012000   (Eq. 94 requires 0)
+
+==============================================================================
+E2  Risk incidence by generation technology
+==============================================================================
+  At equilibrium the insurance price is q = rho_tilde, so the premium an
+  agent pays in excess of its expected payout is sum_w (q_w - rho_w) r_w.
+  Under the corrected Eq. (111)-(112), r_k = L_k - l/N - delta_k, and that
+  splits exactly into
+      OWN RISK   pi_k := sum_w (q_w - rho_w) L_kw     (agent-specific)
+      POOL SHARE       -(1/N) sum_w (q_w - rho_w) l_w (identical for all)
+  The delta_k drop out of both. pi_k is the economically meaningful term:
+  the equilibrium price of the tail risk that agent k's OWN profit stream
+  brings to the market. The pool share is a flat rebate that the
+  equal-share rule hands every agent regardless of contribution.
+
+  Eq.(95) clearing check: max_w |sum_k r_k(w)| = 1.118e-08
+
+  flat pool share handed to every agent: -69,818.57 $/h
+
+  technology                 n   own risk pi_k $/h   $/MW capacity   equal-share net
+  ----------------------------------------------------------------------------------
+  solar                      6           10,284.31           1.361       -408,627.08
+  wind                       6          -13,083.65          -5.091       -431,995.04
+  BIT (Bituminous Coal)      1                0.00           0.000        -69,818.57
+  NG (Natural Gas)           3             -649.87          -0.036       -210,105.57
+  NUC (Nuclear)              2                0.00           0.000       -139,637.13
+  LOAD                       1        1,330,001.95          49.505      1,260,183.39
+  ----------------------------------------------------------------------------------
+  RENEWABLE (solar+wind)                 -2,799.33          -0.276
+  THERMAL                                  -649.87          -0.018
+  LOAD                                1,330,001.95
+
+  share of total |tail-risk premium|  (renewable share 21.6%):
+    renewables   0.2%    thermal   0.0%    load  98.2%
+  The load is the residual risk bearer: pi_LOAD > 0 means its loss spikes
+  exactly in the scenarios the market prices most heavily, so it is the
+  natural BUYER of cover. Renewables are mildly negative (they earn more
+  in scarcity when they do produce), so they SELL cover.
+  pi is EXACTLY zero for coal and nuclear, and that is a property of the
+  dataset, not of the theory: thermal capacity in thermal_gens.csv is
+  constant across scenarios, so an infra-marginal unit has a constant L
+  and sum_w (q_w - rho_w) L = L * 0 = 0. Modelling forced outages would
+  give thermal genuine tail exposure; we flag this rather than hide it.
+  NOTE the equal-share column is nearly identical across generators: the
+  flat pool share swamps the signal. That is a property of the Eq. (111)
+  rule, not of the market, and is worth saying in the paper -- a
+  contribution-weighted delta_k would allocate the rebate sensibly.
+
+==============================================================================
+done in 226.3s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_summer_h8.json
+Log written to logs/im3_im3_S500_9862348_summer_h8.log
+[2026-12-01 15:55:17] E1 robustness: season=summer hour=18
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=500  eps=0.3  beta=0.95
+  delivery hour=18  season=summer  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 6,510 MW  (share 15.1%)
+  mean load 26,818 MW  (real WECC shape, level scaled by 0.2363 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E1  The price of the missing insurance market
+==============================================================================
+  Without Arrow-Debreu securities Eq. (94) fails and the risk-aware
+  allocation cannot be decentralised. At eps = 0 every agent's gamma is
+  zero, so (94) holds trivially: an energy-only market DOES support the
+  risk-neutral allocation. The risk-adjusted welfare difference between
+  the two is the value of completing the market.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  risk-adjusted loss rho_RA[l]  (eps=0.3, beta=0.95):
+    risk-neutral commitment (energy-only market) :     -24160418.00 $/h
+    risk-aware commitment   (with insurance)     :     -24193203.79 $/h
+    VALUE OF THE INSURANCE MARKET                :         32785.79 $/h   (0.1357% of risk-adjusted welfare)
+    per MWh served (26,818 MWh/h)          :           1.2225 $/MWh
+    annualised (x8760)                           : $287.20 M/yr
+
+  decomposition (loss, so lower is better):
+    E[l]        risk-neutral   -26223388.33   risk-aware   -26174392.41   delta    +48995.92
+    CVaR_b[l]   risk-neutral   -19346820.54   risk-aware   -19570430.33   delta   -223609.79
+    (risk-aware clearing gives up expected welfare to cut the tail;
+     the insurance market is what makes that trade decentralisable.)
+
+  Eq. (94) without insurance, on this fleet:
+    planner tail scenarios: 26 of 500
+    agents' tail scenarios: min 25, max 25  -> the agents do not agree on where the tail is
+    max_k |gamma_k - gamma| = 0.012000   (Eq. 94 requires 0)
+
+==============================================================================
+E2  Risk incidence by generation technology
+==============================================================================
+  At equilibrium the insurance price is q = rho_tilde, so the premium an
+  agent pays in excess of its expected payout is sum_w (q_w - rho_w) r_w.
+  Under the corrected Eq. (111)-(112), r_k = L_k - l/N - delta_k, and that
+  splits exactly into
+      OWN RISK   pi_k := sum_w (q_w - rho_w) L_kw     (agent-specific)
+      POOL SHARE       -(1/N) sum_w (q_w - rho_w) l_w (identical for all)
+  The delta_k drop out of both. pi_k is the economically meaningful term:
+  the equilibrium price of the tail risk that agent k's OWN profit stream
+  brings to the market. The pool share is a flat rebate that the
+  equal-share rule hands every agent regardless of contribution.
+
+  Eq.(95) clearing check: max_w |sum_k r_k(w)| = 1.118e-08
+
+  flat pool share handed to every agent: -104,273.09 $/h
+
+  technology                 n   own risk pi_k $/h   $/MW capacity   equal-share net
+  ----------------------------------------------------------------------------------
+  solar                      6           -2,787.27          -1.427       -628,425.78
+  wind                       6           -8,529.33          -1.871       -634,167.84
+  BIT (Bituminous Coal)      1                0.00           0.000       -104,273.09
+  NG (Natural Gas)           3           -6,206.66          -0.340       -319,025.91
+  NUC (Nuclear)              2                0.00           0.000       -208,546.17
+  LOAD                       1        1,998,711.88          74.529      1,894,438.79
+  ----------------------------------------------------------------------------------
+  RENEWABLE (solar+wind)                -11,316.60          -1.738
+  THERMAL                                -6,206.66          -0.169
+  LOAD                                1,998,711.88
+
+  share of total |tail-risk premium|  (renewable share 15.1%):
+    renewables   0.6%    thermal   0.3%    load  99.1%
+  The load is the residual risk bearer: pi_LOAD > 0 means its loss spikes
+  exactly in the scenarios the market prices most heavily, so it is the
+  natural BUYER of cover. Renewables are mildly negative (they earn more
+  in scarcity when they do produce), so they SELL cover.
+  pi is EXACTLY zero for coal and nuclear, and that is a property of the
+  dataset, not of the theory: thermal capacity in thermal_gens.csv is
+  constant across scenarios, so an infra-marginal unit has a constant L
+  and sum_w (q_w - rho_w) L = L * 0 = 0. Modelling forced outages would
+  give thermal genuine tail exposure; we flag this rather than hide it.
+  NOTE the equal-share column is nearly identical across generators: the
+  flat pool share swamps the signal. That is a property of the Eq. (111)
+  rule, not of the market, and is worth saying in the paper -- a
+  contribution-weighted delta_k would allocate the rebate sensibly.
+
+==============================================================================
+done in 226.5s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_summer_h18.json
+Log written to logs/im3_im3_S500_9862348_summer_h18.log
+[2026-12-01 15:59:08] Job completed successfully.
+[2026-12-01 15:59:08] Committing results (push must happen on a login node)

@@ -7,3 +7,10 @@
 [2026-12-01 15:40:31] All stages finished.
 [2026-12-01 15:40:31] Done.
 [2026-12-01 15:40:31] Committing results (exit status 0; push happens on a login node)
+[2026-12-01 15:40:32] 
+[2026-12-01 15:40:32]   ############################################################
+[2026-12-01 15:40:32]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 15:40:32]   #  From a LOGIN node, run:                                 #
+[2026-12-01 15:40:32]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 15:40:32]   #      ./push_results.sh                                   #
+[2026-12-01 15:40:32]   ############################################################

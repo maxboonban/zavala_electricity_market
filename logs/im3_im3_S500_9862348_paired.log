@@ -18,3 +18,22 @@ E5  Paired statistics (repairs the reporting in Tables 1 and 3)
   is not statistically supported. But the comparison is PAIRED -- same
   instance, same scenarios, same draw -- so the paired interval is the
   correct summary. We report both to show what changes.
+
+  tail loss CVaR_0.95[l] over 30 replications (lower is better)
+  method                          mean    unpaired +/-   paired diff    paired +/-    wins
+  ----------------------------------------------------------------------------------------
+  risk-neutral          -19,731,241.24      113,778.08            --            --      --
+  CVaR eps=0.1          -19,762,884.73      113,482.69    -31,643.48      4,764.87   30/30
+  CVaR eps=0.3          -19,957,863.16      114,123.41   -226,621.92      6,403.70   30/30
+  CVaR eps=0.5          -20,313,667.01       98,670.00   -582,425.77     20,532.33   30/30
+  CVaR eps=1.0          -20,369,988.86       98,598.10   -638,747.62     16,436.47   30/30
+
+  The 'unpaired' column is what Tables 1 and 3 report; the 'paired'
+  column is what the experimental design actually licenses.
+
+==============================================================================
+done in 6092.3s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_paired.json
+Log written to logs/im3_im3_S500_9862348_paired.log

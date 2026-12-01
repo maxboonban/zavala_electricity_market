@@ -1066,3 +1066,17 @@ figures from outputs/results/tail_tail_9862345_rampext.json:
 [2026-12-01 15:40:31] All stages finished.
 [2026-12-01 15:40:31] Done.
 [2026-12-01 15:40:31] Committing results (exit status 0; push happens on a login node)
+[hrithik_final 55d599d] OSCAR tail-welfare results: job 9862345 on node1819 (exit 0)
+ 27 files changed, 4390 insertions(+)
+ create mode 100644 logs/im3_im3_S500_9862348_paired.log
+ create mode 100644 logs/tail_tail_9862345_beta99.log
+ create mode 100644 outputs/results/im3_im3_S500_9862348_oos.json
+ create mode 100644 outputs/results/tail_tail_9862345_beta99.json
+ create mode 100644 outputs/results/tail_tail_9862345_rampext.json
+[2026-12-01 15:40:32] 
+[2026-12-01 15:40:32]   ############################################################
+[2026-12-01 15:40:32]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 15:40:32]   #  From a LOGIN node, run:                                 #
+[2026-12-01 15:40:32]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 15:40:32]   #      ./push_results.sh                                   #
+[2026-12-01 15:40:32]   ############################################################
