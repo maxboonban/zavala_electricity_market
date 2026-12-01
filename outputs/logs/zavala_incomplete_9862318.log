@@ -4,3 +4,10 @@
 [2026-12-01 12:28:38] Stage 2: headline I0-I9 (S=500)
 [2026-12-01 13:17:48] All stages finished.
 [2026-12-01 13:17:48] Committing results (exit status 0; push happens on a login node)
+[2026-12-01 13:17:49] 
+[2026-12-01 13:17:49]   ############################################################
+[2026-12-01 13:17:49]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 13:17:49]   #  From a LOGIN node, run:                                 #
+[2026-12-01 13:17:49]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 13:17:49]   #      ./push_results.sh                                   #
+[2026-12-01 13:17:49]   ############################################################

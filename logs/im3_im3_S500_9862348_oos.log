@@ -19,3 +19,22 @@ E4  Out-of-sample validation
   load_scale pinned at 0.236268 for BOTH halves, so
   the two instances describe the same physical system.
   Differences are paired by replication.
+
+  held-out loss, risk-aware MINUS risk-neutral (30 replications, train S=400, test S=400):
+  negative = risk-aware is better out of sample
+    E[l]            (expected)             58,908.64 +/-   8,198.51   improved in 0/30 replications
+    CVaR_0.95[l]      (tail)             -211,622.69 +/-  12,551.10   improved in 30/30 replications
+    rho_RA[l]       (planner obj)         -22,250.76 +/-   5,669.69   improved in 27/30 replications
+
+  train/test shared calendar days: max 0, mean 0.00, over 30 replications
+
+  Zero overlap, so this IS generalisation to unseen days. The tail
+  column is the claim that matters: if CVaR clearing only fit the
+  in-sample tail, this would not be reliably negative.
+
+==============================================================================
+done in 3434.9s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_oos.json
+Log written to logs/im3_im3_S500_9862348_oos.log

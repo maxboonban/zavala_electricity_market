@@ -11,3 +11,4 @@
 [2026-12-01 12:31:21] D1-D5 decentralisation suite (S=500)
 [2026-12-01 12:36:19] E1-E3,E6 at the headline configuration (summer, delivery hour 18)
 [2026-12-01 13:04:51] E4 out-of-sample validation (30 replications)
+[2026-12-01 14:02:10] E5 paired statistics (30 replications)

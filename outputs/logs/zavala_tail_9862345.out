@@ -910,3 +910,159 @@ sum_j D_j(w) <= min(sum_i gbar_i(w), sum_j dbar_j(w)) and VOLL >> mc, so
 the planner always serves the physical maximum. Shedding is fixed by the
 scenario, not by the policy. Risk-aware clearing can only move the
 remaining adjustment cost. This bounds every result that follows.
+
+  max |CVaR[unserved]_aware - CVaR[unserved]_neutral| = 3.955e+01 MW   on a base of 254.96 MW  (relative 1.55e-01)
+  -> unserved energy is NOT invariant to the day-ahead policy
+  share of tail cost that is unreachable (unserved x VOLL): 79.0%
+  reachable tail cost (energy + deviations): 49255.4 of 242007.8
+
+  Read this as the ceiling: a gap quoted as X% of tail cost is
+  4.77x that as a share of the cost the policy can actually move.
+
+==============================================================================
+W1  Paired headline, 30 seeds, eps=0.3, beta=0.95
+==============================================================================
+Differences are paired on the seed, so instance-to-instance variance
+cancels. Both comparisons are reported: against the risk-neutral
+stochastic planner (the honest one) and against the deterministic
+policy (easier, but it never sees the scenario set).
+
+  --- risk-aware vs risk-neutral stochastic (n=30) ---
+    CVaR welfare gain, % of tail cost          +3.6267  95% CI [+2.7795, +4.4740]   p=1.23e-09
+    CVaR welfare gain, % of total welfare      +1.1785  95% CI [+0.8803, +1.4767]   p=6.49e-09
+    CVaR welfare gain, $/MWh served            +9.0272  95% CI [+6.7671, +11.2874]   p=5.24e-09
+    CVaR welfare gain, absolute $           +8991.0113  95% CI [+6744.0045, +11238.0182]   p=5.05e-09
+    Expected-welfare change             -335.99  95% CI [-459.02, -212.95]   (negative is the price paid for tail protection)
+    seeds improved: 97%   Wilcoxon p=2.56e-06
+
+  --- risk-aware vs deterministic (n=30) ---
+    CVaR welfare gain, % of tail cost         +51.0971  95% CI [+49.9067, +52.2876]   p=9.76e-37
+    CVaR welfare gain, % of total welfare     +73.4018  95% CI [+70.7167, +76.0869]   p=4.35e-31
+    CVaR welfare gain, $/MWh served          +374.2375  95% CI [+366.2099, +382.2651]   p=8.97e-38
+    CVaR welfare gain, absolute $           +328152.1841  95% CI [+321460.4231, +334843.9451]   p=2.08e-38
+    Expected-welfare change          +106644.55  95% CI [+104787.05, +108502.05]   (negative is the price paid for tail protection)
+    seeds improved: 100%   Wilcoxon p=1.86e-09
+
+==============================================================================
+W2  Adjustment-cost asymmetry sweep (alpha+ / mc)
+==============================================================================
+The day-ahead position is the only thing risk aversion chooses, and it
+is priced only through the deviation terms, so the benefit must scale
+with alpha+. A monotone response is evidence the mechanism is the one
+claimed rather than a numerical accident.
+               0  gap$    8520.5   reach% +17.872 [+11.782,+23.962]   $/MWh +8.5506   tailcost% +3.671
+             0.5  gap$    8516.4   reach% +17.663 [+11.562,+23.763]   $/MWh +8.5465   tailcost% +3.643
+               1  gap$    8415.6   reach% +17.298 [+11.305,+23.291]   $/MWh +8.4448   tailcost% +3.596
+               2  gap$    8122.0   reach% +16.396 [+10.512,+22.280]   $/MWh +8.1495   tailcost% +3.457
+               4  gap$    8045.0   reach% +15.666 [+9.740,+21.592]   $/MWh +8.0716   tailcost% +3.373
+
+==============================================================================
+W5  Tail cost decomposition: what risk aversion actually buys
+==============================================================================
+
+  loss components (these sum to the tail loss):
+       component     risk_neutral      risk_aware   deterministic
+          energy          24094.9         22530.2         15090.1
+          dev_up            907.2           839.3          1335.6
+          dev_dn          12129.9         13698.2          3317.9
+        load_dev          12123.4         12842.4         25693.2
+          -value         819875.6        829552.2        497798.1
+     = tail loss        -770620.2       -779642.1       -452361.2
+
+  conditioning diagnostic (NOT a loss term; see W0):
+       component     risk_neutral      risk_aware   deterministic
+   unserved_cost         192752.4        168683.6        598042.2
+
+  change, risk-aware minus risk-neutral:
+            energy        -1564.7
+            dev_up          -67.9
+            dev_dn        +1568.4
+          load_dev         +719.0
+             value        +9676.6   (enters the loss with a MINUS sign)
+       = tail loss        -9021.8   (negative = risk aversion helped)
+
+     unserved_cost       -24068.8   <- NOT a saving. W0 shows unserved energy is
+                                       policy-invariant; this is the beta-tail
+                                       conditioning on a different scenario set.
+
+elapsed 5531.4s
+wrote outputs/results/tail_tail_9862345_rampext.json
+[2026-12-01 14:40:20] Robustness at beta = 0.99
+==============================================================================
+Tail-welfare experiments for risk-aware market clearing
+==============================================================================
+commit 80b877b431b7eb9a98e5aee4636cf046801a7d52 (hrithik_final, DIRTY)  on node1819.oscar.ccv.brown.edu
+solver=GUROBI  S=500  seeds=15  eps=0.3  beta=0.99
+base: {'ramp_premium': 1.0, 'backdown_discount': 0.4, 'adequacy': 1.12, 'voll': 1000.0, 'renewable_penetration': 0.45, 'p_stress': 0.12, 'ramp_limit_frac': None, 'use_ramp': False}
+
+==============================================================================
+W0  Structural ceiling: unserved energy is policy-invariant
+==============================================================================
+sum_j D_j(w) <= min(sum_i gbar_i(w), sum_j dbar_j(w)) and VOLL >> mc, so
+the planner always serves the physical maximum. Shedding is fixed by the
+scenario, not by the policy. Risk-aware clearing can only move the
+remaining adjustment cost. This bounds every result that follows.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  max |CVaR[unserved]_aware - CVaR[unserved]_neutral| = 1.705e-13 MW   on a base of 425.94 MW  (relative 4.00e-16)
+  -> unserved energy is INVARIANT to the day-ahead policy
+  share of tail cost that is unreachable (unserved x VOLL): 82.9%
+  reachable tail cost (energy + deviations): 80920.2 of 479287.3
+
+  Read this as the ceiling: a gap quoted as X% of tail cost is
+  5.86x that as a share of the cost the policy can actually move.
+
+==============================================================================
+W1  Paired headline, 15 seeds, eps=0.3, beta=0.99
+==============================================================================
+Differences are paired on the seed, so instance-to-instance variance
+cancels. Both comparisons are reported: against the risk-neutral
+stochastic planner (the honest one) and against the deterministic
+policy (easier, but it never sees the scenario set).
+
+  --- risk-aware vs risk-neutral stochastic (n=15) ---
+    CVaR welfare gain, % of tail cost          +4.4971  95% CI [+3.5984, +5.3958]   p=3.86e-08
+    CVaR welfare gain, % of total welfare      +3.4632  95% CI [+2.7646, +4.1618]   p=4.35e-08
+    CVaR welfare gain, $/MWh served           +21.4335  95% CI [+17.1794, +25.6876]   p=3.55e-08
+    CVaR welfare gain, absolute $           +21408.7654  95% CI [+17166.0291, +25651.5017]   p=3.48e-08
+    Expected-welfare change            -3641.04  95% CI [-4379.16, -2902.92]   (negative is the price paid for tail protection)
+    seeds improved: 100%   Wilcoxon p=6.10e-05
+
+  --- risk-aware vs deterministic (n=15) ---
+    CVaR welfare gain, % of tail cost          +5.2301  95% CI [+4.3683, +6.0920]   p=3.28e-09
+    CVaR welfare gain, % of total welfare      +4.1001  95% CI [+3.3961, +4.8041]   p=5.58e-09
+    CVaR welfare gain, $/MWh served           +25.2243  95% CI [+21.0611, +29.3874]   p=3.34e-09
+    CVaR welfare gain, absolute $           +25198.3006  95% CI [+21041.6240, +29354.9771]   p=3.32e-09
+    Expected-welfare change            -2071.25  95% CI [-2769.73, -1372.76]   (negative is the price paid for tail protection)
+    seeds improved: 100%   Wilcoxon p=6.10e-05
+
+==============================================================================
+W2  Adjustment-cost asymmetry sweep (alpha+ / mc)
+==============================================================================
+The day-ahead position is the only thing risk aversion chooses, and it
+is priced only through the deviation terms, so the benefit must scale
+with alpha+. A monotone response is evidence the mechanism is the one
+claimed rather than a numerical accident.
+               0  gap$    1828.7   reach%  +3.454 [+3.219,+3.689]   $/MWh +1.8307   tailcost% +0.409
+             0.5  gap$    7567.1   reach% +10.477 [+8.507,+12.448]   $/MWh +7.5745   tailcost% +1.608
+               1  gap$   21408.8   reach% +25.912 [+21.776,+30.049]   $/MWh +21.4335   tailcost% +4.497
+               2  gap$   24525.8   reach% +28.352 [+23.708,+32.996]   $/MWh +24.5519   tailcost% +5.134
+               4  gap$   24923.6   reach% +27.576 [+22.463,+32.689]   $/MWh +24.9528   tailcost% +5.109
+
+elapsed 3600.2s
+wrote outputs/results/tail_tail_9862345_beta99.json
+[2026-12-01 15:40:24] Rendering figures
+figures from outputs/results/tail_tail_9862345_main.json:
+  wrote figures/tail/fig1_structural_ceiling.pdf / .png
+  wrote figures/tail/fig2_headline.pdf / .png
+figures from outputs/results/tail_tail_9862345_rampext.json:
+  wrote figures/tail_rampext/fig1_structural_ceiling.pdf / .png
+  wrote figures/tail_rampext/fig2_headline.pdf / .png
+  wrote figures/tail_rampext/fig3_sweeps.pdf / .png
+  wrote figures/tail_rampext/fig5_decomposition.pdf / .png
+[2026-12-01 15:40:31] All stages finished.
+[2026-12-01 15:40:31] Done.
+[2026-12-01 15:40:31] Committing results (exit status 0; push happens on a login node)

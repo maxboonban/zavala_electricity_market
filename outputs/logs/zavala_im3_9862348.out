@@ -657,3 +657,47 @@ Set parameter WLSAccessID
 Set parameter WLSSecret
 Set parameter LicenseID to value 2885856
 Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu
+
+  held-out loss, risk-aware MINUS risk-neutral (30 replications, train S=400, test S=400):
+  negative = risk-aware is better out of sample
+    E[l]            (expected)             58,908.64 +/-   8,198.51   improved in 0/30 replications
+    CVaR_0.95[l]      (tail)             -211,622.69 +/-  12,551.10   improved in 30/30 replications
+    rho_RA[l]       (planner obj)         -22,250.76 +/-   5,669.69   improved in 27/30 replications
+
+  train/test shared calendar days: max 0, mean 0.00, over 30 replications
+
+  Zero overlap, so this IS generalisation to unseen days. The tail
+  column is the claim that matters: if CVaR clearing only fit the
+  in-sample tail, this would not be reliably negative.
+
+==============================================================================
+done in 3434.9s
+==============================================================================
+
+Results written to outputs/results/im3_im3_S500_9862348_oos.json
+Log written to logs/im3_im3_S500_9862348_oos.log
+[2026-12-01 14:02:10] E5 paired statistics (30 replications)
+==============================================================================
+IM3 GO-WEST economic experiments
+==============================================================================
+  solver=GUROBI  S=300  eps=0.3  beta=0.95
+  delivery hour=18  season=summer  sampling=conditional  seed=2025
+
+  fleet: 6 solar + 6 wind + 6 thermal buses, 1 load (VOLL $1000/MWh)
+  thermal capacity 36,733 MW,  mean renewable 6,496 MW  (share 15.0%)
+  mean load 26,767 MW  (real WECC shape, level scaled by 0.2363 to a 15% reserve margin)
+  marginal costs $/MWh: solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.50, solar=0.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, wind=1.51, BIT (Bituminous Coal)=23.27, NG (Natural Gas)=22.46, NUC (Nuclear)=13.70, NG (Natural Gas)=21.22, NG (Natural Gas)=22.10, NUC (Nuclear)=15.39
+  NOTE 270 of 280 thermal heat rates were floored to physical minima (the dataset's gas heat rates are not physical)
+
+==============================================================================
+E5  Paired statistics (repairs the reporting in Tables 1 and 3)
+==============================================================================
+  Table 1 reports e.g. 2.5836 +/- 0.0064 against 2.5874 +/- 0.0064: the
+  difference is smaller than either error bar, so as printed the result
+  is not statistically supported. But the comparison is PAIRED -- same
+  instance, same scenarios, same draw -- so the paired interval is the
+  correct summary. We report both to show what changes.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2885856
+Academic license 2885856 - for non-commercial use only - registered to hr___@brown.edu

@@ -902,3 +902,33 @@ I8  Robustness across season and delivery hour
   wrote outputs/results/incomplete_incomplete_9862318_main.json
 [2026-12-01 13:17:48] All stages finished.
 [2026-12-01 13:17:48] Committing results (exit status 0; push happens on a login node)
+[hrithik_final 80b877b] OSCAR incomplete-markets results: job 9862318 on node2322 (exit 0)
+ 22 files changed, 12352 insertions(+)
+ create mode 100644 logs/decentralized_dec_S500_9862348.log
+ create mode 100644 logs/im3_im3_S500_9862348_main.log
+ create mode 100644 logs/im3_im3_S500_9862348_oos.log
+ create mode 100644 logs/incomplete_incomplete_9862318_main.log
+ create mode 100644 logs/incomplete_incomplete_9862318_preflight.log
+ create mode 100644 logs/tail_tail_9862345_main.log
+ create mode 100644 logs/tail_tail_9862345_rampext.log
+ create mode 100644 outputs/logs/zavala_im3_9862348.err
+ create mode 100644 outputs/logs/zavala_im3_9862348.log
+ create mode 100644 outputs/logs/zavala_im3_9862348.out
+ create mode 100644 outputs/logs/zavala_incomplete_9862318.err
+ create mode 100644 outputs/logs/zavala_incomplete_9862318.log
+ create mode 100644 outputs/logs/zavala_incomplete_9862318.out
+ create mode 100644 outputs/logs/zavala_tail_9862345.err
+ create mode 100644 outputs/logs/zavala_tail_9862345.log
+ create mode 100644 outputs/logs/zavala_tail_9862345.out
+ create mode 100644 outputs/results/decentralized_dec_S500_9862348.json
+ create mode 100644 outputs/results/im3_im3_S500_9862348_main.json
+ create mode 100644 outputs/results/incomplete_incomplete_9862318_main.json
+ create mode 100644 outputs/results/incomplete_incomplete_9862318_preflight.json
+ create mode 100644 outputs/results/tail_tail_9862345_main.json
+[2026-12-01 13:17:49] 
+[2026-12-01 13:17:49]   ############################################################
+[2026-12-01 13:17:49]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 13:17:49]   #  From a LOGIN node, run:                                 #
+[2026-12-01 13:17:49]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 13:17:49]   #      ./push_results.sh                                   #
+[2026-12-01 13:17:49]   ############################################################
