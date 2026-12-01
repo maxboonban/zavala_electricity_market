@@ -110,11 +110,34 @@ def thermal_marginal_costs(thermal, heat_rate_floor=True):
     return hr * price + vom, n_floored
 
 
+def conditional_day_pool(hour_of_day=18, season=None, data_dir=None):
+    """The distinct days of year a conditional scenario draw can come from.
+
+    Exists so an experiment can PARTITION the pool and build train and test
+    instances that share no calendar day. Without that, two different seeds
+    drawing from the same 92-day summer pool at S=400 overlap in ~99% of days,
+    which is resampling robustness rather than out-of-sample generalisation.
+    See docs/EXPERIMENT_LOG.md, 2026-11-18 item 1.
+    """
+    raw = load_raw(data_dir)
+    mask = raw["hod"] == int(hour_of_day)
+    if season is not None:
+        mask &= np.isin(raw["month"], SEASONS[season])
+    return np.unique(raw["doy"][mask])
+
+
 def _scenario_hours(raw, n_scenarios, rng, hour_of_day=18, season=None,
-                    sampling="conditional"):
-    """Choose which hours of the year become scenarios."""
+                    sampling="conditional", day_filter=None):
+    """Choose which hours of the year become scenarios.
+
+    `day_filter`, when given, restricts the draw to those days of year. Two
+    instances built with disjoint `day_filter`s share no calendar day, which
+    is what makes a held-out evaluation a real holdout.
+    """
     T = raw["T"]
     if sampling == "consecutive":
+        if day_filter is not None:
+            raise ValueError("day_filter requires sampling='conditional'")
         start = int(rng.integers(0, max(1, T - n_scenarios)))
         return np.arange(start, start + n_scenarios) % T
     if sampling != "conditional":
@@ -122,9 +145,12 @@ def _scenario_hours(raw, n_scenarios, rng, hour_of_day=18, season=None,
     mask = raw["hod"] == int(hour_of_day)
     if season is not None:
         mask &= np.isin(raw["month"], SEASONS[season])
+    if day_filter is not None:
+        mask &= np.isin(raw["doy"], np.asarray(day_filter))
     pool = np.flatnonzero(mask)
     if pool.size == 0:
-        raise ValueError(f"no hours match hour_of_day={hour_of_day}, season={season}")
+        raise ValueError(f"no hours match hour_of_day={hour_of_day}, "
+                         f"season={season}, day_filter={day_filter}")
     replace = pool.size < n_scenarios
     return rng.choice(pool, size=n_scenarios, replace=replace)
 
@@ -133,7 +159,7 @@ def build_instance(n_scenarios=200, num_solar=6, num_wind=6, num_thermal=6,
                    hour_of_day=18, season=None, sampling="conditional",
                    renewable_scale=1.0, thermal_scale=1.0, voll=1000.0, seed=0,
                    heat_rate_floor=True, equal_probs=True, data_dir=None,
-                   reserve_margin=0.15, load_scale=None):
+                   reserve_margin=0.15, load_scale=None, day_filter=None):
     """Build one market instance from IM3 GO-WEST.
 
     Returns (probs, mc, mv, gbar, dbar, meta). `meta["tech"]` labels every
@@ -146,7 +172,8 @@ def build_instance(n_scenarios=200, num_solar=6, num_wind=6, num_thermal=6,
     """
     raw = load_raw(data_dir)
     rng = np.random.default_rng(seed)
-    hours = _scenario_hours(raw, n_scenarios, rng, hour_of_day, season, sampling)
+    hours = _scenario_hours(raw, n_scenarios, rng, hour_of_day, season, sampling,
+                            day_filter=day_filter)
     S = len(hours)
 
     solar, wind, load = raw["solar"], raw["wind"], raw["load"]
@@ -215,6 +242,13 @@ def build_instance(n_scenarios=200, num_solar=6, num_wind=6, num_thermal=6,
         hour_of_day=hour_of_day, season=season, sampling=sampling,
         renewable_scale=renewable_scale, thermal_scale=thermal_scale,
         voll=voll, seed=seed,
+        # The calendar days behind the drawn scenarios, so an experiment can
+        # AUDIT train/test overlap instead of assuming it. Different seeds do
+        # not imply different days: from a 92-day pool at S=400 two draws
+        # overlap in ~99% of days.
+        scenario_days=np.unique(raw["doy"][hours]).tolist(),
+        day_filter=(None if day_filter is None
+                    else np.asarray(day_filter).tolist()),
         load_scale=float(load_scale), reserve_margin=reserve_margin,
         renewable_capacity_mw=float(np.mean(s_cap.sum(1) + w_cap.sum(1))),
         thermal_capacity_mw=float(t_cap[0].sum()),

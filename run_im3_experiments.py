@@ -69,6 +69,10 @@ def main():
     ap.add_argument("--reps", type=int, default=20, help="replications for E4/E5")
     ap.add_argument("--train", type=int, default=200, help="E4 training scenarios")
     ap.add_argument("--test", type=int, default=200, help="E4 held-out scenarios")
+    ap.add_argument("--e4-overlapping-days", action="store_true",
+                    help="E4: draw train and test from the SAME days (the old, "
+                         "non-holdout behaviour; ~99%% day overlap). Default is "
+                         "a true day-disjoint split.")
     ap.add_argument("--eps-list", nargs="+", type=float, default=[0.1, 0.3, 0.5, 1.0])
     ap.add_argument("--deltas", nargs="+", type=float,
                     default=[0.02, 0.05, 0.10, 0.20, 0.40],
@@ -120,7 +124,8 @@ def main():
         results["E3"] = X.exp_E3(kw, args.shares, args.eps, args.beta, args.solver, rep)
     if "E4" in args.experiments:
         results["E4"] = X.exp_E4(base_kw, args.train, args.test, args.eps,
-                                 args.beta, args.solver, args.reps, rep)
+                                 args.beta, args.solver, args.reps, rep,
+                                 day_disjoint=not args.e4_overlapping_days)
     if "E5" in args.experiments:
         results["E5"] = X.exp_E5(base_kw, args.scenarios, args.eps_list,
                                  args.beta, args.solver, args.reps, rep)

@@ -3,3 +3,4 @@ Do not run any compute heavy experiments in this machine. I will run it on OSCAR
 This repository is to implement experiments to support my theoretical paper on risk-aware stochastic electricity market clearing. I have added the paper as a PDF in the folder /paper. Be thorough with all theory in this paper so that you can implement it in gurobi wiuthout any mistakes.
 Every change and experiment and result you run should be logged in detail so that I can add it to the paper.
 Be very honest and do not fabricate any result. The theory is sound and it should work.
+Only run experiments that you genuinely think woll support the theoretical claims that the paper makes

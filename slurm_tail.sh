@@ -96,6 +96,18 @@ EPS=0.3
 # 1. Headline run. --check-reference asserts the vectorised model in
 #    tail_model.py reproduces the verified zavala_cvar before anything is
 #    reported from it.
+#
+#    NOTE the 0.4 in --asymmetry-levels. W2 sweeps `ramp_premium` while
+#    `backdown_discount` is held at 0.40, and for thermal units
+#        dgp = ramp_premium * mc        dgn = backdown_discount * mc
+#    so ramp_premium = 0.4 is the one level where dgp == dgn EXACTLY: fully
+#    symmetric deviation prices. That is the control the sweep was missing.
+#    Its level 0.0 is NOT a null -- there dgp floors at 0.50 while dgn reaches
+#    0.4 x 110 = 44 for peakers, i.e. asymmetry in REVERSE, which is why it
+#    still shows a 1,844 gain. The 0.4 point separates the two mechanisms:
+#    whatever gain survives there is pure CVaR quantile repositioning (the
+#    same effect found in IM3), and everything above it is the asymmetry
+#    channel this paper claims. See docs/EXPERIMENT_LOG.md 2026-11-19.
 # ---------------------------------------------------------------------------
 log "W0-W7 headline (S=${S}, ${SEEDS} seeds, eps=${EPS}, beta=${BETA})"
 python -u run_tail_experiments.py \
@@ -103,7 +115,7 @@ python -u run_tail_experiments.py \
   --scenarios $S --seeds $SEEDS --sweep-seeds $SWEEP_SEEDS \
   --eps $EPS --beta $BETA --solver GUROBI \
   --ramp-premium 1.0 --backdown-discount 0.40 --adequacy 1.12 --voll 1000 \
-  --asymmetry-levels 0.0 0.25 0.5 1.0 2.0 4.0 \
+  --asymmetry-levels 0.0 0.25 0.4 0.5 1.0 2.0 4.0 \
   --adequacy-levels 0.95 1.00 1.05 1.12 1.20 1.30 \
   --voll-levels 200 500 1000 2000 5000 \
   --eps-levels 0.0 0.1 0.2 0.3 0.5 0.7 0.9 \

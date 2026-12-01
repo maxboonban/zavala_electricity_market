@@ -360,9 +360,19 @@ def W3_adequacy(seeds, S, eps, beta, solver, base_kw, levels, rep=print):
     rep("\n" + "=" * 78)
     rep("W3  Adequacy sweep (thermal nameplate / mean demand)")
     rep("=" * 78)
-    rep("Expect the benefit to vanish at both ends: with abundant capacity the")
-    rep("risk-neutral planner already commits enough, and with too little no")
-    rep("day-ahead choice can conjure capacity that does not exist.")
+    # Previously this printed "expect the benefit to vanish at both ends".
+    # Withdrawn 2026-12-01: no theorem in the paper predicts a shape here, and
+    # the left-hand half of the prediction is probably wrong. W0 showed the
+    # policy moves only adjustment cost, and adjustment cost does NOT vanish
+    # as capacity disappears -- thermal runs flat out, so G_i(w) = gbar_i(w)
+    # is forced, but the day-ahead g_i is still free and alpha|gbar_i(w) - g_i|
+    # is still paid. It becomes a pure positioning problem against the outage
+    # distribution, which the CVaR tilt still moves.
+    rep("Where in capacity space the benefit lives. The right-hand claim is the")
+    rep("supported one: with abundant capacity the risk-neutral planner already")
+    rep("commits enough, so the benefit decays. Do NOT claim it vanishes at the")
+    rep("low-adequacy end -- that is untested and probably false; see")
+    rep("docs/EXPERIMENT_LOG.md 2026-12-01 item 3.")
     return _sweep(seeds, S, beta, solver,
                   [(f"{v:g}", dict(adequacy=v)) for v in levels],
                   base_kw, eps, rep=rep)

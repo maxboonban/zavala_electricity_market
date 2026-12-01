@@ -381,21 +381,70 @@ def exp_E3(base_kw, shares, eps, beta, solver, rep):
 # ---------------------------------------------------------------------------
 # E4 : out-of-sample validation
 # ---------------------------------------------------------------------------
-def exp_E4(base_kw, n_train, n_test, eps, beta, solver, reps, rep):
+def exp_E4(base_kw, n_train, n_test, eps, beta, solver, reps, rep,
+           day_disjoint=True):
     rep("\n" + "=" * 78)
     rep("E4  Out-of-sample validation")
     rep("=" * 78)
-    rep("  Clear on one scenario set, then evaluate the resulting day-ahead")
-    rep("  commitment on a DISJOINT set drawn from the same conditional pool.")
-    rep("  This separates 'CVaR genuinely reduces tail loss' from 'CVaR fits the")
-    rep("  in-sample tail'. Differences are paired by replication.")
 
-    dE, dC, dR = [], [], []
+    # A TRUE holdout needs train and test to share no calendar day.
+    #
+    # The previous version drew both from the same conditional pool with
+    # different seeds. For summer/18:00 that pool is only 92 distinct days
+    # (Jun 30 + Jul 31 + Aug 31), so at S=400 each draw covers essentially all
+    # of it: measured day overlap was 98.9% (min 96.7%). That tests robustness
+    # to RE-WEIGHTING the same days -- worth having, but not generalisation to
+    # unseen weather. The claim built on it was retracted; see
+    # docs/EXPERIMENT_LOG.md, 2026-11-18 item 1.
+    #
+    # Now the pool is partitioned into two halves of days, freshly at each
+    # replication, and train and test draw from opposite halves. Overlap is
+    # zero by construction.
+    day_pool = None
+    fixed_load_scale = base_kw.get("load_scale")
+    if day_disjoint:
+        day_pool = D.conditional_day_pool(
+            hour_of_day=base_kw.get("hour_of_day", 18),
+            season=base_kw.get("season"),
+            data_dir=base_kw.get("data_dir"))
+        rep(f"  TRUE holdout: the {day_pool.size}-day conditional pool is split")
+        rep("  46/46 by calendar day at each replication; train and test draw")
+        rep("  from opposite halves, so day overlap is ZERO by construction.")
+
+        # The load level must be pinned. build_instance's default
+        # load_scale = firm/(1+margin)/peak is computed from the peak of the
+        # DRAWN scenarios, so two halves with different peaks would be scaled
+        # differently and the day-ahead commitment would be evaluated against
+        # a differently-sized system. Pin it once from the FULL pool and pass
+        # the same number to both halves.
+        if fixed_load_scale is None:
+            kw_full = dict(base_kw)
+            kw_full["n_scenarios"] = max(n_train, n_test)
+            kw_full["seed"] = 20_260_000
+            fixed_load_scale = float(D.build_instance(**kw_full)[5]["load_scale"])
+        rep(f"  load_scale pinned at {fixed_load_scale:.6f} for BOTH halves, so")
+        rep("  the two instances describe the same physical system.")
+    else:
+        rep("  Clear on one scenario set, then evaluate the resulting day-ahead")
+        rep("  commitment on another set drawn from the same conditional pool.")
+        rep("  NOTE: not a true holdout -- the two sets overlap in ~99% of days.")
+    rep("  Differences are paired by replication.")
+
+    dE, dC, dR, overlaps = [], [], [], []
     for r in range(reps):
         kw = dict(base_kw); kw["n_scenarios"] = n_train; kw["seed"] = 1000 + r
+        kw2 = dict(base_kw); kw2["n_scenarios"] = n_test; kw2["seed"] = 500_000 + r
+        if day_disjoint:
+            split = np.random.default_rng(90_000 + r).permutation(day_pool)
+            half = split.size // 2
+            kw["day_filter"] = np.sort(split[:half])
+            kw2["day_filter"] = np.sort(split[half:])
+            kw["load_scale"] = kw2["load_scale"] = fixed_load_scale
         tr = D.build_instance(**kw)
-        kw2 = dict(kw); kw2["n_scenarios"] = n_test; kw2["seed"] = 500_000 + r
         te = D.build_instance(**kw2)
+        overlaps.append(len(np.intersect1d(tr[5]["scenario_days"],
+                                           te[5]["scenario_days"]))
+                        if "scenario_days" in tr[5] else -1)
         RN = clear(tr, 0.0, beta, solver)
         RA = clear(tr, eps, beta, solver)
         p_te, mc, mv, gbar_te, dbar_te, _ = te
@@ -420,8 +469,27 @@ def exp_E4(base_kw, n_train, n_test, eps, beta, solver, reps, rep):
         dE=summarize("E[l]            (expected)", dE),
         dCVaR=summarize(f"CVaR_{beta}[l]      (tail)", dC),
         dRho=summarize("rho_RA[l]       (planner obj)", dR))
-    rep("\n  The tail column is the claim that matters: if CVaR clearing only fit")
-    rep("  the in-sample tail, this would not be reliably negative.")
+
+    # Audit the holdout rather than assert it. This is the number whose absence
+    # produced the retraction, so it is now printed next to the result it
+    # qualifies, and a non-zero value under day_disjoint aborts.
+    ov = np.asarray(overlaps, float)
+    if ov.size and ov.min() >= 0:
+        rep(f"\n  train/test shared calendar days: max {int(ov.max())}, "
+            f"mean {ov.mean():.2f}, over {ov.size} replications")
+        out["day_overlap"] = dict(max=int(ov.max()), mean=float(ov.mean()))
+        if day_disjoint and ov.max() > 0:
+            raise RuntimeError(
+                f"day_disjoint=True but {int(ov.max())} day(s) appear in both "
+                "train and test -- the split is not working")
+    if day_disjoint:
+        rep("\n  Zero overlap, so this IS generalisation to unseen days. The tail")
+        rep("  column is the claim that matters: if CVaR clearing only fit the")
+        rep("  in-sample tail, this would not be reliably negative.")
+    else:
+        rep("\n  The tail column shows robustness to RE-WEIGHTING the same days.")
+        rep("  It is NOT evidence of generalisation; do not describe it as such.")
+    out["day_disjoint"] = bool(day_disjoint)
     return out
 
 

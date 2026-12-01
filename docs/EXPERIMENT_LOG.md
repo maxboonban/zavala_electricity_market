@@ -5,7 +5,110 @@ cite directly in the paper. Newest entries first.
 
 ---
 
-## 2026-11-19 (latest) — Job 9283898 lands: the W-suite is genuinely scarce, and two bugs that must be fixed before any of it is quoted
+## 2026-12-01 (latest) — Preparing the next OSCAR run: a real E4 holdout, the missing W2 control, and a W3 claim withdrawn
+
+No new results in this entry — this is the code that the next job runs.
+
+### 1. E4 is now a true day-disjoint holdout
+
+The 2026-11-18 retraction stood because train and test drew from the same
+92-day conditional pool. Re-measured directly at the configuration the suite
+actually uses (summer, hour 18, S=400):
+
+```
+OLD behaviour (same pool, seeds 1000 vs 500000):
+    overlap 91 of 91 test days = 100.0%
+```
+
+Every single test day had already been seen during clearing. Implemented:
+
+- `im3_data.conditional_day_pool(hour_of_day, season)` returns the distinct
+  days a conditional draw can come from.
+- `im3_data.build_instance(..., day_filter=...)` and `_scenario_hours(...,
+  day_filter=...)` restrict the draw to a set of days.
+- `meta["scenario_days"]` now records the calendar days behind the drawn
+  scenarios, so overlap can be **audited** rather than assumed.
+- `exp_E4(..., day_disjoint=True)` (the new default) permutes the 92-day pool
+  freshly at each replication, gives train the first 46 days and test the
+  other 46, and **raises** if any day appears in both. `--e4-overlapping-days`
+  restores the old behaviour for comparison.
+
+Verified locally (numpy-only reimplementation of the draw, since `pandas` is
+ABI-broken against `numpy 2.0.2` on the laptop):
+
+```
+ rep  train_d  test_d  OVERLAP   raw_peak_tr   raw_peak_te   gap%
+   0       46      46        0       135,192       132,137  -2.26
+   3       46      46        0       134,860       135,192  +0.25
+distinct train-halves over 30 reps: 30
+times each day appears in train: min 9  max 21  mean 15.0 / 30
+```
+
+Zero overlap, 30 distinct splits, and no day is systematically train-only or
+test-only, so the result cannot ride on one lucky partition.
+
+**A trap this exposed, which would have silently invalidated the split.**
+`build_instance` computes `load_scale = firm/(1+margin)/peak` from the peak of
+the *drawn* scenarios. The two halves have peaks differing by up to **2.26%**,
+so each would have been scaled to a *different physical system* and the
+day-ahead commitment would have been evaluated against the wrong one. `exp_E4`
+now pins `load_scale` once from the full pool and passes the same value to
+both halves.
+
+Caveat to state in the paper: each half is 46 distinct days, so at `beta=0.95`
+the tail is estimated from ~20 scenarios drawn over 46 days. That is a real
+holdout but a small pool; it bounds how strong the generalisation claim can be.
+
+### 2. W2 gains the control it was missing — and level 0 was never a null
+
+W2 sweeps `ramp_premium` with `backdown_discount` held at 0.40. For thermal
+units `dgp = ramp_premium * mc` and `dgn = backdown_discount * mc`, so:
+
+- **`ramp_premium = 0.4` is the exact symmetric point**, `dgp == dgn`. It was
+  not in the sweep. Added to `--asymmetry-levels` in `slurm_tail.sh`; no code
+  change needed.
+- **`ramp_premium = 0` is not a null.** There `dgp` floors at
+  `renewable_delta_floor = 0.50` while `dgn` reaches `0.4 x 110 = 44` for
+  peakers — asymmetry *in reverse*. That is why job 9283898 still measured a
+  1,844 gain at that level, and it must not be described as a zero-asymmetry
+  baseline.
+
+What the 0.4 point buys is a **decomposition, not a null**. Even with fully
+symmetric deviation prices a gain should remain, because minimising
+`E[alpha|x(w) - x|]` puts the day-ahead quantity at the *median* and the CVaR
+tilt moves it to a different quantile — the same mechanism established for IM3
+on 2026-11-18. So:
+
+```
+gain at ramp_premium = 0.4   ->  pure CVaR quantile repositioning
+gain above 0.4 minus that    ->  the asymmetry channel this paper claims
+```
+
+That separation is the sharpest mechanism evidence available in the suite, and
+it costs one extra sweep level.
+
+### 3. W3's "vanishes at both ends" is withdrawn
+
+Checked the manuscript and `THEORY_ERRATA.md`: **no theorem, proposition or
+discussion predicts how the gain varies with capacity adequacy.** The claim
+existed only as a `rep(...)` line in `W3_adequacy`.
+
+It is also probably half wrong. W0 proved the policy moves only adjustment
+cost, so "the benefit vanishes when capacity is absent" requires *adjustment
+cost* to vanish. It does not: as adequacy falls thermal runs flat out and
+`G_i(w) = gbar_i(w)` is forced, but the day-ahead `g_i` is still free and
+`alpha|gbar_i(w) - g_i|` is still paid — it becomes a pure positioning problem
+against the outage distribution, which the CVaR tilt still moves.
+
+Decision: **do not extend the sweep leftward.** Report the right half for what
+it is — the benefit decays as capacity becomes abundant, peaking near
+adequacy 1.0 — and delete the two-sided wording. The three things a leftward
+extension could have bought (sensitivity check, pre-empting "you only showed a
+tight system", locating the result) are already delivered by the right half.
+
+---
+
+## 2026-11-19 — Job 9283898 lands: the W-suite is genuinely scarce, and two bugs that must be fixed before any of it is quoted
 
 Job **9283898** (node1819, started 2026-11-18 10:45:51, **exit 0**) ran the full
 W0–W7 tail-welfare suite at `S=500`, 30 seeds, `eps=0.3`, `beta=0.95`, plus a
