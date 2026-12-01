@@ -18,3 +18,10 @@
 [2026-12-01 15:55:17] E1 robustness: season=summer hour=18
 [2026-12-01 15:59:08] Job completed successfully.
 [2026-12-01 15:59:08] Committing results (push must happen on a login node)
+[2026-12-01 15:59:09] 
+[2026-12-01 15:59:09]   ############################################################
+[2026-12-01 15:59:09]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 15:59:09]   #  From a LOGIN node, run:                                 #
+[2026-12-01 15:59:09]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 15:59:09]   #      ./push_results.sh                                   #
+[2026-12-01 15:59:09]   ############################################################

@@ -1110,3 +1110,21 @@ Results written to outputs/results/im3_im3_S500_9862348_summer_h18.json
 Log written to logs/im3_im3_S500_9862348_summer_h18.log
 [2026-12-01 15:59:08] Job completed successfully.
 [2026-12-01 15:59:08] Committing results (push must happen on a login node)
+[hrithik_final 3aaf9a9] OSCAR results: job 9862348 on node1751
+ 15 files changed, 2282 insertions(+)
+ create mode 100644 logs/im3_im3_S500_9862348_summer_h18.log
+ create mode 100644 logs/im3_im3_S500_9862348_summer_h8.log
+ create mode 100644 logs/im3_im3_S500_9862348_winter_h18.log
+ create mode 100644 logs/im3_im3_S500_9862348_winter_h8.log
+ create mode 100644 outputs/results/im3_im3_S500_9862348_paired.json
+ create mode 100644 outputs/results/im3_im3_S500_9862348_summer_h18.json
+ create mode 100644 outputs/results/im3_im3_S500_9862348_summer_h8.json
+ create mode 100644 outputs/results/im3_im3_S500_9862348_winter_h18.json
+ create mode 100644 outputs/results/im3_im3_S500_9862348_winter_h8.json
+[2026-12-01 15:59:09] 
+[2026-12-01 15:59:09]   ############################################################
+[2026-12-01 15:59:09]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-01 15:59:09]   #  From a LOGIN node, run:                                 #
+[2026-12-01 15:59:09]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-01 15:59:09]   #      ./push_results.sh                                   #
+[2026-12-01 15:59:09]   ############################################################
