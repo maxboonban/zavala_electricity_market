@@ -5,6 +5,327 @@ cite directly in the paper. Newest entries first.
 
 ---
 
+## 2026-12-01 (night, results) — What jobs 9862318, 9862348 and the valid stages of 9862345 show
+
+Which outputs are valid, and why the tail headline is not, is in the next
+entry down. Everything below comes from runs with **0 skipped instances and 0
+failed checks**. The W-suite headline (W0–W7, unconstrained) is being re-run
+(`STAGES=main sbatch slurm_tail.sh`) and is not reported here.
+
+### A. Reproducibility: the unchanged experiments reproduce bit for bit
+
+| output | compared with | numbers compared | max relative difference |
+|---|---|---|---|
+| E1/E2/E3/E6 (`im3_…_9862348_main.json`) | job 9253564 | 230 | **0** |
+| E1/E2 summer h18, winter h18, winter h8 | job 9253564 | 101 each | **0** (2.5e-15) |
+| E1/E2 summer h8 | job 9253564 | 101 | 3.0e-2 on 2 numbers† |
+| E5 paired (`…_paired.json`) | job 9253564 | 68 | **0** |
+| D1–D5 (`decentralized_dec_S500_9862348.json`) | job 9253564 | 315 | **0** |
+| W0/W1/W2 at β = 0.99 (`tail_tail_9862345_beta99.json`) | job 9283898 | per-seed, 14 shared seeds | **0** |
+
+† Nuclear's own-risk term π_k: 1.478e-11 vs 1.523e-11. Theory says it is
+exactly 0 for a constant-loss agent; this is floating-point noise around zero.
+
+`verify_theory.py` reproduces every verdict at ε = 0.1, 0.3, 0.5: Σρ̃ = 1, not
+1+ε (§8.1.2 typo); the corrected sign of Eq. (111)–(112) supports the
+allocation, the printed one does not (gap ratio ~10¹²); Theorem 9's t* = Σt_k
+is not circular; Remark 11's (ε_min, β_P) planner is feasible for every agent.
+
+### B. E4 is now a real out-of-sample test, and the tail benefit survives it
+
+The 92-day summer pool is split 46/46 by calendar day at each of 30
+replications. Train and test draw S=400 each from opposite halves, with
+`load_scale` pinned to 0.236268 for both. **Shared calendar days: max 0, mean
+0.00.** Each entry is held-out loss of risk-aware minus risk-neutral clearing,
+mean ± 95% CI half-width; negative favours risk-aware.
+
+| quantity | old E4 (≈99% shared days, job 9253564) | **new E4 (0 shared days, job 9862348)** |
+|---|---|---|
+| ΔCVaR₀.₉₅[ℓ] (tail) | −219,602 ± 2,744, better in 30/30 | **−211,623 ± 12,551, better in 30/30** |
+| Δρ_RA[ℓ] (planner objective) | −29,083 ± 3,817, better in 29/30 | **−22,251 ± 5,670, better in 27/30** |
+| ΔE[ℓ] (price of protection) | +52,567 ± 5,342, better in 0/30 | **+58,909 ± 8,199, better in 0/30** |
+
+**For the paper.** Risk-aware clearing's tail protection generalises to
+calendar days it never saw. The mean tail benefit is 3.6% smaller than the
+resampling estimate, and its interval is 4.6× wider, as it should be once
+test days are genuinely new. The risk-adjusted benefit keeps 77% of its
+resampling value. It stays significant, but is no longer universal: 27 of 30
+replications instead of 29. The expected-loss cost is 12% larger out of
+sample. Supports the claim that the risk-aware schedule's advantage is a
+property of the uncertainty, not of the training draw.
+
+### C. The start-up (ramp-limit) extension is real this time, and it changes the mechanism
+
+Job 9283898's "rampext" never applied the constraint. This run's positive
+control passed: ρ(ramp) − ρ(free) = +3,238.4 (+3.75e-3 relative) on the S=60
+control instance, so the constraint binds. The model adds
+G_i(ω) − g_i ≤ 0.03 · capacity_i, an **extension beyond Eq. (63)–(65)**,
+reported separately.
+
+**W0: unserved energy is no longer policy-invariant.** Risk-aware clearing
+lowers CVaR₀.₉₅[unserved] in **29 of 30 seeds and raises it in none**, by
+18.8 MW on average (7.4% of the 255 MW base) and by up to 39.6 MW. Without the
+constraint the two policies agree to 1e-10 MW (W0 of every unconstrained
+run). Once the day-ahead schedule is physically binding, risk-aware clearing
+buys adequacy, not just cheaper adjustment.
+
+**W1 (n=30), risk-aware vs risk-neutral stochastic, with the constraint:**
+
+| | with start-up constraint (9862345, n=30) | unconstrained (9283898, n=29)‡ |
+|---|---|---|
+| CVaR welfare gain, $ | **+8,991 [6,744, 11,238]**, p=5e-9 | +6,128 [4,876, 7,380] |
+| % of tail cost | **+3.63 [2.78, 4.47]** | +2.45 [2.08, 2.83] |
+| $/MWh served | **+9.03 [6.77, 11.29]** | +6.14 [4.88, 7.40] |
+| expected-welfare change | **−336 [−459, −213]** | −1,300 [−1,565, −1,035] |
+| seeds improved | 29/30 (Wilcoxon p=2.6e-6) | 29/29 |
+
+‡ The unconstrained column is the job-9283898 number (n=29). The re-run will
+replace it with n=30; until then compare with that caveat.
+
+The constraint raises the tail benefit by about half and cuts its price in
+expected welfare by three quarters. Against the deterministic policy the gap
+is enormous (+51% of tail cost), because a schedule built on expected
+capacities cannot ramp into the tail.
+
+**W2 (15 seeds per level, all 15 solved): the asymmetry mechanism switches
+off.** The CVaR gain is 8,520 / 8,516 / 8,416 / 8,122 / 8,045 $ at
+α⁺/mc = 0 / 0.5 / 1 / 2 / 4: flat, slightly *falling* with asymmetry. In the
+unconstrained model it rises with asymmetry (job 9283898; the re-run adds the
+symmetric 0.4 control). So there are two distinct channels:
+(i) deviation-price asymmetry, which is the paper's model; (ii) physical
+commitment, the extension, which dominates once it exists. They must not be
+reported as one effect.
+
+**W5 decomposition, with the constraint (30 seeds).** Tail loss, risk-aware
+minus risk-neutral, is **−9,021.8** (W1's CVaR gain is 8,991; the two
+condition slightly differently). It is made up of:
+
+| component | change |
+|---|---|
+| value of served load (enters the loss with a minus sign) | +9,676.6 |
+| energy | −1,564.7 |
+| dev_up | −67.9 |
+| dev_dn | +1,568.4 |
+| load_dev | +719.0 |
+
+The benefit is almost entirely **more load served in the tail**.
+
+The W5 printout under that run says "unserved_cost −24,068.8 <- NOT a saving.
+W0 shows unserved energy is policy-invariant". That label is **wrong for
+this configuration**; W0 of the same run shows it is not. It is fixed in
+`tail_experiments.W5_decomposition`, which now measures invariance itself.
+The −24,069 is still not a clean saving, since each policy is conditioned on
+its own β-tail. The `value` row is the clean accounting.
+
+### D. β = 0.99 robustness (15 seeds, all solved; seed 2037 recovered by the ladder)
+
+- **W0:** invariant (1.7e-13 MW); 82.9% of tail cost unreachable.
+- **W1:** risk-aware vs risk-neutral:
+  - CVaR gain **+21,409 [17,166, 25,652]**, +4.50% [3.60, 5.40] of tail cost
+    (p=3.9e-8);
+  - expected welfare −3,641 [−4,379, −2,903];
+  - **15/15 seeds improved**.
+- **W2:** CVaR gain at α⁺/mc = 0 / 0.5 / 1 / 2 / 4 is 1,829 / 7,567 / 21,409 /
+  24,526 / 24,924 $. Monotone and saturating: the asymmetry mechanism is
+  sharper in the deeper tail. Level 0 is reversed asymmetry, not a null (see
+  2026-12-01 item 2); the symmetric control 0.4 is in the main re-run only.
+
+### E. Incomplete insurance markets on IM3 (I0–I9): first real-data results
+
+Same instance as E1/E2: summer, hour 18, S=500, seed 2025, ε=0.3, β=0.95,
+Gurobi. 19 agents: 6 solar, 6 wind, 1 coal, 3 gas, 2 nuclear, 1 load. Four
+agents (coal, gas#13, both nuclear) have a constant loss and are trivially
+aligned. Library: 65 distinct instrument payoffs. Runtime 2,942 s. **All
+checks pass.**
+
+**Read first: the 500 scenarios are 92 distinct days.** Draws are with
+replacement from the 92-day pool; each day appears 1–10 times (mean 5.43),
+and copies of a day share their system loss ℓ*. The 10 scenarios tied at the
+VaR level (T⁰) are **one day** (day-of-year 163, drawn exactly 10 times).
+This was checked by reproducing the draw (`default_rng(2025)`) and mapping
+I0's stored T⁰ indices. T⁺ (20 scenarios) is therefore a union of whole
+day-groups: a handful of days, not 20 states. Δ and U are unaffected. Counts
+of Arrow–Debreu securities below are in **scenario copies**. The random
+baseline in I1 is inflated by this: a random subset must happen to contain
+every copy of each tail day. A state-level (deduplicated) I1 would give the
+counts in days; it has not been run.
+
+**I0, validation (all PASS).**
+- Eq. (110): max|Σ_k L_k − ℓ*| = 3.7e-9.
+- Dual consistency: E_ρ̃[ℓ*] = ρ_RA[ℓ*] to 1.5e-8 on 2.4e7.
+- Σρ̃ = 1.000000000000.
+- Day-ahead quantities ≥ 0.
+- Δ(complete) = −5.7e-6 ≈ 0 and Δ(bond) = Δ(energy-only), as the theorems
+  require.
+- **Proposition D:** the 15 non-constant agents' proxy-revenue swaps give
+  Δ = 2.3e-7, i.e. 15 instruments do what 500 AD securities do.
+- **Theorem 6 on real data (first time):** with complete insurance,
+  U = 5.1e-5 $/h and max regret 3.0e-6 $/h. The risk-aware schedule is an
+  R-SCER.
+- 0 ≤ U ≤ Δ, and g_k ≤ 0 for every agent (max 1.6e-12).
+
+**Headline: the energy-only market at the risk-aware schedule.**
+
+| | $/h |
+|---|---|
+| risk-sharing gap Δ | **50,809** |
+| risk uplift U | **23,689** (47% of Δ) |
+| agents with positive regret | 14 of 19 |
+| E1's value of insurance (different question, same units) | 32,786 |
+
+**I1, which AD securities.** These are bond + AD securities on the first m
+scenarios of each ordering. Δ is monotone along all 11 orderings (11/11 PASS).
+
+| ordering | smallest m with Δ = 0 | Δ at m=5 | Δ at m=25 |
+|---|---|---|---|
+| tail_first | **30** = \|T⁺\| + \|T⁰\| | 40,463 | 10,731 |
+| cover_first (König cover, then T⁰) | **30** | 50,809 | 11,771 |
+| nontail_first | 490 | 50,809 | 49,653 |
+| random (8 orderings) | 475, 490, 500 ×6 | 50,591–50,809 | 46,587–50,755 |
+
+**I2, structure.**
+- Every non-constant generator is tail-*misaligned*: c_k < 0 for all 6 solar,
+  all 6 wind and gas #15, #16, from −599 to −40,388 $/h. The load is strongly
+  aligned (c = +1,256,233).
+- The violation graph is complete: 9,400 of 9,400 (tail, non-tail) pairs are
+  mis-ordered by some agent.
+- König: maximum matching = minimum vertex cover = 20, all on the tail side.
+  So **any AD subset that decentralises needs ≥ 20 securities** (scenario
+  copies), and the cover plus T⁰ meets conditions (a) and (b), giving Δ = 0.
+- The Prop. E closed form agrees with the LP on **49/49** sets.
+- Prop. F does not apply (T⁰ ≠ ∅). Its LP value is Δ(tail certificate) =
+  10,731; adding AD on the tied day (12 instruments) gives 0.
+
+**I3, standard contracts** (rank = dimension of the payoff span):
+
+| instrument set | J | rank | Δ $/h | % of Δ closed | U $/h | agents with regret |
+|---|---|---|---|---|---|---|
+| energy only | 0 | 0 | 50,809 | 0 | 23,689 | 14 |
+| tail certificate | 2 | 2 | 10,731 | 78.9 | 1,756 | 13 |
+| tilt | 2 | 2 | 12,658 | 75.1 | 12,223 | 13 |
+| RT-price swap | 2 | 2 | 9,453 | 81.4 | **3.6** | 0 |
+| RT-price options | 5 | 4 | 9,453 | 81.4 | **3.6** | 0 |
+| ISO ladder | 7 | 7 | 499 | 99.0 | 0.4 | 0 |
+| **ISO options** | 7 | 7 | **0** | 100 | 0 | 0 |
+| **load index** | 8 | 7 | **0** | 100 | 0 | 0 |
+| **technology PRS** | 5 | 5 | **0** | 100 | 0 | 0 |
+| weather index | 22 | 18 | 0 | 100 | 0 | 0 |
+| exchange (all) | 33 | 27 | 0 | 100 | 0 | 0 |
+| complete | 501 | 500 | 0 | 100 | 0 | 0 |
+
+**I4, greedy design.** Over 50 market instruments (agent swaps and AD
+excluded), **one contract closes the whole gap**: a swap on total system loss
+ℓ* (`swap_ell`), with the bond, takes Δ from 50,809 to 0 and U to 0.
+*Open question:* this run did not store the Δ-optimal portfolios, so how
+*large* the swap positions are is unknown. The LP runs inside a box where each
+instrument pays at most 10·max|ℓ*| per scenario. Since Δ ≥ 0
+(subadditivity), a zero found inside the box is a true zero, but the position
+sizes are the natural referee question and should be reported.
+
+**I5, who is left exposed** (misalignment δ_k / regret, $/h, by technology):
+
+| instrument set | wind | solar | gas | coal, nuclear, load |
+|---|---|---|---|---|
+| energy only | 29,610 / 11,460 | 14,512 / 5,613 | 6,687 / 6,616 | 0 / 0 |
+| tail certificate | 7,358 / 1,123 | 3,369 / 629 | 5 / 5 | 0 / 0 |
+| RT-price options | 6,747 / **3.3** | 2,706 / **0.3** | 0 / 0 | 0 / 0 |
+| exchange, tech PRS, ISO (all), greedy | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+**Finding: incentive compatibility is not the same as efficient risk
+sharing.** With five RT-price options (rank 4), every agent's regret is below
+3.3 $/h, so the risk-aware schedule is (to 1.5e-7 of scale) an equilibrium.
+Yet wind and solar stay tail-misaligned and 9,453 $/h of risk sharing (19% of
+Δ) is lost. U ≤ Δ (Prop. G) is far from tight here. This is Remark H's slack
+at material size on real data. Eq. (94)-style alignment is not necessary for
+the schedule to be decentralised, only for the decentralised outcome to be
+risk-efficient. (The toy had suggested the opposite: U within 0.3% of Δ.)
+
+**I7, the ISO as counterparty of last resort.** Dropping instrument clearing
+and letting the ISO hold the net changes nothing: U with and without clearing
+is 1,756.29 vs 1,756.29 (tail certificate) and 3.57 vs 3.57 (price options),
+with ISO risk cost 0. The bottleneck is the **span** of the instruments, not
+the lack of a counterparty.
+
+**I6, scaling with risk aversion and tail depth** (Δ $/h):
+
+| ε, β | Δ energy only | Δ tail cert | U energy only | exchange / tech PRS |
+|---|---|---|---|---|
+| 0.1, 0.95 | 17,528 | 3,575 | 7,282 | 0 / 0 |
+| 0.3, 0.95 | 50,809 | 10,731 | 23,689 | 0 / 0 |
+| 0.5, 0.95 | 80,425 | 18,288 | 35,702 | 0 / 0 |
+| 0.7, 0.95 | 115,985 | 26,647 | 47,490 | 0 / 0 |
+| 0.9, 0.95 | 145,225 | 34,226 | 53,147 | 0 / 0 |
+| 0.3, 0.90 (\|T⁺\|=47, \|T⁰\|=6) | 42,856 | 7,382 | 17,001 | 0 / 0 |
+| 0.3, 0.99 (\|T⁺\|=0, \|T⁰\|=6) | 59,488 | 59,488 | 32,607 | 0 / 0 |
+
+- Δ is close to linear in ε: Δ/ε = 175k, 169k, 161k, 166k, 161k. With θ = 0
+  it is exactly ε(Σ_k CVaR[L_k] − CVaR[ℓ*]) at each schedule, so the schedule
+  barely moves.
+- U is concave in ε.
+- The tail certificate leaves 20–24% at every ε.
+- At β=0.99 the whole 1% tail lies inside one day's copies, T⁺ is empty, and
+  the certificate degenerates to the bond.
+
+**I8, season and hour** (ε=0.3, β=0.95; Δ energy only / Δ tail certificate /
+U energy only, $/h):
+
+| season | hour | Δ energy only | Δ tail cert | U energy only |
+|---|---|---|---|---|
+| winter | 8 | 35,171 | 7,521 | 8,599 |
+| winter | 18 | 22,273 | 137 | 4,623 |
+| summer | 8 | 41,228 | 4,000 | 12,968 |
+| summer | 18 | 50,809 | 10,731 | 23,689 |
+
+Exchange contracts and technology PRS close 100% in all four; Δ(complete) = 0
+in all four.
+
+**I9, is risk-aware clearing still worth it when insurance is incomplete?
+Yes, on IM3, under every instrument set and every agent ε tested.**
+W_A(x) = −min_{θ clears} Σ_k ρ_RA[L_k^x − Aθ_k] scores each clearing rule's
+allocation by the risk-adjusted welfare that agents reach by sharing risk
+through A only.
+
+| agents' ε | E-welfare, RA − RN | W(RA)−W(RN), complete | energy only | tail cert | price options |
+|---|---|---|---|---|---|
+| 0.1 | −1,746 | +1,475 | +1,400 (94.9%) | +1,436 (97.4%) | +1,473 (99.9%) |
+| 0.3 | −48,996 | +32,786 | +34,336 (104.7%) | +32,665 (99.6%) | +32,772 (100.0%) |
+| 0.5 | −355,522 | +144,765 | +151,606 (104.7%) | +144,161 (99.6%) | +156,273 (107.9%) |
+| 0.9 | −486,441 | +576,827 | +588,680 (102.1%) | +574,431 (99.6%) | +569,985 (98.8%) |
+
+- "Risk-neutral clearing better under": **none**, at any ε, for all 13
+  instrument sets.
+- The complete-sharing difference at ε=0.3 reproduces E1 exactly (32,785.79
+  vs 32,785.79).
+- Shares above 100% happen because the risk-neutral schedule's risk is
+  *harder* to share. Δ at the RN allocation exceeds Δ at the RA allocation
+  (52,360 vs 50,809 at ε=0.3), so missing insurance costs the risk-neutral
+  rule more.
+- The toy had given the opposite sign under energy-only (−34.66); that was a
+  toy artefact and was never quoted.
+- **Caveat (unchanged):** this scores allocations; it is not the welfare of
+  an incomplete-market equilibrium, which neither schedule need be.
+
+### Predictions from docs/INCOMPLETE_MARKETS.md §6, settled
+
+| prediction | outcome on IM3 |
+|---|---|
+| Δ(complete) = Δ(agent PRS) = 0, U(complete) = 0 | **confirmed** (−5.7e-6, 2.3e-7, 5.1e-5) |
+| random AD subsets stay far from Δ=0 until m ≈ S; tail-first does much better | **confirmed**, but inflated by duplicate draws (see above) |
+| the tail alone does not suffice because condition (b) binds | **refuted on IM3**: T⁺ ∪ T⁰ suffices, (b) holds; the toy needed near-tail scenarios, IM3 does not |
+| instruments that work index low demand / high renewables, not scarcity | **consistent, not tested at instrument level**: load and weather indices close 100%; which legs carry the weight was not recorded |
+| U ≤ Δ everywhere; is U materially below Δ? | **confirmed, and yes**: U/Δ = 47% (energy only), 16% (tail cert), 0.04% (price options) |
+
+### Open items this run raises
+
+1. **Position sizes behind the one-swap result (I4).** Store the Δ-optimal θ
+   and report max_k |θ_k| · range(ℓ*) / range(L_k).
+2. **A state-level I1**: merge identical draws into 92 days with probabilities
+   = multiplicity/500, so security counts are in days.
+3. **Store T⁺ indices** so the distinct tail days can be named. T⁰ is
+   day 163.
+
+---
+
 ## 2026-12-01 (night) — Job 9862345's headline stage was destroyed by the Gurobi licence and exited 0; root cause and fix
 
 Three jobs were submitted together on 2026-12-01, on my instruction ("they are

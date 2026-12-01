@@ -2,8 +2,14 @@
 
 *Extension of paper Section 8. Drafted 2026-12-01. Status of every claim is
 marked: **[proved]** (proof below, checked by hand), **[code-checked]**
-(identity verified numerically on a toy instance, not on IM3), **[prediction]**
-(what the OSCAR run is designed to test; no IM3 result exists yet).*
+(identity verified numerically on a toy instance), **[prediction]** (what the
+OSCAR run was designed to test).*
+
+*IM3 results landed the same night (job 9862318, all checks pass). They are
+in docs/EXPERIMENT_LOG.md, "2026-12-01 (night, results)", section E, and the
+predictions in §6 are settled there and below. One caveat applies to every
+count of securities: the 500 scenarios are 92 distinct days drawn with
+replacement, so counts are in scenario copies, not states.*
 
 ---
 
@@ -181,8 +187,13 @@ whenever every violation involves the tail side. But (b) can still fail when
 the agents' individual worst non-tail scenarios are spread out, because
 Σ_k max_{T⁻} L_k* then exceeds min_{T⁺} ℓ*. On the toy instance, insuring the
 tail cover left Δ at 15% of its energy-only value, and decentralisation needed
-the tail plus the *near-tail* scenarios. [code-checked on the toy;
-**prediction** for IM3]
+the tail plus the *near-tail* scenarios. [code-checked on the toy]
+
+**On IM3, (b) does not bind** (job 9862318). The minimum vertex cover is all of
+T⁺ (20 scenario copies). Cover plus T⁰ satisfies (a) and (b), and Δ = 0 at
+exactly m = |T⁺| + |T⁰| = 30. No near-tail scenario is needed, so the toy's
+behaviour does not carry over. The closed form agreed with the LP on 49/49
+sets.
 
 ### Proposition F (one ISO tail certificate) [proved; code-checked]
 
@@ -252,8 +263,20 @@ the coal and nuclear agents, whose γ_k is an arbitrary solver choice. They are
 trivially aligned and should be excluded from that statistic.
 
 *Practical size:* on the toy instance no agent was misaligned with zero
-regret, and U was within 0.3% of Δ. Whether the slack matters on IM3 is
-reported by I0. **Do not quote Remark H as an empirical finding.**
+regret, and U was within 0.3% of Δ.
+
+**On IM3 the slack is material** (job 9862318):
+- Under energy-only, no agent is misaligned with zero regret, but U is
+  already only 47% of Δ.
+- Under five RT-price options (rank 4), wind and solar remain tail-misaligned
+  (δ = 6,747 and 2,706 $/h), yet every agent's regret is below 3.3 $/h and
+  U = 3.6 $/h against Δ = 9,453 $/h.
+
+The risk-aware schedule is then (to 1.5e-7 of scale) an equilibrium without
+tail alignment. Alignment is what makes the decentralised outcome
+*risk-efficient*, not what makes the schedule *decentralisable*. That is
+Remark H with a real-data example, and it can be quoted as an observation on
+this instance.
 
 ---
 
@@ -357,19 +380,37 @@ is the welfare of the incomplete-market *equilibrium* (open problem 1). I9
 scores the two clearing rules' allocations; it does not claim either is what
 an unaided market would reach.
 
-### Predictions [prediction — not results]
+### Predictions, and what IM3 showed (job 9862318)
 
 - Δ(complete) = Δ(agent PRS, 16 instruments) = 0 and U(complete) = 0. These
   are theorems; failure means a bug.
+  → **Confirmed:** −5.7e-6, 2.3e-7 (the 15 non-constant agents' swaps
+  suffice), 5.1e-5 $/h.
 - Random AD subsets stay far from Δ = 0 until m is close to S. Tail-first does
   much better, but the tail alone does not suffice, because condition (b)
   binds.
+  → **First half confirmed:** random needs 475–500, tail-first 30. Part of
+  that contrast is duplicate draws, since a random subset must contain every
+  copy of a tail day. **Second half refuted:** T⁺ ∪ T⁰ suffices; (b) holds.
 - On IM3 the β-tail is the *low-demand* tail (2026-11-18 log, item 6). The
   instruments that work should therefore index **low demand / high
   renewables** (load puts, renewable calls), not scarcity. A scarcity cat bond
   would be the wrong contract here. Run the W-suite before generalising.
+  → **Consistent, not tested at the instrument level:** the load index (8
+  contracts) and weather index (22) close 100%. Which legs carry the weight
+  was not recorded.
 - U ≤ Δ everywhere. Whether U is materially below Δ (Remark H's slack) is
   open.
+  → **Confirmed, and it is material:** U/Δ = 47% (energy only), 16% (tail
+  certificate), 0.04% (price options).
+
+Not predicted:
+- A single swap on total system loss ℓ*, with the bond, closes the gap
+  entirely (I4). The position sizes it needs were not stored; see the log's
+  open items.
+- An ISO counterparty of last resort changes nothing (I7).
+- Risk-aware clearing beats risk-neutral clearing under every instrument set
+  and every agent ε tested (I9).
 
 ### Code validation done locally [code-checked]
 
