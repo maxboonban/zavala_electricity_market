@@ -164,6 +164,20 @@ table.wide { min-width: 680px; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @media (min-width: 760px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .sep { height: 1px; background: var(--rule); margin: 6px 0; }
+.sec-h { display: grid; gap: 6px; }
+.takeaway { margin: 0; max-width: 74ch; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+.tk-label { display: inline-block; margin-right: 8px; font: 600 10.5px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); vertical-align: 2px; }
+.td-take { display: block; font-weight: 500; color: var(--ink); }
+.td-ev { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+ul.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ul.findings li { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+ul.findings li b { display: block; margin-bottom: 3px; font-size: 15px; color: var(--ink); }
+.ev { display: inline-block; margin-left: 4px; font: 500 11px/1.4 var(--font-mono); letter-spacing: .03em; color: var(--muted); white-space: nowrap; }
+.datakey { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+@media (min-width: 760px) { .datakey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+details.defs > summary { cursor: pointer; color: var(--accent); font-size: 13px; width: fit-content; }
+details.defs[open] > summary { margin-bottom: 10px; }
+details.defs > .eq { margin-bottom: 10px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
@@ -181,11 +195,11 @@ table.wide { min-width: 680px; }
       <nav>
         <a href="#status">Where each claim stands</a>
         <a href="#formulation">Shared formulation</a>
-        <a href="#tail">Tail welfare (synthetic)</a>
-        <a href="#im3">IM3 real-data instance</a>
-        <a href="#dec">Decentralisation</a>
-        <a href="#incomplete">Incomplete insurance</a>
-        <a href="#theory">Theory checks</a>
+        <a href="#tail">W · Tail welfare</a>
+        <a href="#im3">E · Real data (IM3)</a>
+        <a href="#dec">D · Decentralisation</a>
+        <a href="#incomplete">I · Incomplete insurance</a>
+        <a href="#theory">T · Theory checks</a>
         <a href="#before-quoting">Before quoting</a>
       </nav>
     </aside>
@@ -194,57 +208,54 @@ table.wide { min-width: 680px; }
       <!-- ================================================================ STATUS -->
       <section id="status">
         <h2>Where each claim stands</h2>
-        <p class="small">Brackets are 95% confidence intervals across paired seeds or replications. Money is in $ per delivery hour unless marked. Loss ℓ is negative social welfare, so a negative change in ℓ favours risk-aware clearing.</p>
+        <div class="datakey" role="group" aria-label="Which data each experiment series uses">
+          <div><span class="id">W</span> <b>Synthetic scarce system.</b> 16 generators with correlated outages. Carries the scarcity story.</div>
+          <div><span class="id">E</span> <span class="id">I</span> <b>IM3 GO-WEST real data.</b> Western US fleet and load: 18 generators and 1 load, summer 18:00 unless noted.</div>
+          <div><span class="id">D</span> <span class="id">T</span> <b>The paper's synthetic s_real10_mix.</b> 10 generators and 1 load.</div>
+        </div>
+        <p class="small">Brackets are 95% confidence intervals across paired seeds or replications. Money is in $ per delivery hour unless marked. "Tail" means the worst 5% of outcomes (β = 0.95).</p>
         <div class="tbl-wrap">
           <table class="wide">
-            <thead><tr><th>Suite</th><th>What it supports</th><th>Headline</th><th>Status</th></tr></thead>
+            <thead><tr><th>Suite</th><th>Takeaway, then the evidence</th><th>Status</th></tr></thead>
             <tbody>
               <tr>
-                <th>Tail welfare <span class="id">W0–W7</span><br><span class="muted small">synthetic, 30 seeds</span></th>
-                <td>Risk-aware clearing buys tail welfare, and buys more when supply is tail-heavy</td>
-                <td>+$6,147 [4,939, 7,356] of CVaR welfare, 30/30 seeds; +10.5% of the cost a day-ahead policy can move; costs $1,307 of expected welfare. Grows 2.5–5.6× with each of four tail-heaviness drivers.</td>
+                <th>Tail welfare <span class="id">W0–W7</span><br><span class="muted small">synthetic · 30 seeds</span></th>
+                <td><span class="td-take">Risk-aware clearing raises welfare in the worst 5% of outcomes at a modest expected cost, and it is worth more the heavier the tail of supply.</span><span class="td-ev">+$6,147/h of tail welfare [4,939, 7,356], better in 30/30 seeds, for −$1,307/h of expected welfare. The gain grows 2.5–5.6× along each of four tail-heaviness drivers.</span></td>
                 <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span></td>
               </tr>
               <tr>
-                <th>Tail robustness<br><span class="muted small">β = 0.99; start-up limit</span></th>
-                <td>Same claim in a deeper tail, and with a physical commitment constraint</td>
-                <td>β = 0.99: +$21,409 [17,166, 25,652], 15/15 seeds. Start-up limit: +$8,991 [6,744, 11,238], and unserved energy falls in 29/30 seeds.</td>
-                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span><span class="status-note">start-up limit is an extension; report it separately</span></td>
+                <th>Tail robustness<br><span class="muted small">synthetic · β = 0.99, start-up limit</span></th>
+                <td><span class="td-take">The gain roughly triples in a deeper tail. With a physical start-up limit, risk-aware clearing also cuts lost load, which is a different mechanism.</span><span class="td-ev">β = 0.99: +$21,409/h, 15/15 seeds. Start-up limit: +$8,991/h, and less unserved energy in 29/30 seeds.</span></td>
+                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span><span class="status-note">report the start-up case separately</span></td>
               </tr>
               <tr>
-                <th>Value of insurance <span class="id">E1 E6</span><br><span class="muted small">IM3, WECC data</span></th>
-                <td>What completing the insurance market is worth</td>
-                <td>$32,786/h at δ = 0.1. Exactly linear in the deviation price: 12.225 $/MWh per unit δ. $1 of expected welfare buys $4.56 off the tail.</td>
+                <th>Value of insurance <span class="id">E1 E6</span><br><span class="muted small">IM3 real data</span></th>
+                <td><span class="td-take">On real Western US data the risk-aware schedule, which needs an insurance market to decentralise, beats the risk-neutral schedule an energy-only market supports. Its value is exactly proportional to the deviation price, so quote the exchange rate.</span><span class="td-ev">$32,786/h, 5.5% of system cost, at δ = 0.1. At every δ: $4.56 less tail loss per $1 of expected welfare.</span></td>
                 <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">one draw; 92 distinct days; low-demand tail</span></td>
               </tr>
               <tr>
-                <th>Incidence, decarbonisation <span class="id">E2 E3</span></th>
-                <td>Who bears tail risk; the §9.2 decarbonisation claim</td>
-                <td>The load carries 99.1% of the tail-risk premium. As firm capacity retires the risk-aware day-ahead price falls further below the risk-neutral one (premium −1.16 → −19.05 $/MWh); the welfare value stays flat.</td>
+                <th>Incidence, decarbonisation <span class="id">E2 E3</span><br><span class="muted small">IM3 real data</span></th>
+                <td><span class="td-take">Consumers bear almost all tail risk, so they are the natural buyers of insurance. Retiring firm capacity leaves the welfare value flat but pushes the risk-aware day-ahead price ever further from the risk-neutral one.</span><span class="td-ev">The load carries 99.1% of the tail-risk premium. Price gap −1.16 → −19.05 $/MWh (16×) from 15% to 75% renewables; value 1.22 → 1.17 $/MWh.</span></td>
                 <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">thermal exposure is zero by construction</span></td>
               </tr>
               <tr>
-                <th>Holdout, paired stats, seasons <span class="id">E4 E5</span></th>
-                <td>Generalisation to unseen days; the Table 1/3 re-reporting</td>
-                <td>Day-disjoint holdout: tail loss −211,623 ± 12,551, better in 30/30. Paired wins 30/30 at every ε. Value positive in all four season-hours ($0.39–1.22/MWh).</td>
+                <th>Holdout, paired stats, seasons <span class="id">E4 E5</span><br><span class="muted small">IM3 real data</span></th>
+                <td><span class="td-take">The tail benefit carries over to days the clearing never saw and appears in every season-hour. Only paired statistics reveal it.</span><span class="td-ev">Held-out tail loss −$211,623/h ± 12,551, better in 30/30. Paired wins 30/30 at every ε. $0.39–1.22/MWh across four season-hours.</span></td>
                 <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">E4 test re-picks renewable buses; fix and re-run</span></td>
               </tr>
               <tr>
-                <th>Decentralisation <span class="id">D1–D5</span><br><span class="muted small">synthetic, S = 500</span></th>
-                <td>Theorems 6–9, Eq. (94), (95), (109), (113), (121), Remark 10</td>
-                <td>With insurance the planner's allocation is agent-optimal to 2.2e-15. Without it Eq. (94) fails by 1.5e-2 and allocations move by 219 MW.</td>
+                <th>Decentralisation <span class="id">D1–D5</span><br><span class="muted small">synthetic s_real10_mix</span></th>
+                <td><span class="td-take">With an insurance market the risk-aware allocation is a competitive equilibrium; without one it is not.</span><span class="td-ev">Agent-optimality gap 2.2e-15 with insurance. Without it Eq. (94) fails by 1.5e-2 and agents' choices move by 219 MW.</span></td>
                 <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span><span class="status-note">print the ε = 1 row as "—"</span></td>
               </tr>
               <tr>
-                <th>Incomplete insurance <span class="id">I0–I9</span><br><span class="muted small">IM3</span></th>
-                <td>Theorem 6 is sufficient, not necessary; which contracts restore decentralisation</td>
-                <td>Energy-only gap Δ = $50,809/h. One swap on total system loss closes it. RT-price options make the schedule an equilibrium (U = $3.6/h) yet leave 19% of Δ.</td>
+                <th>Incomplete insurance <span class="id">I0–I9</span><br><span class="muted small">IM3 real data</span></th>
+                <td><span class="td-take">Complete insurance is sufficient but not necessary. A few contracts that track what drives losses restore the risk-aware equilibrium, and risk-aware clearing stays the better rule even with no insurance.</span><span class="td-ev">No insurance loses $50,809/h of risk sharing. Fifteen revenue swaps, or one swap on system loss, close the gap; real-time-price options leave 19%.</span></td>
                 <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">one draw; swap position sizes not stored</span></td>
               </tr>
               <tr>
-                <th>Theory checks <span class="id">T1–T11</span></th>
-                <td>Eq. (67)–(70), (107), (111)–(113), Theorem 9, Remark 11</td>
-                <td>Four printed errors confirmed and fixed in code (T1–T4). Theorem 9 and Remark 11 verified. Three missing hypotheses (T9–T11).</td>
+                <th>Theory checks <span class="id">T1–T11</span><br><span class="muted small">synthetic s_real10_mix</span></th>
+                <td><span class="td-take">The theory holds once four printed errors are fixed and three implicit conditions are stated.</span><span class="td-ev">T1–T4 confirmed and fixed in code; Theorem 9 and Remark 11 verified. Conditions to state: ε &lt; 1, α± &gt; 0, and (UM) read as a supremum.</span></td>
                 <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span></td>
               </tr>
             </tbody>
@@ -273,7 +284,10 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
       <!-- ================================================================ TAIL -->
       <section id="tail">
-        <h2>Tail welfare on a synthetic scarce system</h2>
+        <header class="sec-h">
+          <div class="eyebrow">W0–W7 · synthetic scarce system</div>
+          <h2>Tail welfare</h2>
+        </header>
         <p>This instance carries the scarcity story. Thermal capacity fails in correlated outages and renewables collapse together, so the β-tail is a genuine shortage. Main run: job 9883888, 30 paired seeds (2025–2054), S = 500 scenarios each, ε = 0.3, β = 0.95, 765 solves, none failed. Sweeps use the first 15 seeds.</p>
 
         <div class="sub">
@@ -307,11 +321,13 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W0</span>A ceiling on every result</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>Risk-aware clearing cannot reduce lost load in this model. It only lowers the cost of adjusting around shortages, and about three quarters of tail cost is beyond the reach of any day-ahead schedule.</p>
           <p class="read">Unserved energy is the same under every policy: max |ΔCVaR<sub>0.95</sub>[unserved]| = 1.0e-10 MW on a 236 MW base. With VOLL far above marginal cost the planner always serves the physical maximum, so shedding is fixed by the scenario. <b>76.4% of tail cost is unserved energy × VOLL and no day-ahead policy can touch it.</b> A gain quoted as X% of tail cost is 4.24·X% of the cost the policy can move ($56,309 of $243,093).</p>
         </div>
 
         <div class="sub">
           <h3><span class="id">W1</span>Headline, paired over 30 seeds</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>Risk-aware clearing raises welfare in the worst 5% of outcomes in all 30 systems, giving up $1 of expected welfare for every $4.70 of tail welfare.</p>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Risk-aware against</th><th class="n">Risk-neutral stochastic</th><th class="n">Deterministic</th></tr></thead>
@@ -332,6 +348,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W2</span>Mechanism: deviation-price asymmetry</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>The gain comes from where the day-ahead schedule sits against the adjustment prices. It grows as ramping up gets dearer than backing down, and 40% of it is there even when the two prices are equal.</p>
           <div class="chart" id="chart-w2">
             <div class="chart-title">CVaR welfare gain against α⁺/mc, with α⁻ fixed at 0.4·mc</div>
             <div class="chart-sub">$/h, mean of 15 paired seeds with 95% CI; every seed improves at every level</div>
@@ -343,6 +360,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W3</span><span class="id">W4</span>Adequacy and VOLL</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>The gain is largest when capacity is tight. It is not a high-VOLL artefact: it is positive at every VOLL from $200 to $5,000 and largest at the lowest.</p>
           <div class="two">
             <div class="tbl-wrap">
               <table>
@@ -376,6 +394,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W5</span>Where the tail gain comes from</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>Most of the tail gain is avoided ramp-up cost; a little is given back as extra back-down cost.</p>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Tail-loss component (30 seeds)</th><th class="n">Risk-neutral</th><th class="n">Risk-aware</th><th class="n">Change</th></tr></thead>
@@ -394,6 +413,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W6</span>Risk–return frontier</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>Tail protection gets dearer as risk aversion rises. The first step buys $17.8 of tail welfare per $1 of expected welfare, the last only $1.5, and the day-ahead price rises 4× along the way.</p>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>ε</th><th class="n">ΔE[welfare]</th><th class="n">ΔCVaR[welfare]</th><th class="n">CVaR bought per $ of E</th><th class="n">p₀ $/MWh</th></tr></thead>
@@ -413,6 +433,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">W7</span>The central claim: tail-heavy supply, larger gain</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>The heavier the tail of supply, the more risk-aware clearing is worth. Four independent ways of fattening the tail all raise the gain, monotonically.</p>
           <div class="chart" id="chart-w7">
             <div class="chart-title">CVaR welfare gain as each driver makes supply more tail-heavy</div>
             <div class="chart-sub">$/h, mean of 15 paired seeds with 95% CI; shared y-axis; hollow point is the base configuration</div>
@@ -424,6 +445,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3>Robustness: a deeper tail, and a start-up limit</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>A deeper tail (β = 0.99) roughly triples the gain. A physical start-up limit changes the mechanism: risk-aware clearing then also reduces lost load, so report that case separately.</p>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th></th><th class="n">β = 0.99 (15 seeds)</th><th class="n">Start-up limit (30 seeds)</th></tr></thead>
@@ -443,7 +465,10 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
       <!-- ================================================================ IM3 -->
       <section id="im3">
-        <h2>IM3 GO-WEST: real Western Interconnection data</h2>
+        <header class="sec-h">
+          <div class="eyebrow">E1–E6 · IM3 GO-WEST real data</div>
+          <h2>Value of risk-aware clearing on real data</h2>
+        </header>
         <p>Real fleet, real load and renewable shapes from the IM3 GO-WEST dataset, cleared at one delivery hour. Headline configuration: summer, 18:00, S = 500, ε = 0.3, β = 0.95, seed 2025 (job 9862348, identical to job 9253564).</p>
 
         <div class="sub">
@@ -489,6 +514,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">E1</span><span class="id">E6</span>Value of completing the insurance market</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>On real data the risk-aware schedule is worth $32,786/h (5.5% of system cost) over the risk-neutral one. That value is exactly proportional to the deviation price, so the robust statement is the exchange rate: $4.56 less tail loss for every $1 of expected welfare.</p>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Summer, 18:00</th><th class="n">Risk-neutral commitment</th><th class="n">Risk-aware commitment</th><th class="n">Difference</th></tr></thead>
@@ -506,6 +532,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">E2</span><span class="id">E3</span>Incidence and decarbonisation</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>Consumers carry almost all tail risk, so they are the natural buyers of insurance. Retiring firm capacity barely moves the welfare value but drives the risk-aware day-ahead price 16× further from the risk-neutral one, so state §9.2 in prices.</p>
           <p class="read"><b>E2.</b> Own tail-risk premium π<sub>k</sub> = Σ(q − ρ)L<sub>k</sub>: load +$1,998,712/h, wind −$8,529, gas buses −$6,207, solar −$2,787, coal and nuclear buses exactly 0. The load is the natural buyer of cover (99.1% of the premium); renewables sell it. Thermal π = 0 because thermal capacity never varies across scenarios in this dataset. The rows are thermal buses, not fuels.</p>
           <div class="tbl-wrap">
             <table>
@@ -524,6 +551,7 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
         <div class="sub">
           <h3><span class="id">E4</span><span class="id">E5</span>Holdout, paired statistics, seasons</h3>
+          <p class="takeaway"><span class="tk-label">Takeaway</span>The tail benefit carries over to days the clearing never saw and appears in every season-hour. Unpaired error bars hide it; paired ones show it clearly.</p>
           <div class="two">
             <div class="tbl-wrap">
               <table>
@@ -566,7 +594,11 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
       <!-- ================================================================ DEC -->
       <section id="dec">
-        <h2>Decentralisation with insurance <span class="id">D1–D5</span></h2>
+        <header class="sec-h">
+          <div class="eyebrow">D1–D5 · synthetic s_real10_mix</div>
+          <h2>Decentralisation with insurance</h2>
+        </header>
+        <p class="takeaway"><span class="tk-label">Takeaway</span>With complete insurance the risk-aware allocation is a competitive equilibrium, as Theorems 6–9 claim. Without insurance, agents disagree about where the tail is and their choices drift away from the planner's.</p>
         <p>These run on the paper's synthetic <code>s_real10_mix</code> system, not on IM3: 10 generators and one load on one bus, S = 500 (seed 2025), Dirichlet(3) scenario probabilities, ε = 0.1, β = 0.95 (job 9862348).</p>
         <ul class="tight">
           <li><b>Unreliable generators (6).</b> mc ~ U[8, 14] with left-skewed capacities. A common shock hits them: mild with probability 0.20 (×0.60–0.85), severe with probability 0.10 (×0.15–0.40).</li>
@@ -576,13 +608,13 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
         </ul>
         <div class="tbl-wrap">
           <table class="wide">
-            <thead><tr><th>Test</th><th>Checks</th><th>Result</th></tr></thead>
+            <thead><tr><th>Test</th><th>Checks</th><th>Takeaway and evidence</th></tr></thead>
             <tbody>
-              <tr><th>D1 with insurance</th><td>Thm 6–8; Eq. (95), (109)</td><td>Planner allocation + constructed transfer is agent-optimal: (UM) gap <b>2.2e-15</b>. Market clears to 2.0e-10; γ<sub>k</sub> = γ to 1.7e-18. With Eq. (111)–(112) as printed the gap is 1.19.</td></tr>
-              <tr><th>D2 without insurance</th><td>§8.2.2, Eq. (94)</td><td>Eq. (94) fails: max |γ<sub>k</sub> − γ| = <b>1.5e-2</b>, allocations move up to 218.7 MW, agents' tail sets hold 21–29 scenarios against the planner's 25.</td></tr>
-              <tr><th>D3 transfers</th><td>Remarks 7–9; Eq. (113)</td><td>Slope 1 to 1.1e-16. Unreliable generators are net buyers of cover (−$9,426), reliable ones net sellers (+$9,875). Equal-share pooling sets every insured CVaR to −$16,348, which makes the load $142,932 worse: not Pareto-improving.</td></tr>
-              <tr><th>D4 heterogeneous β</th><td>Thm 9; Eq. (121)</td><td>β<sub>k</sub> ∈ {0.90, 0.95, 0.99}. Agents above β<sub>min</sub> hold a constant insured loss over the tail to 3.6e-12; equal-share would leave a spread of 4,500.</td></tr>
-              <tr><th>D5 risk weight</th><td>Remark 10</td><td>ε = 0 / 0.1 / 0.3 / 0.5 / 1: p₀ = 103.4 / 177.6 / 324.6 / 466.2 / 791.7 $/MWh while E[Π] stays near 100; tail premium 0 at ε = 0. The ε = 1 row is undefined off the tail (T11): print "—".</td></tr>
+              <tr><th>D1 with insurance</th><td>Thm 6–8; Eq. (95), (109)</td><td><b>Decentralises.</b> Planner allocation + constructed transfer is agent-optimal: (UM) gap <b>2.2e-15</b>. Market clears to 2.0e-10; γ<sub>k</sub> = γ to 1.7e-18. With Eq. (111)–(112) as printed the gap is 1.19.</td></tr>
+              <tr><th>D2 without insurance</th><td>§8.2.2, Eq. (94)</td><td><b>Fails without insurance.</b> Eq. (94) fails: max |γ<sub>k</sub> − γ| = <b>1.5e-2</b>, allocations move up to 218.7 MW, agents' tail sets hold 21–29 scenarios against the planner's 25.</td></tr>
+              <tr><th>D3 transfers</th><td>Remarks 7–9; Eq. (113)</td><td><b>Unreliable units buy cover, reliable units sell it.</b> Slope 1 to 1.1e-16. Unreliable generators are net buyers of cover (−$9,426), reliable ones net sellers (+$9,875). Equal-share pooling sets every insured CVaR to −$16,348, which makes the load $142,932 worse: not Pareto-improving.</td></tr>
+              <tr><th>D4 heterogeneous β</th><td>Thm 9; Eq. (121)</td><td><b>Theorem 9's construction works.</b> β<sub>k</sub> ∈ {0.90, 0.95, 0.99}. Agents above β<sub>min</sub> hold a constant insured loss over the tail to 3.6e-12; equal-share would leave a spread of 4,500.</td></tr>
+              <tr><th>D5 risk weight</th><td>Remark 10</td><td><b>Insurance matters only when ε &gt; 0.</b> ε = 0 / 0.1 / 0.3 / 0.5 / 1: p₀ = 103.4 / 177.6 / 324.6 / 466.2 / 791.7 $/MWh while E[Π] stays near 100; tail premium 0 at ε = 0. The ε = 1 row is undefined off the tail (T11): print "—".</td></tr>
             </tbody>
           </table>
         </div>
@@ -590,37 +622,75 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
 
       <!-- ================================================================ INCOMPLETE -->
       <section id="incomplete">
-        <h2>Incomplete insurance markets <span class="id">I0–I9</span></h2>
-        <p>Same IM3 instance as E1 (summer 18:00, S = 500, ε = 0.3, β = 0.95). 19 agents: 6 solar, 6 wind, 6 thermal buses (1 coal-labelled, 3 gas, 2 nuclear) and the load. Four have a constant loss (the coal bus, one gas bus, both nuclear buses) and are trivially aligned. Job 9862318; every validation check passes.</p>
-        <div class="eq" role="math" aria-label="Definitions of the risk-sharing gap and the risk uplift">Δ(A) = min over clearing θ (Σθₖ = 0) of  Σₖ ρ(Lₖ* − Aθₖ) − ρ(ℓ*)      risk-sharing gap; ≥ 0, = 0 ⇔ decentralisable
-U(A) = Σₖ Vₖ^BR(A) − max over clearing θ of Σₖ fₖ(x*, θₖ)        risk uplift; 0 ≤ U ≤ Δ, = 0 ⇔ schedule is an equilibrium
-instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = agent k's loss at the planner's schedule and prices</div>
+        <header class="sec-h">
+          <div class="eyebrow">I0–I9 · IM3 GO-WEST, same instance as E1</div>
+          <h2>Incomplete insurance markets</h2>
+        </header>
+        <p>The paper makes the risk-aware schedule an equilibrium by adding one insurance contract per scenario: 500 contracts here. Real markets offer a few standard contracts instead. This suite asks what is lost when only some contracts exist, and which ones are enough. Two numbers answer it, both in $/h at the risk-aware schedule.</p>
+        <dl class="facts">
+          <div><dt>Δ · risk-sharing gap</dt><dd>Risk-adjusted welfare lost because agents can share risk only through the contracts on offer. Δ = 0 means those contracts do everything complete insurance does.</dd></div>
+          <div><dt>U · uplift</dt><dd>The smallest total side payment that keeps every agent on the risk-aware schedule. U = 0 means the schedule is a market equilibrium with those contracts. Always 0 ≤ U ≤ Δ.</dd></div>
+        </dl>
 
         <div class="sub">
-          <h3><span class="id">I0</span>Validation on real data</h3>
-          <p class="read">Eq. (110) holds to 3.7e-9; E<sub>ρ̃</sub>[ℓ*] = ρ<sub>RA</sub>[ℓ*] to 1.5e-8; Σρ̃ = 1. With complete insurance Δ = −5.7e-6 and <b>U = 5.1e-5 $/h: Theorem 6 holds on IM3</b>. Fifteen proxy-revenue swaps (one per non-constant agent) give Δ = 2.3e-7, doing the job of 500 Arrow–Debreu securities (Proposition D).</p>
+          <h3>Takeaways</h3>
+          <ul class="findings">
+            <li><b>Complete insurance works on real data, but it is not necessary.</b> With all 500 scenario contracts Δ and U are zero to solver precision, which verifies Theorem 6 on IM3. Fifteen contracts, one revenue swap per agent whose income varies, do the same job. The Conclusions' "necessary" should read "sufficient". <span class="ev">I0 · Prop. D</span></li>
+            <li><b>Without insurance the loss is material.</b> An energy-only market loses $50,809/h of risk sharing. Keeping agents on the schedule would take $23,689/h of side payments; otherwise 14 of 19 agents would deviate. <span class="ev">I3</span></li>
+            <li><b>A few standard contracts are enough if they track what drives losses.</b> Load-index contracts, technology-level revenue swaps and the ISO's options on total system loss each close the whole gap, and a single swap on system loss does it alone. Contracts on the real-time price close 81%; a certificate paying in the planner's tail scenarios closes 79%. <span class="ev">I3 · I4</span></li>
+            <li><b>A self-enforcing schedule is not the same as efficient risk sharing.</b> With five real-time-price options no agent wants to leave the schedule (U = $3.6/h). Yet 19% of the risk-sharing value is still lost (Δ = $9,453/h), because wind and solar stay exposed. The bound U ≤ Δ can be far from tight. <span class="ev">I3 · I5</span></li>
+            <li><b>Risk-aware clearing stays the better rule with incomplete insurance.</b> Scored by the same risk-averse agents, its allocation beats risk-neutral clearing under all 13 contract sets and at every risk level tested. Even with no insurance it keeps 95–105% of its complete-market advantage. <span class="ev">I9</span></li>
+          </ul>
+          <h4>Supporting findings</h4>
+          <ul class="tight">
+            <li><b>When insuring scenario by scenario, insure the tail.</b> Covering the planner's 30 tail scenarios closes the gap; random subsets need 475–500 of the 500, and no subset smaller than 20 can work. <span class="ev">I1 · I2</span></li>
+            <li><b>The counterparty does not matter.</b> Letting the ISO absorb the net position leaves U unchanged. What limits the market is which risks the contracts cover. <span class="ev">I7</span></li>
+            <li><b>The gap scales with risk aversion and holds across seasons.</b> Energy-only Δ rises almost linearly, from $17,528/h at ε = 0.1 to $145,225/h at ε = 0.9, and is positive in all four season-hours. Exchange contracts and technology swaps close 100% in every case tested. <span class="ev">I6 · I8</span></li>
+          </ul>
         </div>
 
+        <div class="note" role="note">
+          <div class="note-h"><span class="g" aria-hidden="true">!</span>Limits of these results</div>
+          <ul class="tight">
+            <li>One scenario draw (seed 2025), so there are no error bars.</li>
+            <li>The 500 scenarios are 92 distinct days. The contract counts above are in scenario copies, and the 30 tail scenarios are a handful of days.</li>
+            <li>The one-swap result does not yet say how large the positions must be.</li>
+            <li>On IM3, system loss moves almost one-for-one with load, because the welfare tail is the low-demand tail. That is why a load index works so well here.</li>
+            <li>The I9 takeaway scores the two rules' allocations. It is not the welfare of an incomplete-market equilibrium.</li>
+          </ul>
+        </div>
+
+        <details class="defs">
+          <summary>Formal definitions and validation checks</summary>
+          <div class="eq" role="math" aria-label="Definitions of the risk-sharing gap and the risk uplift">Δ(A) = min over clearing θ (Σθₖ = 0) of  Σₖ ρ(Lₖ* − Aθₖ) − ρ(ℓ*)      risk-sharing gap; ≥ 0, = 0 ⇔ decentralisable
+U(A) = Σₖ Vₖ^BR(A) − max over clearing θ of Σₖ fₖ(x*, θₖ)        risk uplift; 0 ≤ U ≤ Δ, = 0 ⇔ schedule is an equilibrium
+instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = agent k's loss at the planner's schedule and prices</div>
+          <p class="small">Agents are the 19 IM3 participants: 6 solar, 6 wind and 6 thermal buses, and the load. Four thermal buses have a constant loss and need no insurance. I0 checks (job 9862318): Eq. (110) holds to 3.7e-9; E<sub>ρ̃</sub>[ℓ*] = ρ<sub>RA</sub>[ℓ*] to 1.5e-8; Σρ̃ = 1; complete insurance gives Δ = −5.7e-6 and U = 5.1e-5 $/h; the 15 per-agent swaps give Δ = 2.3e-7; the Proposition E closed form matches the LP on 49/49 contract sets.</p>
+        </details>
+
         <div class="sub">
-          <h3><span class="id">I3</span>Standard contracts</h3>
+          <h3><span class="id">I3</span>Evidence: each contract set</h3>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Instrument set</th><th class="n">J</th><th class="n">Rank</th><th class="n">Δ $/h</th><th>Share of Δ closed</th><th class="n">U $/h</th><th class="n">Agents with regret</th></tr></thead>
               <tbody id="i3-body"></tbody>
             </table>
-            <div class="tbl-caption">Energy-only U is 47% of Δ, tail certificate 16%, RT-price options 0.04%. Positions are bounded so each instrument pays at most 10·max|ℓ*| per scenario; since Δ ≥ 0, a zero found inside that box is a true zero.</div>
+            <div class="tbl-caption">What each set pays:
+              <ul class="tight" style="margin-top: 4px;">
+                <li>Tail certificate: $1 in the planner's tail scenarios.</li>
+                <li>Tilt: the planner's tail weight γ/ρ.</li>
+                <li>ISO ladder: digitals on total system loss ℓ*.</li>
+                <li>ISO options: a swap and calls on ℓ*.</li>
+                <li>RT-price sets: a swap, calls and puts on the real-time price.</li>
+                <li>Weather and load indices: swaps and options on renewable output and on system load.</li>
+                <li>Technology PRS: swaps on each technology's total revenue.</li>
+              </ul>
+              U as a share of Δ is 47% for energy only, 16% for the tail certificate and 0.04% for the price options. Positions are capped so each contract pays at most 10·max|ℓ*| per scenario. Since Δ ≥ 0, a zero found under the cap is a true zero.</div>
           </div>
         </div>
 
         <div class="sub">
-          <h3>What the suite shows</h3>
-          <ul class="tight">
-            <li><b>One contract is enough (I4).</b> Greedy design over 50 market instruments: a swap on total system loss ℓ* plus the bond takes Δ from 50,809 to 0 and U to 0. The run did not store position sizes; that is the obvious referee question.</li>
-            <li><b>Equilibrium is not efficient risk sharing (I5).</b> With five RT-price options every agent's regret is below $3.3/h, so the risk-aware schedule is an equilibrium. Wind and solar stay tail-misaligned ($6,747 and $2,706 of misalignment) and $9,453/h of risk sharing (19% of Δ) is lost.</li>
-            <li><b>Which securities matter (I1, I2).</b> Insuring the tail first closes Δ at 30 securities = |T⁺| + |T⁰|; random subsets need 475–500. König's theorem gives a lower bound of 20 for any working subset (minimum vertex cover, all on the tail side). Every non-constant generator is tail-misaligned; the load is strongly aligned. The Proposition E closed form matches the LP on 49/49 sets.</li>
-            <li><b>The bottleneck is span, not a counterparty (I7).</b> Letting the ISO hold the net position changes U by 0.00 for both the tail certificate and the price options.</li>
-            <li><b>Robust across ε, β, seasons (I6, I8).</b> Energy-only Δ is close to linear in ε (Δ/ε ≈ 161k–175k) and positive in every season-hour; exchange contracts and technology swaps close 100% in every case tested.</li>
-          </ul>
+          <h3><span class="id">I6</span><span class="id">I8</span>Evidence: risk aversion and seasons</h3>
           <div class="two">
             <div class="tbl-wrap">
               <table>
@@ -653,7 +723,7 @@ instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = a
         </div>
 
         <div class="sub">
-          <h3><span class="id">I9</span>Is risk-aware clearing still worth it with incomplete insurance?</h3>
+          <h3><span class="id">I9</span>Evidence: both clearing rules under incomplete insurance</h3>
           <div class="tbl-wrap">
             <table>
               <thead><tr><th>Agents' ε</th><th class="n">E-welfare, RA − RN</th><th class="n">W(RA) − W(RN), complete</th><th class="n">Energy only</th><th class="n">Tail cert.</th><th class="n">Price options</th></tr></thead>
@@ -671,7 +741,11 @@ instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = a
 
       <!-- ================================================================ THEORY -->
       <section id="theory">
-        <h2>Theory checks <span class="id">T1–T11</span></h2>
+        <header class="sec-h">
+          <div class="eyebrow">T1–T11 · synthetic s_real10_mix</div>
+          <h2>Theory checks</h2>
+        </header>
+        <p class="takeaway"><span class="tk-label">Takeaway</span>The theory is sound once four printed errors are corrected, and three conditions it relies on are stated explicitly.</p>
         <p class="small">Adjudicated by <code>verify_theory.py</code> at ε = 0.1, 0.3, 0.5 (S = 200, Gurobi) and <code>verify_cvar_pricing.py</code>; each test passes only if the corrected statement is right. Details in <code>docs/THEORY_ERRATA.md</code>.</p>
         <div class="tbl-wrap">
           <table class="wide">
