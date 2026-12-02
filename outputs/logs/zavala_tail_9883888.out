@@ -226,3 +226,17 @@ figures from outputs/results/tail_tail_9883888_main.json:
 [2026-12-02 02:35:27] All stages finished.
 [2026-12-02 02:35:27] Done.
 [2026-12-02 02:35:27] Committing results (exit status 0; push happens on a login node)
+[hrithik_final fa5aa22] OSCAR tail-welfare results: job 9883888 on node1819 (exit 0)
+ 19 files changed, 6737 insertions(+)
+ create mode 100644 logs/tail_tail_9883888_main.log
+ create mode 100644 outputs/logs/zavala_tail_9883888.err
+ create mode 100644 outputs/logs/zavala_tail_9883888.log
+ create mode 100644 outputs/logs/zavala_tail_9883888.out
+ create mode 100644 outputs/results/tail_tail_9883888_main.json
+[2026-12-02 02:35:28] 
+[2026-12-02 02:35:28]   ############################################################
+[2026-12-02 02:35:28]   #  RESULTS ARE COMMITTED BUT NOT PUSHED.                   #
+[2026-12-02 02:35:28]   #  From a LOGIN node, run:                                 #
+[2026-12-02 02:35:28]   #      cd /oscar/home/hnambia1/Desktop/zavala_electricity_market
+[2026-12-02 02:35:28]   #      ./push_results.sh                                   #
+[2026-12-02 02:35:28]   ############################################################
