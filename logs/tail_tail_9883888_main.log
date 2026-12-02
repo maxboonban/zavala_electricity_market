@@ -1,0 +1,194 @@
+==============================================================================
+Tail-welfare experiments for risk-aware market clearing
+==============================================================================
+commit 39345830db673a0da50508d6eefd3d13eff448bb (hrithik_final, DIRTY)  on node1819.oscar.ccv.brown.edu
+solver=GUROBI  S=500  seeds=30  eps=0.3  beta=0.95
+base: {'ramp_premium': 1.0, 'backdown_discount': 0.4, 'adequacy': 1.12, 'voll': 1000.0, 'renewable_penetration': 0.45, 'p_stress': 0.12, 'ramp_limit_frac': None, 'use_ramp': False}
+
+Preflight: vectorised model vs zavala_cvar
+  [note] d_rho_RA = 1.522e-06, ATTRIBUTED to the T10 day-ahead cap.
+         The reference's own solution exceeds nameplate by 191.890 MW (1.62e-01 relative), so it is
+         infeasible for us; our objective is higher by exactly
+         the sign expected (+1.522e-06 >= 0).
+         The models agree; the feasible sets differ, and that
+         difference is a documented deviation from Eq. (63)-(65).
+  [note] objective matches to 1.52e-06 while E[l], CVaR and p0 differ by up to 3.06e-05.
+         That is alternate optima: this LP is degenerate, so the
+         solution slides along the optimal face and the dual is
+         not unique. The equivalence still holds.
+  [PASS] objective d_rho_RA = 1.522e-06
+         diagnostics: d_sum_gamma=0.00e+00  d_expected_loss=2.34e-06  d_cvar=1.05e-05  d_p0=3.06e-05  ref_cap_violation_mw=1.92e+02  ref_cap_violation_rel=1.62e-01  d_rho_RA_signed=1.52e-06
+
+==============================================================================
+W0  Structural ceiling: unserved energy is policy-invariant
+==============================================================================
+sum_j D_j(w) <= min(sum_i gbar_i(w), sum_j dbar_j(w)) and VOLL >> mc, so
+the planner always serves the physical maximum. Shedding is fixed by the
+scenario, not by the policy. Risk-aware clearing can only move the
+remaining adjustment cost. This bounds every result that follows.
+
+  max |CVaR[unserved]_aware - CVaR[unserved]_neutral| = 1.019e-10 MW   on a base of 236.14 MW  (relative 4.31e-13)
+  -> unserved energy is INVARIANT to the day-ahead policy
+  share of tail cost that is unreachable (unserved x VOLL): 76.4%
+  reachable tail cost (energy + deviations): 56309.4 of 243093.2
+
+  Read this as the ceiling: a gap quoted as X% of tail cost is
+  4.24x that as a share of the cost the policy can actually move.
+
+==============================================================================
+W1  Paired headline, 30 seeds, eps=0.3, beta=0.95
+==============================================================================
+Differences are paired on the seed, so instance-to-instance variance
+cancels. Both comparisons are reported: against the risk-neutral
+stochastic planner (the honest one) and against the deterministic
+policy (easier, but it never sees the scenario set).
+
+  --- risk-aware vs risk-neutral stochastic (n=30) ---
+    CVaR welfare gain, % of tail cost          +2.4465  95% CI [+2.0838, +2.8091]   p=2.85e-14
+    CVaR welfare gain, % of total welfare      +0.8020  95% CI [+0.6376, +0.9663]   p=6.87e-11
+    CVaR welfare gain, $/MWh served            +6.1600  95% CI [+4.9453, +7.3747]   p=2.86e-11
+    CVaR welfare gain, absolute $           +6147.3325  95% CI [+4938.8741, +7355.7909]   p=2.67e-11
+    Expected-welfare change            -1306.66  95% CI [-1562.82, -1050.51]   (negative is the price paid for tail protection)
+    seeds improved: 100%   Wilcoxon p=1.86e-09
+
+  --- risk-aware vs deterministic (n=30) ---
+    CVaR welfare gain, % of tail cost          +3.2198  95% CI [+2.8369, +3.6026]   p=9.38e-17
+    CVaR welfare gain, % of total welfare      +1.1026  95% CI [+0.9190, +1.2862]   p=5.16e-13
+    CVaR welfare gain, $/MWh served            +8.4469  95% CI [+7.1084, +9.7854]   p=1.51e-13
+    CVaR welfare gain, absolute $           +8430.7475  95% CI [+7098.8238, +9762.6711]   p=1.40e-13
+    Expected-welfare change             +248.34  95% CI [-30.66, +527.35]   (negative is the price paid for tail protection)
+    seeds improved: 100%   Wilcoxon p=1.86e-09
+
+==============================================================================
+W2  Adjustment-cost asymmetry sweep (alpha+ / mc)
+==============================================================================
+The day-ahead position is the only thing risk aversion chooses, and it
+is priced only through the deviation terms, so the benefit must scale
+with alpha+. A monotone response is evidence the mechanism is the one
+claimed rather than a numerical accident.
+               0  gap$    1846.7   reach%  +5.503 [+5.099,+5.907]   $/MWh +1.8486   tailcost% +0.918
+            0.25  gap$    2758.1   reach%  +6.652 [+5.696,+7.609]   $/MWh +2.7607   tailcost% +1.341
+             0.4  gap$    2276.5   reach%  +5.011 [+4.473,+5.548]   $/MWh +2.2786   tailcost% +1.070
+             0.5  gap$    2346.4   reach%  +4.896 [+4.237,+5.556]   $/MWh +2.3492   tailcost% +1.065
+               1  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+               2  gap$    8347.8   reach% +13.400 [+9.619,+17.181]   $/MWh +8.3585   tailcost% +3.328
+               4  gap$    9838.1   reach% +15.156 [+11.564,+18.747]   $/MWh +9.8529   tailcost% +3.958
+
+==============================================================================
+W3  Adequacy sweep (thermal nameplate / mean demand)
+==============================================================================
+Where in capacity space the benefit lives. The right-hand claim is the
+supported one: with abundant capacity the risk-neutral planner already
+commits enough, so the benefit decays. Do NOT claim it vanishes at the
+low-adequacy end -- that is untested and probably false; see
+docs/EXPERIMENT_LOG.md 2026-12-01 item 3.
+            0.95  gap$    9019.6   reach% +14.801 [+12.805,+16.797]   $/MWh +9.2005   tailcost% +2.299
+               1  gap$    9366.1   reach% +14.952 [+12.616,+17.287]   $/MWh +9.4843   tailcost% +2.629
+            1.05  gap$    8473.5   reach% +13.608 [+10.588,+16.629]   $/MWh +8.5325   tailcost% +2.691
+            1.12  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+             1.2  gap$    3750.1   reach%  +7.490 [+5.248,+9.731]   $/MWh +3.7399   tailcost% +2.100
+             1.3  gap$    3103.4   reach%  +7.272 [+6.400,+8.143]   $/MWh +3.0836   tailcost% +2.577
+
+==============================================================================
+W4  VOLL sweep -- rebuttal to 'the tail result is a high-VOLL artefact'
+==============================================================================
+VOLL scales the unserved-energy term, which W0 shows is identical under
+every policy. If the gap in $/MWh is roughly flat in VOLL, the result
+does not come from VOLL. Note the load's deviation price is tied to
+VOLL by load_delta_frac, so a mild slope is expected.
+             200  gap$   14772.0   reach% +22.569 [+18.641,+26.497]   $/MWh +14.9306   tailcost% +12.846
+             500  gap$    8351.1   reach% +12.791 [+10.125,+15.457]   $/MWh +8.3617   tailcost% +4.832
+            1000  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+            2000  gap$    6055.8   reach% +10.170 [+8.128,+12.212]   $/MWh +6.0645   tailcost% +1.592
+            5000  gap$   11072.0   reach% +13.469 [+11.949,+14.988]   $/MWh +11.0858   tailcost% +1.369
+
+==============================================================================
+W5  Tail cost decomposition: what risk aversion actually buys
+==============================================================================
+
+  loss components (these sum to the tail loss):
+       component     risk_neutral      risk_aware   deterministic
+          energy          26810.5         25706.5         28593.2
+          dev_up          13591.7          7862.2         18608.1
+          dev_dn           7432.3          8688.2          4829.5
+        load_dev           8474.9          6816.4          8800.6
+          -value         833152.7        832162.8        835650.3
+     = tail loss        -776843.3       -783089.5       -774818.9
+
+  conditioning diagnostic (NOT a loss term; see W0):
+       component     risk_neutral      risk_aware   deterministic
+   unserved_cost         186783.8        182436.0        194100.8
+
+  change, risk-aware minus risk-neutral:
+            energy        -1104.0
+            dev_up        -5729.5
+            dev_dn        +1255.8
+          load_dev        -1658.5
+             value         -989.9   (enters the loss with a MINUS sign)
+       = tail loss        -6246.2   (negative = risk aversion helped)
+
+     unserved_cost        -4347.8   <- NOT a saving. Unserved energy is
+                                       policy-invariant here (max |dCVaR[unserved]| =
+                                       1.02e-10 MW); this is the beta-tail
+                                       conditioning on a different scenario set.
+
+==============================================================================
+W6  Risk-return frontier in eps
+==============================================================================
+Expected welfare traded against tail welfare. eps must stay strictly
+below 1: at eps=1 the tilted measure collapses onto the tail and the
+real-time prices of Eq. (107) cease to exist off it (theory note T11).
+    eps=0.0   E[W]     962393.6   CVaR[W]     778028.6   dE      +0.0   dCVaR      +0.0   p0   138.39
+    eps=0.1   E[W]     962304.3   CVaR[W]     779620.0   dE     -89.3   dCVaR   +1591.4   p0   187.59
+    eps=0.2   E[W]     961972.2   CVaR[W]     781502.5   dE    -421.5   dCVaR   +3473.9   p0   235.74
+    eps=0.3   E[W]     961227.7   CVaR[W]     783694.4   dE   -1166.0   dCVaR   +5665.8   p0   280.29
+    eps=0.5   E[W]     958267.6   CVaR[W]     788171.8   dE   -4126.1   dCVaR  +10143.2   p0   370.23
+    eps=0.7   E[W]     955366.2   CVaR[W]     790241.1   dE   -7027.5   dCVaR  +12212.5   p0   465.35
+    eps=0.9   E[W]     953857.4   CVaR[W]     790670.6   dE   -8536.3   dCVaR  +12642.0   p0   551.22
+
+==============================================================================
+W7  Tail-heaviness of supply -- the central claim
+==============================================================================
+Claim: tail-heavy supply produces tail-heavy welfare, and risk-aware
+clearing is worth more there. Four independent drivers are swept; if
+they agree, the result is about tail-heaviness and not about one knob.
+
+Report gap$ and reach% (share of energy + adjustment cost, the part a
+day-ahead policy can move). tailcost% is flat BY CONSTRUCTION, because
+heavier tails inflate the policy-invariant unserved term in step.
+
+  --- driver: p_stress ---
+            0.02  gap$    2284.8   reach%  +6.653 [+5.766,+7.540]   $/MWh +2.2883   tailcost% +2.845
+            0.06  gap$    2816.8   reach%  +6.356 [+5.477,+7.234]   $/MWh +2.8212   tailcost% +1.887
+            0.12  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+            0.22  gap$    9694.4   reach% +14.616 [+12.293,+16.939]   $/MWh +9.7068   tailcost% +2.826
+            0.35  gap$   10134.0   reach% +14.294 [+11.793,+16.795]   $/MWh +10.1371   tailcost% +2.362
+    Spearman(tail-heaviness, gap$) = +1.000   Spearman(tail-heaviness, reach%) = +0.800   gap grows 4.4x across the range
+
+  --- driver: stress_shift ---
+            -0.5  gap$    3173.2   reach%  +7.552 [+6.182,+8.921]   $/MWh +3.1769   tailcost% +2.698
+            -1.2  gap$    3495.9   reach%  +7.214 [+5.577,+8.851]   $/MWh +3.4982   tailcost% +2.036
+            -1.9  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+            -2.8  gap$    7577.1   reach% +12.081 [+9.057,+15.104]   $/MWh +7.5968   tailcost% +2.386
+            -3.6  gap$    8869.5   reach% +13.177 [+10.268,+16.086]   $/MWh +8.8994   tailcost% +2.317
+    Spearman(tail-heaviness, gap$) = +1.000   Spearman(tail-heaviness, reach%) = +0.900   gap grows 2.8x across the range
+
+  --- driver: rho_wind ---
+             0.1  gap$    2602.7   reach%  +7.630 [+6.769,+8.490]   $/MWh +2.5818   tailcost% +3.447
+             0.4  gap$    3232.3   reach%  +7.272 [+5.585,+8.958]   $/MWh +3.2194   tailcost% +2.227
+             0.7  gap$    4967.5   reach%  +9.018 [+6.324,+11.712]   $/MWh +4.9688   tailcost% +2.202
+             0.9  gap$    6098.0   reach% +10.325 [+7.694,+12.956]   $/MWh +6.1129   tailcost% +2.377
+            0.98  gap$    6383.6   reach% +10.681 [+7.795,+13.567]   $/MWh +6.4040   tailcost% +2.426
+    Spearman(tail-heaviness, gap$) = +1.000   Spearman(tail-heaviness, reach%) = +0.900   gap grows 2.5x across the range
+
+  --- driver: common_mode_prob ---
+               0  gap$    2393.3   reach%  +6.381 [+5.484,+7.277]   $/MWh +2.3786   tailcost% +2.606
+             0.1  gap$    2692.6   reach%  +6.156 [+5.431,+6.882]   $/MWh +2.6814   tailcost% +2.044
+             0.3  gap$    5665.8   reach%  +9.807 [+7.311,+12.303]   $/MWh +5.6735   tailcost% +2.321
+             0.5  gap$   10989.3   reach% +16.289 [+12.937,+19.641]   $/MWh +11.0648   tailcost% +3.257
+             0.7  gap$   13447.7   reach% +18.674 [+16.080,+21.267]   $/MWh +13.5955   tailcost% +3.399
+    Spearman(tail-heaviness, gap$) = +1.000   Spearman(tail-heaviness, reach%) = +0.900   gap grows 5.6x across the range
+
+elapsed 31003.6s
+instances attempted 765, failed 0 (0.00%)
+wrote outputs/results/tail_tail_9883888_main.json
