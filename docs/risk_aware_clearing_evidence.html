@@ -1,0 +1,896 @@
+<title>Risk-Aware Clearing Evidence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one report column (max ~880px) beside a sticky section rail on wide screens;
+   every table and chart sits in its own frame so only it can scroll sideways. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --ink: #111418;
+  --ink-2: #444d58;
+  --muted: #6c7581;
+  --rule: #dde2e8;
+  --rule-strong: #c3cad3;
+  --accent: #1b5fae;
+  --accent-wash: #e7eff9;
+  --series: #2a78d6;
+  --series-wash: rgba(42,120,214,0.13);
+  --grid: #e6e9ee;
+  --axis: #c3cad3;
+  --ok: #0ca30c; --ok-ink: #006300; --ok-wash: #e6f4e6;
+  --warn: #fab219; --warn-ink: #6e4a00; --warn-wash: #fcf2da;
+  --bad: #d03b3b; --bad-ink: #9e2626; --bad-wash: #fae8e8;
+  --code-bg: #edf0f4;
+  --shadow: 0 6px 24px rgba(17,20,24,0.10);
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1114; --surface: #161a1f; --surface-2: #1b2026; --ink: #e8ebef; --ink-2: #b5bdc7; --muted: #8b94a0;
+    --rule: #2a3139; --rule-strong: #3b444f; --accent: #7fb0f0; --accent-wash: #18263a;
+    --series: #3987e5; --series-wash: rgba(57,135,229,0.22); --grid: #252b33; --axis: #3b444f;
+    --ok: #0ca30c; --ok-ink: #5fcf5f; --ok-wash: #132619; --warn: #fab219; --warn-ink: #f2c55e; --warn-wash: #2a2311;
+    --bad: #d03b3b; --bad-ink: #f19191; --bad-wash: #2e1718; --code-bg: #1e242b; --shadow: 0 6px 24px rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1114; --surface: #161a1f; --surface-2: #1b2026; --ink: #e8ebef; --ink-2: #b5bdc7; --muted: #8b94a0;
+  --rule: #2a3139; --rule-strong: #3b444f; --accent: #7fb0f0; --accent-wash: #18263a;
+  --series: #3987e5; --series-wash: rgba(57,135,229,0.22); --grid: #252b33; --axis: #3b444f;
+  --ok: #0ca30c; --ok-ink: #5fcf5f; --ok-wash: #132619; --warn: #fab219; --warn-ink: #f2c55e; --warn-wash: #2a2311;
+  --bad: #d03b3b; --bad-ink: #f19191; --bad-wash: #2e1718; --code-bg: #1e242b; --shadow: 0 6px 24px rgba(0,0,0,0.45);
+  color-scheme: dark;
+}
+html { scroll-padding-top: 20px; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 72px; }
+
+.masthead { display: grid; gap: 12px; padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font: 500 11.5px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 600 clamp(30px, 4.4vw, 42px)/1.08 var(--font-head); letter-spacing: -0.012em; text-wrap: balance; margin: 0; }
+.lede { margin: 0; max-width: 70ch; font-size: 16.5px; color: var(--ink-2); }
+.prov { margin: 0; font: 12px/1.65 var(--font-mono); color: var(--muted); max-width: 110ch; }
+.prov b { color: var(--ink-2); font-weight: 500; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.rail nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.rail a { color: var(--ink-2); text-decoration: none; font-size: 13.5px; line-height: 1.5; }
+.rail a:hover { color: var(--accent); }
+.rail .rail-label { display: none; }
+@media (min-width: 1080px) {
+  .layout { grid-template-columns: 188px minmax(0, 1fr); gap: 44px; }
+  .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; }
+  .rail nav { flex-direction: column; gap: 9px; padding-left: 12px; border-left: 1px solid var(--rule); }
+  .rail .rail-label { display: block; font: 500 11px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+}
+main { min-width: 0; display: grid; gap: 64px; max-width: 900px; }
+section { display: grid; gap: 16px; min-width: 0; }
+.sub { display: grid; gap: 12px; min-width: 0; }
+h2 { font: 600 26px/1.15 var(--font-head); margin: 0; text-wrap: balance; letter-spacing: -0.005em; }
+h3 { font: 600 17.5px/1.3 var(--font-head); margin: 10px 0 0; text-wrap: balance; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+h4 { font: 600 14px/1.3 var(--font-body); margin: 4px 0 0; color: var(--ink); }
+p { margin: 0; max-width: 72ch; }
+.small { font-size: 13px; color: var(--ink-2); }
+.muted { color: var(--muted); }
+.id { font: 500 11.5px/1 var(--font-mono); padding: 4px 6px; border-radius: 4px; background: var(--code-bg); color: var(--ink-2); letter-spacing: .02em; white-space: nowrap; }
+code, .mono { font-family: var(--font-mono); font-size: .9em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+ul.tight { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; max-width: 74ch; }
+ul.tight li::marker { color: var(--muted); }
+.read { font-size: 14.5px; color: var(--ink-2); max-width: 74ch; }
+.read b { color: var(--ink); font-weight: 600; }
+
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.45; }
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+thead th { font: 600 12px/1.35 var(--font-body); color: var(--ink-2); background: var(--surface-2); vertical-align: bottom; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+tbody th { font-weight: 500; color: var(--ink); }
+td.n, th.n { text-align: right; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.ci { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.hl td, tr.hl th { background: var(--accent-wash); }
+td.wrap-cell { min-width: 220px; }
+.tbl-caption { font-size: 12.5px; color: var(--muted); padding: 8px 12px; border-top: 1px solid var(--rule); background: var(--surface-2); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; line-height: 1.2; padding: 3px 9px 3px 4px; border-radius: 999px; background: var(--ok-wash); color: var(--ink); white-space: nowrap; }
+.chip .g { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 10px/1 var(--font-body); color: #ffffff; background: var(--ok); flex: none; }
+.chip.warn { background: var(--warn-wash); }
+.chip.warn .g { background: var(--warn); color: #111418; }
+.chip.bad { background: var(--bad-wash); }
+.chip.bad .g { background: var(--bad); }
+.status-note { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+
+.eq { font: 13px/1.75 var(--font-mono); background: var(--code-bg); padding: 12px 14px; border-radius: 8px; overflow-x: auto; white-space: pre; color: var(--ink); }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+.facts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.facts > div:last-child { border-bottom: 0; }
+.facts dt { font: 600 12.5px/1.4 var(--font-body); color: var(--ink-2); }
+.facts dd { margin: 0; font-size: 13.5px; line-height: 1.55; min-width: 0; }
+@media (min-width: 680px) { .facts > div { grid-template-columns: 190px minmax(0, 1fr); gap: 16px; } }
+
+.note { display: grid; gap: 6px; background: var(--warn-wash); border-radius: 8px; padding: 12px 16px; }
+.note .note-h { display: flex; align-items: center; gap: 8px; font: 600 13px/1.3 var(--font-body); color: var(--warn-ink); }
+.note .note-h .g { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--warn); color: #111418; font: 700 10px/1 var(--font-body); }
+.note p, .note li { font-size: 13.5px; color: var(--ink); }
+
+.chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 10px; display: grid; gap: 8px; min-width: 0; }
+.chart-title { font: 600 13.5px/1.35 var(--font-body); }
+.chart-sub { font-size: 12px; color: var(--muted); margin-top: -4px; }
+.sm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 16px; }
+@media (min-width: 620px) { .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sm-cell { display: grid; gap: 2px; min-width: 0; }
+.sm-cell .chart-sub { margin-top: 0; }
+table.wide { min-width: 680px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg text { font-family: var(--font-mono); fill: var(--muted); }
+.chart svg .t-ink { fill: var(--ink-2); }
+.chart svg .grid { stroke: var(--grid); stroke-width: 1; }
+.chart svg .axis { stroke: var(--axis); stroke-width: 1; }
+.chart svg .ci { stroke: var(--series); stroke-opacity: .45; stroke-width: 1.5; }
+.chart svg .line { stroke: var(--series); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.chart svg .pt { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+.chart svg .pt.base { fill: var(--surface); stroke: var(--series); stroke-width: 2; }
+.chart svg .band { fill: var(--series-wash); }
+.chart svg .marker { stroke: var(--rule-strong); stroke-width: 1; }
+.chart svg .hit { fill: transparent; cursor: crosshair; }
+.chart svg .hit:focus { outline: none; }
+.chart svg .hit:focus-visible { fill: var(--series-wash); }
+.chart svg .hover-line { stroke: var(--rule-strong); stroke-width: 1; }
+.chart details { font-size: 12.5px; }
+.chart summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.chart details .tbl-wrap { margin-top: 8px; }
+
+.bar-cell { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.bar-track { position: relative; width: 110px; height: 10px; flex: none; }
+.bar-track::before { content: ""; position: absolute; inset: 4px 0; border-top: 1px solid var(--grid); }
+.bar { position: absolute; left: 0; top: 0; height: 10px; background: var(--series); border-radius: 0 4px 4px 0; }
+
+.tooltip { position: fixed; z-index: 30; pointer-events: none; min-width: 150px; max-width: 260px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 8px 10px; box-shadow: var(--shadow); font-size: 12px; line-height: 1.45; }
+.tooltip .tv { font: 600 14px/1.3 var(--font-mono); color: var(--ink); }
+.tooltip .tk { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tooltip .tk::before { content: ""; width: 12px; height: 2px; background: var(--series); border-radius: 1px; }
+.tooltip .tm { color: var(--muted); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sep { height: 1px; background: var(--rule); margin: 6px 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Risk-aware stochastic market clearing · paper evidence</div>
+    <h1>Risk-Aware Clearing Evidence</h1>
+    <p class="lede">Every experiment ready to cite, what each one supports, and the prices and modelling choices behind every number. All results are Gurobi runs on OSCAR. Status as of 2 December 2026.</p>
+    <p class="prov">branch <b>hrithik_final</b> · tail welfare <b>9883888</b> (main, 765 solves, 0 failed) and <b>9862345</b> (β = 0.99, start-up limit) · IM3, decentralisation, theory <b>9862348</b> (reproduces 9253564 bit for bit) · incomplete markets <b>9862318</b> · full record in <code>docs/EXPERIMENT_LOG.md</code></p>
+  </header>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Sections">
+      <div class="rail-label">Sections</div>
+      <nav>
+        <a href="#status">Where each claim stands</a>
+        <a href="#formulation">Shared formulation</a>
+        <a href="#tail">Tail welfare (synthetic)</a>
+        <a href="#im3">IM3 real-data instance</a>
+        <a href="#dec">Decentralisation</a>
+        <a href="#incomplete">Incomplete insurance</a>
+        <a href="#theory">Theory checks</a>
+        <a href="#before-quoting">Before quoting</a>
+      </nav>
+    </aside>
+
+    <main>
+      <!-- ================================================================ STATUS -->
+      <section id="status">
+        <h2>Where each claim stands</h2>
+        <p class="small">Brackets are 95% confidence intervals across paired seeds or replications. Money is in $ per delivery hour unless marked. Loss ℓ is negative social welfare, so a negative change in ℓ favours risk-aware clearing.</p>
+        <div class="tbl-wrap">
+          <table class="wide">
+            <thead><tr><th>Suite</th><th>What it supports</th><th>Headline</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <th>Tail welfare <span class="id">W0–W7</span><br><span class="muted small">synthetic, 30 seeds</span></th>
+                <td>Risk-aware clearing buys tail welfare, and buys more when supply is tail-heavy</td>
+                <td>+$6,147 [4,939, 7,356] of CVaR welfare, 30/30 seeds; +10.5% of the cost a day-ahead policy can move; costs $1,307 of expected welfare. Grows 2.5–5.6× with each of four tail-heaviness drivers.</td>
+                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span></td>
+              </tr>
+              <tr>
+                <th>Tail robustness<br><span class="muted small">β = 0.99; start-up limit</span></th>
+                <td>Same claim in a deeper tail, and with a physical commitment constraint</td>
+                <td>β = 0.99: +$21,409 [17,166, 25,652], 15/15 seeds. Start-up limit: +$8,991 [6,744, 11,238], and unserved energy falls in 29/30 seeds.</td>
+                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span><span class="status-note">start-up limit is an extension; report it separately</span></td>
+              </tr>
+              <tr>
+                <th>Value of insurance <span class="id">E1 E6</span><br><span class="muted small">IM3, WECC data</span></th>
+                <td>What completing the insurance market is worth</td>
+                <td>$32,786/h at δ = 0.1. Exactly linear in the deviation price: 12.225 $/MWh per unit δ. $1 of expected welfare buys $4.56 off the tail.</td>
+                <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">one draw; 92 distinct days; low-demand tail</span></td>
+              </tr>
+              <tr>
+                <th>Incidence, decarbonisation <span class="id">E2 E3</span></th>
+                <td>Who bears tail risk; the §9.2 decarbonisation claim</td>
+                <td>The load carries 99.1% of the tail-risk premium. As firm capacity retires the risk-aware day-ahead price falls further below the risk-neutral one (premium −1.16 → −19.05 $/MWh); the welfare value stays flat.</td>
+                <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">thermal exposure is zero by construction</span></td>
+              </tr>
+              <tr>
+                <th>Holdout, paired stats, seasons <span class="id">E4 E5</span></th>
+                <td>Generalisation to unseen days; the Table 1/3 re-reporting</td>
+                <td>Day-disjoint holdout: tail loss −211,623 ± 12,551, better in 30/30. Paired wins 30/30 at every ε. Value positive in all four season-hours ($0.39–1.22/MWh).</td>
+                <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">E4 test re-picks renewable buses; fix and re-run</span></td>
+              </tr>
+              <tr>
+                <th>Decentralisation <span class="id">D1–D5</span><br><span class="muted small">synthetic, S = 500</span></th>
+                <td>Theorems 6–9, Eq. (94), (95), (109), (113), (121), Remark 10</td>
+                <td>With insurance the planner's allocation is agent-optimal to 2.2e-15. Without it Eq. (94) fails by 1.5e-2 and allocations move by 219 MW.</td>
+                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span><span class="status-note">print the ε = 1 row as "—"</span></td>
+              </tr>
+              <tr>
+                <th>Incomplete insurance <span class="id">I0–I9</span><br><span class="muted small">IM3</span></th>
+                <td>Theorem 6 is sufficient, not necessary; which contracts restore decentralisation</td>
+                <td>Energy-only gap Δ = $50,809/h. One swap on total system loss closes it. RT-price options make the schedule an equilibrium (U = $3.6/h) yet leave 19% of Δ.</td>
+                <td><span class="chip warn"><span class="g" aria-hidden="true">!</span>Ready, with caveat</span><span class="status-note">one draw; swap position sizes not stored</span></td>
+              </tr>
+              <tr>
+                <th>Theory checks <span class="id">T1–T11</span></th>
+                <td>Eq. (67)–(70), (107), (111)–(113), Theorem 9, Remark 11</td>
+                <td>Four printed errors confirmed and fixed in code (T1–T4). Theorem 9 and Remark 11 verified. Three missing hypotheses (T9–T11).</td>
+                <td><span class="chip"><span class="g" aria-hidden="true">✓</span>Ready</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ FORMULATION -->
+      <section id="formulation">
+        <h2>Shared formulation and prices</h2>
+        <p>Every experiment clears the same two-stage market: day-ahead quantities first, then real-time recourse in each scenario ω, with deviations from the day-ahead schedule charged at α⁺ (up) and α⁻ (down). The planner minimises a mean-CVaR risk measure of the welfare loss.</p>
+        <div class="eq" role="math" aria-label="Scenario loss, constraints, risk measure and prices">ℓ(ω) = Σᵢ [ cᵢGᵢ(ω) + αᵢ⁺(Gᵢ(ω) − gᵢ)⁺ + αᵢ⁻(gᵢ − Gᵢ(ω))⁺ ] − v·D(ω) + α_d⁺(D(ω) − d)⁺ + α_d⁻(d − D(ω))⁺
+s.t.  Σd = Σg,   ΣD(ω) − Σd = ΣG(ω) − Σg,   0 ≤ G(ω) ≤ ḡ(ω),   0 ≤ D(ω) ≤ d̄(ω)          one bus in every instance
+ρ_RA[ℓ] = (1 − ε)·E_ρ[ℓ] + ε·CVaR_β[ℓ]          CVaR in Rockafellar–Uryasev form, one shortfall per scenario
+ρ̃_ω = (1 − ε)ρ_ω + γ_ω,  Σ_ω ρ̃_ω = 1            ρ_ω = scenario probability, γ_ω = dual of its CVaR shortfall
+p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (Arrow–Debreu insurance price)</div>
+        <p class="small">Marginal cost c is charged on real-time output, so day-ahead quantities matter only through the deviation charges. The load's bid v is the VOLL, with no separate shortage penalty: unserved demand costs its lost value v·(d̄ − D). Deviation prices differ by instance. IM3 and D1–D5 use symmetric α⁺ = α⁻ = δ·c with δ = 0.1, so the load pays $100/MWh. The tail suite uses asymmetric thermal prices (α⁺ = 1.0·c, α⁻ = 0.4·c) and $50/MWh for the load.</p>
+        <ul class="tight">
+          <li><b>Policies compared.</b> Risk-neutral stochastic (ε = 0) against risk-aware (ε = 0.3, β = 0.95; ε = 0.1 in D1–D5). The tail suite also reports a deterministic policy that clears on expected supply and never sees the scenario set.</li>
+          <li><b>Prices are duals, as corrected.</b> An earlier version divided real-time prices by ρ_ω + γ_ω, which under-reported them by exactly (1 − ε) off the tail. Fixed on 2026-11-04. Every price on this page uses ρ̃.</li>
+          <li><b>Consistency holds under ρ̃, not ρ.</b> In the tail suite p₀ = $285.05/MWh against E<sub>ρ̃</sub>[Π] = $285.37 and E<sub>ρ</sub>[Π] = $126.43 (mean of 30 seeds; largest gap $1.06).</li>
+          <li><b>Solver.</b> Gurobi barrier through cvxpy on OSCAR. The tail suite falls back from BarConvTol 1e-12 to 1e-9 to 1e-8 with crossover on an iteration limit only. A licence guard now aborts a run instead of skipping instances (after job 9862345 lost its headline stage).</li>
+          <li><b>Statistics.</b> Differences are paired on the seed (tail suite) or the replication (E4, E5): mean, Student-t 95% CI, paired t-test p, Wilcoxon signed-rank p, and the share of seeds that improve.</li>
+        </ul>
+      </section>
+
+      <!-- ================================================================ TAIL -->
+      <section id="tail">
+        <h2>Tail welfare on a synthetic scarce system</h2>
+        <p>This instance carries the scarcity story. Thermal capacity fails in correlated outages and renewables collapse together, so the β-tail is a genuine shortage. Main run: job 9883888, 30 paired seeds (2025–2054), S = 500 scenarios each, ε = 0.3, β = 0.95, 765 solves, none failed. Sweeps use the first 15 seeds.</p>
+
+        <div class="sub">
+          <h3>Assumptions and prices</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Resource</th><th class="n">Units × MW</th><th class="n">Marginal cost c</th><th class="n">α⁺ (ramp up)</th><th class="n">α⁻ (back down)</th></tr></thead>
+              <tbody>
+                <tr><th>Wind</th><td class="n">5 × 167.1</td><td class="n">U(0, 2)</td><td class="n">0.50</td><td class="n">0.50</td></tr>
+                <tr><th>Solar</th><td class="n">4 × 179.0</td><td class="n">U(0, 2)</td><td class="n">0.50</td><td class="n">0.50</td></tr>
+                <tr><th>CCGT</th><td class="n">4 × 201.6</td><td class="n">U(28, 45)</td><td class="n">1.0·c = 28–45</td><td class="n">0.4·c = 11.2–18</td></tr>
+                <tr><th>Peaker</th><td class="n">3 × 104.5</td><td class="n">U(65, 110)</td><td class="n">1.0·c = 65–110</td><td class="n">0.4·c = 26–44</td></tr>
+                <tr class="hl"><th>Load</th><td class="n">1, mean 1,000</td><td class="n">bid v = VOLL = 1,000</td><td class="n">50</td><td class="n">50</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">$/MWh. Costs are drawn once per seed and are the same in every scenario. Every α has a floor of $0.50, which is why renewables sit at 0.50. The load's deviation price is 0.05·VOLL. W2 varies α⁺/c with α⁻ held at 0.4·c. W4 varies VOLL, which moves the load bid and its deviation price (10–250) with it. There are no curtailment, start-up, reserve or network costs.</div>
+          </div>
+          <dl class="facts">
+            <div><dt>System</dt><dd>One bus, one delivery snapshot, 16 generators and one aggregate load. Thermal nameplate is adequacy × mean demand = 1.12 × 1,000 = 1,120 MW, split 72% CCGT and 28% peakers. Renewable nameplate (1,552 MW) is sized so renewables would cover 45% of mean demand at calm-weather capacity factors (wind 0.35, solar 0.22; 65/35 energy split). The 45% is a design target; the realised share is not recorded.</dd></div>
+            <div><dt>Scenarios</dt><dd>S = 500 per seed, all drawn from one random stream, so every policy sees identical data. Probabilities are Dirichlet(3, …, 3): near-uniform (about 0.002 each, CV 0.58), not equal.</dd></div>
+            <div><dt>Weather regime</dt><dd>Each scenario is stressed with probability 0.12. A weather factor z ~ N(−1.9, 1.05²) when stressed, N(0, 1) when calm, drives renewables and demand together.</dd></div>
+            <div><dt>Renewables</dt><dd>Gaussian copula. Latent = ρ·z + 0.35·(cross factor) + independent noise, with ρ = 0.80 for wind and 0.70 for solar. Capacity factor is the Beta quantile with mean/sd 0.35/0.22 (wind) and 0.22/0.16 (solar). W7 sweeps the wind ρ; its base 0.80 is not one of the sweep levels. At 0.98 the noise term floors at zero, so the wind marginal departs from the target Beta.</dd></div>
+            <div><dt>Demand</dt><dd>1,000 × clip(1 − 0.048·z + N(0, 0.03²), 0.55, 1.45): bad weather raises demand while it cuts renewables.</dd></div>
+            <div><dt>Thermal outages</dt><dd>Each of the 7 units is out independently with probability 0.05. In a stressed scenario a common-mode event (probability 0.30) also removes a contiguous block of 2 units. Renewables have no outages.</dd></div>
+            <div><dt>Realised (30 seeds)</dt><dd>corr(demand, renewables) −0.77; net load p95/p50 1.67 and p99/p50 1.81; 5th-percentile renewable capacity factor 0.031; physical shortfall in 8.0% of scenarios; expected shortfall 13.1 MW.</dd></div>
+            <div><dt>Constraints</dt><dd>Both planners use the shared constraints with g, d ≥ 0, plus the T10 cap g ≤ max<sub>ω</sub> ḡ(ω), d ≤ max<sub>ω</sub> d̄(ω), which is outside Eq. (63)–(65). On the 60-scenario reference instance the cap changes ρ<sub>RA</sub> by 1.5e-6 (relative). The deterministic policy clears on expected capacity and demand with no recourse.</dd></div>
+            <div><dt>Scoring</dt><dd>In-sample. Each policy's (g, d) is fixed and real time is re-solved on the same 500 scenarios. Solver: Gurobi 14.0.0 barrier, crossover off, tolerances 1e-9, BarConvTol 1e-12.</dd></div>
+            <div><dt>Metrics</dt><dd>Gain Δ = CVaR<sub>β</sub>[welfare] under risk-aware minus risk-neutral. Tail cost is the probability-weighted mean, over the baseline's β-tail, of energy + deviation + load-deviation cost + VOLL × unserved. Reachable cost is tail cost minus the VOLL × unserved part. $/MWh divides Δ by expected served energy. W7's p_stress and common-mode sweeps redraw marginal costs between levels; the other sweeps use common random numbers.</dd></div>
+          </dl>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W0</span>A ceiling on every result</h3>
+          <p class="read">Unserved energy is the same under every policy: max |ΔCVaR<sub>0.95</sub>[unserved]| = 1.0e-10 MW on a 236 MW base. With VOLL far above marginal cost the planner always serves the physical maximum, so shedding is fixed by the scenario. <b>76.4% of tail cost is unserved energy × VOLL and no day-ahead policy can touch it.</b> A gain quoted as X% of tail cost is 4.24·X% of the cost the policy can move ($56,309 of $243,093).</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W1</span>Headline, paired over 30 seeds</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Risk-aware against</th><th class="n">Risk-neutral stochastic</th><th class="n">Deterministic</th></tr></thead>
+              <tbody>
+                <tr class="hl"><th>CVaR welfare gain, $/h</th><td class="n">+6,147 <span class="muted">[4,939, 7,356]</span></td><td class="n">+8,431 <span class="muted">[7,099, 9,763]</span></td></tr>
+                <tr><th>% of reachable cost</th><td class="n">+10.48 <span class="muted">[8.89, 12.06]</span></td><td class="n">—</td></tr>
+                <tr><th>% of tail cost</th><td class="n">+2.45 <span class="muted">[2.08, 2.81]</span></td><td class="n">+3.22 <span class="muted">[2.84, 3.60]</span></td></tr>
+                <tr><th>% of baseline CVaR welfare</th><td class="n">+0.80 <span class="muted">[0.64, 0.97]</span></td><td class="n">+1.10 <span class="muted">[0.92, 1.29]</span></td></tr>
+                <tr><th>$/MWh served</th><td class="n">+6.16 <span class="muted">[4.95, 7.37]</span></td><td class="n">+8.45 <span class="muted">[7.11, 9.79]</span></td></tr>
+                <tr><th>Expected-welfare change, $/h</th><td class="n">−1,307 <span class="muted">[−1,563, −1,051]</span></td><td class="n">+248 <span class="muted">[−31, +527]</span></td></tr>
+                <tr><th>Seeds improved</th><td class="n">30/30 · t p = 2.7e-11 · Wilcoxon p = 1.9e-9</td><td class="n">30/30</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Every $1 of expected welfare given up buys $4.70 of CVaR welfare. The 29 seeds shared with job 9283898 reproduce exactly; seed 2037 now solves.</div>
+          </div>
+          <p class="read"><b>Prices.</b> Day-ahead p₀ averages $136.89/MWh under risk-neutral clearing (range 113–170 across seeds) and $285.05/MWh under risk-aware clearing (207–341). Real-time prices exist in all 500 scenarios of every seed, as they must for ε &lt; 1.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W2</span>Mechanism: deviation-price asymmetry</h3>
+          <div class="chart" id="chart-w2">
+            <div class="chart-title">CVaR welfare gain against α⁺/mc, with α⁻ fixed at 0.4·mc</div>
+            <div class="chart-sub">$/h, mean of 15 paired seeds with 95% CI; every seed improves at every level</div>
+            <div class="plot"></div>
+            <details><summary>Show data</summary><div class="tbl-wrap"><table class="data"></table></div></details>
+          </div>
+          <p class="read">At the exact symmetric point (α⁺ = α⁻ = 0.4·mc) the gain is <b>$2,277 [2,112, 2,441]</b>: CVaR re-positions the day-ahead quantile even with symmetric prices. From there it rises monotonically to $9,838 at α⁺ = 4·mc. If that re-positioning part stays constant in α⁺, 40% of the base gain needs no asymmetry and 60% is the asymmetry channel. That split is a reading, not a measured decomposition. Left of 0.4 the asymmetry is reversed and the gain is not monotone, so level 0 is not a null.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W3</span><span class="id">W4</span>Adequacy and VOLL</h3>
+          <div class="two">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Adequacy</th><th class="n">Gain $/h</th><th>95% CI</th></tr></thead>
+                <tbody>
+                  <tr><th>0.95</th><td class="n">9,020</td><td class="ci">[7,632, 10,408]</td></tr>
+                  <tr><th>1.00</th><td class="n">9,366</td><td class="ci">[7,656, 11,077]</td></tr>
+                  <tr><th>1.05</th><td class="n">8,474</td><td class="ci">[6,263, 10,684]</td></tr>
+                  <tr class="hl"><th>1.12 base</th><td class="n">5,666</td><td class="ci">[3,872, 7,460]</td></tr>
+                  <tr><th>1.20</th><td class="n">3,750</td><td class="ci">[2,343, 5,157]</td></tr>
+                  <tr><th>1.30</th><td class="n">3,103</td><td class="ci">[2,619, 3,588]</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">Thermal nameplate ÷ mean demand. Peaks near 1.0 and decays as capacity becomes abundant. Claim only the decay.</div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>VOLL $/MWh</th><th class="n">Gain $/h</th><th class="n">$/MWh</th><th class="n">% tail</th></tr></thead>
+                <tbody>
+                  <tr><th>200</th><td class="n">14,772</td><td class="n">14.93</td><td class="n">12.85</td></tr>
+                  <tr><th>500</th><td class="n">8,351</td><td class="n">8.36</td><td class="n">4.83</td></tr>
+                  <tr class="hl"><th>1,000 base</th><td class="n">5,666</td><td class="n">5.67</td><td class="n">2.32</td></tr>
+                  <tr><th>2,000</th><td class="n">6,056</td><td class="n">6.06</td><td class="n">1.59</td></tr>
+                  <tr><th>5,000</th><td class="n">11,072</td><td class="n">11.09</td><td class="n">1.37</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">U-shaped, not flat. Positive at every VOLL and largest at the lowest, so it is not a high-VOLL artefact.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W5</span>Where the tail gain comes from</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Tail-loss component (30 seeds)</th><th class="n">Risk-neutral</th><th class="n">Risk-aware</th><th class="n">Change</th></tr></thead>
+              <tbody>
+                <tr><th>Energy cost</th><td class="n">26,810.5</td><td class="n">25,706.5</td><td class="n">−1,104.0</td></tr>
+                <tr class="hl"><th>Upward deviation (dev_up)</th><td class="n">13,591.7</td><td class="n">7,862.2</td><td class="n">−5,729.5</td></tr>
+                <tr><th>Downward deviation (dev_dn)</th><td class="n">7,432.3</td><td class="n">8,688.2</td><td class="n">+1,255.8</td></tr>
+                <tr><th>Load deviation</th><td class="n">8,474.9</td><td class="n">6,816.4</td><td class="n">−1,658.5</td></tr>
+                <tr><th>− Value of served load</th><td class="n">−833,152.7</td><td class="n">−832,162.8</td><td class="n">+989.9</td></tr>
+                <tr><th>= Tail loss</th><td class="n">−776,843.3</td><td class="n">−783,089.5</td><td class="n">−6,246.2</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Each policy is conditioned on its own β-tail, so only the total is a clean comparison. The gain is mostly cheaper upward adjustment in the tail.</div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W6</span>Risk–return frontier</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>ε</th><th class="n">ΔE[welfare]</th><th class="n">ΔCVaR[welfare]</th><th class="n">CVaR bought per $ of E</th><th class="n">p₀ $/MWh</th></tr></thead>
+              <tbody>
+                <tr><th>0</th><td class="n">0</td><td class="n">0</td><td class="n">—</td><td class="n">138.39</td></tr>
+                <tr><th>0.1</th><td class="n">−89</td><td class="n">+1,591</td><td class="n">17.8</td><td class="n">187.59</td></tr>
+                <tr><th>0.2</th><td class="n">−422</td><td class="n">+3,474</td><td class="n">8.2</td><td class="n">235.74</td></tr>
+                <tr class="hl"><th>0.3</th><td class="n">−1,166</td><td class="n">+5,666</td><td class="n">4.9</td><td class="n">280.29</td></tr>
+                <tr><th>0.5</th><td class="n">−4,126</td><td class="n">+10,143</td><td class="n">2.5</td><td class="n">370.23</td></tr>
+                <tr><th>0.7</th><td class="n">−7,028</td><td class="n">+12,213</td><td class="n">1.7</td><td class="n">465.35</td></tr>
+                <tr><th>0.9</th><td class="n">−8,536</td><td class="n">+12,642</td><td class="n">1.5</td><td class="n">551.22</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">15 seeds. Concave: each step in ε buys less tail welfare per dollar of expected welfare, and the day-ahead price rises 4×. ε = 1 is excluded because real-time prices do not exist off the tail there (T11).</div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">W7</span>The central claim: tail-heavy supply, larger gain</h3>
+          <div class="chart" id="chart-w7">
+            <div class="chart-title">CVaR welfare gain as each driver makes supply more tail-heavy</div>
+            <div class="chart-sub">$/h, mean of 15 paired seeds with 95% CI; shared y-axis; hollow point is the base configuration</div>
+            <div class="sm-grid plot"></div>
+            <details><summary>Show data</summary><div class="tbl-wrap"><table class="data"></table></div></details>
+          </div>
+          <p class="read">Four independent physical drivers all move the gain the same way. Spearman correlation between tail-heaviness and the gain is <b>+1.0 for all four</b>, and +0.8 to +0.9 for the gain as a share of reachable cost. The gain grows 4.4× (stress probability), 2.8× (stress depth), 2.5× (wind correlation) and 5.6× (common-mode outages). The wind-correlation row was contaminated in job 9283898 (one cell had 4 of 15 seeds); it is clean now.</p>
+        </div>
+
+        <div class="sub">
+          <h3>Robustness: a deeper tail, and a start-up limit</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th></th><th class="n">β = 0.99 (15 seeds)</th><th class="n">Start-up limit (30 seeds)</th></tr></thead>
+              <tbody>
+                <tr class="hl"><th>CVaR welfare gain, $/h</th><td class="n">+21,409 <span class="muted">[17,166, 25,652]</span></td><td class="n">+8,991 <span class="muted">[6,744, 11,238]</span></td></tr>
+                <tr><th>% of tail cost</th><td class="n">+4.50 <span class="muted">[3.60, 5.40]</span></td><td class="n">+3.63 <span class="muted">[2.78, 4.47]</span></td></tr>
+                <tr><th>Expected-welfare change</th><td class="n">−3,641 <span class="muted">[−4,379, −2,903]</span></td><td class="n">−336 <span class="muted">[−459, −213]</span></td></tr>
+                <tr><th>Seeds improved</th><td class="n">15/15</td><td class="n">29/30</td></tr>
+                <tr><th>Unserved energy</th><td class="n">policy-invariant (1.7e-13 MW)</td><td class="n">lower in 29/30 seeds, −18.8 MW mean</td></tr>
+                <tr><th>Gain at α⁺/mc = 0 / 0.5 / 1 / 2 / 4</th><td class="n">1,829 / 7,567 / 21,409 / 24,526 / 24,924</td><td class="n">8,520 / 8,516 / 8,416 / 8,122 / 8,045</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Job 9862345. The start-up limit adds G<sub>i</sub>(ω) − g<sub>i</sub> ≤ 0.03·capacity<sub>i</sub>, beyond Eq. (63)–(65); a positive control confirmed it binds (+3,238 on a 60-scenario instance). With it the gain comes from serving more load in the tail (+$9,677 of value), and the asymmetry sweep goes flat. Two channels: report them separately.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ IM3 -->
+      <section id="im3">
+        <h2>IM3 GO-WEST: real Western Interconnection data</h2>
+        <p>Real fleet, real load and renewable shapes from the IM3 GO-WEST dataset, cleared at one delivery hour. Headline configuration: summer, 18:00, S = 500, ε = 0.3, β = 0.95, seed 2025 (job 9862348, identical to job 9253564).</p>
+
+        <div class="sub">
+          <h3>Assumptions and prices</h3>
+          <dl class="facts">
+            <div><dt>Data</dt><dd>IM3 GO-WEST nodal files in <code>dataset/IM-3-GO-WEST</code>. Hourly load, solar and wind output for 125 buses (8,760 rows, treated as a non-leap year; the files do not state the year) and 280 thermal units with bus, fuel, capacity and heat rate. Solar and wind files are MW output, used directly as available capacity.</dd></div>
+            <div><dt>Scenario</dt><dd>One calendar day's values at the delivery hour (18:00 is row 18 of each day). Across scenarios the 12 selected renewable buses and the system load vary. Thermal capacity (no outages) and all prices are constant.</dd></div>
+            <div><dt>Day pools</dt><dd>Summer is June–August, 92 days. Winter is January–February plus December of the same data year, 90 days. S days are drawn with replacement (seed 2025) at equal probability 1/S.</dd></div>
+            <div><dt>Fleet</dt><dd>The top 6 solar and top 6 wind buses by mean output at the drawn hours (mean 6,510 MW available, 15.1% of available capacity). The 6 largest thermal buses, 36,733 MW, each aggregated with summed capacity and capacity-weighted cost, and labelled by its largest unit's fuel. 18 generators and one load make 19 agents, on a copper plate.</dd></div>
+            <div><dt>Load level</dt><dd>The WECC load shape is kept and its level scaled so that firm thermal = 1.15 × the drawn peak: ×0.2363 at summer 18:00 (peak 31,942 MW, mean 26,818 MW). Each season-hour is scaled separately: 0.3193 at summer 08:00, 0.3259 at winter 18:00, 0.3274 at winter 08:00.</dd></div>
+            <div><dt>Marginal cost</dt><dd>Heat rate × fuel price + VOM. Fuel: gas $3.00, coal $2.30, nuclear $0.65 per MMBtu (declared 2023-style parameters, not data). VOM: $2.00, $4.50, $2.40 per MWh. Heat rates are floored at 6.40, 8.80 and 10.40 MMBtu/MWh, and 270 of 280 units sit at the floor. Unit costs come out at gas $21.20, coal $24.74–26.27 and nuclear $9.16. Renewables pay VOM only (solar $0.50, wind $1.50) plus a 0.001-per-agent tie-break. Curtailment is free.</dd></div>
+            <div><dt>Load and deviations</dt><dd>The load bids v = VOLL = $1,000/MWh, so it is inelastic in effect (every offer is at most $23.27). α⁺ = α⁻ = δ × own valuation with δ = 0.1; E6 sweeps δ from 0.02 to 0.40. Shedding 1 MWh below the day-ahead schedule costs v + α = $1,100.</dd></div>
+            <div><dt>Solver</dt><dd>Gurobi defaults through cvxpy. Day-ahead quantities are free in sign; I0 checks they come out ≥ 0.</dd></div>
+          </dl>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Agent (bus)</th><th>Composition</th><th class="n">MW</th><th class="n">mc $/MWh</th><th class="n">α± $/MWh</th></tr></thead>
+              <tbody>
+                <tr><th>6 solar buses</th><td>261331, 204901, 400041, 500241, 252891, 284011</td><td class="n" rowspan="2">6,510 mean</td><td class="n">0.50–0.51</td><td class="n">0.050</td></tr>
+                <tr><th>6 wind buses</th><td>252891, 211211, 100931, 605141, 606631, 530021</td><td class="n">1.51</td><td class="n">0.151</td></tr>
+                <tr><th>500991 "BIT"</th><td>3,927 coal (6 units) + 2,995 gas (5)</td><td class="n">6,922.3</td><td class="n">23.27</td><td class="n">2.327</td></tr>
+                <tr><th>605141 "NG"</th><td>4,475 gas (10) + 2,363 coal (6)</td><td class="n">6,837.6</td><td class="n">22.46</td><td class="n">2.246</td></tr>
+                <tr><th>408441 "NUC"</th><td>4,210 nuclear (1) + 2,532 gas (2)</td><td class="n">6,742.1</td><td class="n">13.70</td><td class="n">1.370</td></tr>
+                <tr><th>261001 "NG"</th><td>6,522 gas (7)</td><td class="n">6,521.7</td><td class="n">21.22</td><td class="n">2.122</td></tr>
+                <tr><th>403691 "NG"</th><td>3,689 gas (4) + 1,219 coal (2)</td><td class="n">4,908.6</td><td class="n">22.10</td><td class="n">2.210</td></tr>
+                <tr><th>261331 "NUC"</th><td>2,323 nuclear (1) + 2,478 gas (5)</td><td class="n">4,800.5</td><td class="n">15.39</td><td class="n">1.539</td></tr>
+                <tr class="hl"><th>1 load</th><td>WECC load shape, level scaled ×0.2363</td><td class="n">26,818 mean</td><td class="n">VOLL 1,000</td><td class="n">100.00</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Thermal: 36,733 MW in six buses, labelled by the fuel of the largest unit, at capacity-weighted mc. All 224 gas units sit at the 6.40 MMBtu/MWh heat-rate floor, so every gas unit costs $21.20/MWh. α± = δ × own valuation with δ = 0.1, so the load's deviation price is 43× the most expensive generator's.</div>
+          </div>
+        </div>
+
+        <div class="note" role="note">
+          <div class="note-h"><span class="g" aria-hidden="true">!</span>Read this before quoting any IM3 tail number</div>
+          <ul class="tight">
+            <li><b>The instance is never scarce.</b> Load is scaled so firm thermal is 1.15 × peak demand: 0 of 500 scenarios short, minimum reserve 4,791 MW. Unserved energy is identically zero under both policies.</li>
+            <li><b>The welfare tail is the low-demand tail.</b> Loss = cost − VOLL·demand, so ℓ tracks −demand (corr −0.9999). The β = 0.95 tail is the quietest summer evenings: demand at the 2.2nd percentile, renewables at the 88.7th.</li>
+            <li><b>So the mechanism is positioning.</b> The day-ahead load commitment moves from the median (27,484 MW) to the 27.6th percentile (25,309 MW), and quiet evenings pay smaller deviation charges. A one-dimensional model reproduces ΔE and ΔCVaR within 3.3%.</li>
+            <li><b>500 scenarios are 92 distinct days</b> (June–August, drawn with replacement, each day 1–10 times). The β-tail is about five evenings. E1, E2, E3, E6 and I0–I9 are single draws with no error bars; only E4 and E5 are replicated.</li>
+          </ul>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">E1</span><span class="id">E6</span>Value of completing the insurance market</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Summer, 18:00</th><th class="n">Risk-neutral commitment</th><th class="n">Risk-aware commitment</th><th class="n">Difference</th></tr></thead>
+              <tbody>
+                <tr class="hl"><th>ρ<sub>RA</sub>[ℓ], $/h</th><td class="n">−24,160,418</td><td class="n">−24,193,204</td><td class="n">−32,786</td></tr>
+                <tr><th>E[ℓ], $/h</th><td class="n">−26,223,388</td><td class="n">−26,174,392</td><td class="n">+48,996</td></tr>
+                <tr><th>CVaR<sub>0.95</sub>[ℓ], $/h</th><td class="n">−19,346,821</td><td class="n">−19,570,430</td><td class="n">−223,610</td></tr>
+                <tr><th>Day-ahead price p₀, $/MWh</th><td class="n">21.82</td><td class="n">20.66</td><td class="n">−1.16</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">E1 at δ = 0.1: $32,786/h = $1.2225/MWh served = 5.5% of system cost (E[ℓ] + VOLL·E[demand] = $594,533/h).</div>
+          </div>
+          <p class="read"><b>E6: quote the slope, not the level.</b> Across δ = 0.02 to 0.40 the value is 12.2253 × δ $/MWh to within 0.000%, and the tail saving is 2,236,098 × δ $/h exactly. The δ-free invariant is the exchange rate: <b>every $1 of expected welfare given up buys $4.56 off the tail</b>, independent of δ.</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">E2</span><span class="id">E3</span>Incidence and decarbonisation</h3>
+          <p class="read"><b>E2.</b> Own tail-risk premium π<sub>k</sub> = Σ(q − ρ)L<sub>k</sub>: load +$1,998,712/h, wind −$8,529, gas buses −$6,207, solar −$2,787, coal and nuclear buses exactly 0. The load is the natural buyer of cover (99.1% of the premium); renewables sell it. Thermal π = 0 because thermal capacity never varies across scenarios in this dataset. The rows are thermal buses, not fuels.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>E3: renewable share at fixed 43,243 MW total</th><th class="n">Firm MW</th><th class="n">Value $/MWh</th><th class="n">p₀ RN</th><th class="n">p₀ RA</th><th class="n">Risk premium</th></tr></thead>
+              <tbody>
+                <tr><th>15%</th><td class="n">36,757</td><td class="n">1.2227</td><td class="n">21.82</td><td class="n">20.66</td><td class="n">−1.16</td></tr>
+                <tr><th>30%</th><td class="n">30,270</td><td class="n">1.2426</td><td class="n">20.46</td><td class="n">18.73</td><td class="n">−1.73</td></tr>
+                <tr><th>45%</th><td class="n">23,784</td><td class="n">1.2375</td><td class="n">16.97</td><td class="n">12.78</td><td class="n">−4.19</td></tr>
+                <tr><th>60%</th><td class="n">17,297</td><td class="n">1.2156</td><td class="n">22.87</td><td class="n">16.59</td><td class="n">−6.28</td></tr>
+                <tr class="hl"><th>75%</th><td class="n">10,811</td><td class="n">1.1698</td><td class="n">50.97</td><td class="n">31.91</td><td class="n">−19.05</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Thermal retires as renewables enter. The welfare value is flat (factor 0.96), a null result to report. The day-ahead risk premium p₀<sup>RA</sup> − p₀<sup>RN</sup> grows 16.4× with no reversals: state the §9.2 claim in prices. It is negative because the IM3 tail is low demand.</div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">E4</span><span class="id">E5</span>Holdout, paired statistics, seasons</h3>
+          <div class="two">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>E4 held-out, RA − RN</th><th class="n">Mean ± 95% CI</th><th class="n">Better</th></tr></thead>
+                <tbody>
+                  <tr class="hl"><th>CVaR<sub>0.95</sub>[ℓ]</th><td class="n">−211,623 ± 12,551</td><td class="n">30/30</td></tr>
+                  <tr><th>ρ<sub>RA</sub>[ℓ]</th><td class="n">−22,251 ± 5,670</td><td class="n">27/30</td></tr>
+                  <tr><th>E[ℓ]</th><td class="n">+58,909 ± 8,199</td><td class="n">0/30</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">30 replications. The 92 days are split 46/46 afresh each time; train and test draw S = 400 from opposite halves with the same load scale. Shared days: 0. <b>Defect found 2 Dec:</b> the test instance re-selects its top renewable buses. The set differs from training in 25/30 replications and the agent-to-bus order in 30/30, so renewable commitments are scored against other buses' output. The error enters only through renewable deviation charges (α ≤ $0.151/MWh, against $100 for the load). It needs a fix and a re-run.</div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>E5 CVaR<sub>0.95</sub>[ℓ], paired</th><th class="n">Paired diff</th><th class="n">Wins</th></tr></thead>
+                <tbody>
+                  <tr><th>ε = 0.1</th><td class="n">−31,643 ± 4,765</td><td class="n">30/30</td></tr>
+                  <tr><th>ε = 0.3</th><td class="n">−226,622 ± 6,404</td><td class="n">30/30</td></tr>
+                  <tr><th>ε = 0.5</th><td class="n">−582,426 ± 20,533</td><td class="n">30/30</td></tr>
+                  <tr><th>ε = 1.0</th><td class="n">−638,748 ± 16,436</td><td class="n">30/30</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">S = 300, 30 replications, 95% bars. At ε = 0.1 the effect is smaller than either method's own unpaired bar (±113,483 and ±113,778). Paired, the bar is ±4,765, 0.15× the effect. Re-report Tables 1 and 3 as paired.</div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>E1 by season and hour</th><th class="n">Value $/h</th><th class="n">$/MWh</th><th class="n">p₀ RN → RA</th><th class="n">Distinct days</th></tr></thead>
+              <tbody>
+                <tr><th>Winter 08:00</th><td class="n">13,852</td><td class="n">0.4928</td><td class="n">22.18 → 22.11</td><td class="n">90</td></tr>
+                <tr><th>Winter 18:00</th><td class="n">11,473</td><td class="n">0.3904</td><td class="n">22.45 → 22.39</td><td class="n">90</td></tr>
+                <tr><th>Summer 08:00</th><td class="n">30,122</td><td class="n">1.1212</td><td class="n">21.37 → 20.94</td><td class="n">92</td></tr>
+                <tr class="hl"><th>Summer 18:00</th><td class="n">32,786</td><td class="n">1.2225</td><td class="n">21.82 → 20.66</td><td class="n">92</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">Positive everywhere, 2.5–3× larger in summer. The headline is the most favourable of the four: quote the range. At winter 18:00 solar output is exactly zero on all 90 days, so the six "solar" agents there have no capacity.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ DEC -->
+      <section id="dec">
+        <h2>Decentralisation with insurance <span class="id">D1–D5</span></h2>
+        <p>These run on the paper's synthetic <code>s_real10_mix</code> system, not on IM3: 10 generators and one load on one bus, S = 500 (seed 2025), Dirichlet(3) scenario probabilities, ε = 0.1, β = 0.95 (job 9862348).</p>
+        <ul class="tight">
+          <li><b>Unreliable generators (6).</b> mc ~ U[8, 14] with left-skewed capacities. A common shock hits them: mild with probability 0.20 (×0.60–0.85), severe with probability 0.10 (×0.15–0.40).</li>
+          <li><b>Reliable generators (4).</b> mc ~ U[35, 55] with tight, high capacities.</li>
+          <li><b>Load.</b> Demand ~ N(220, 10), plus 8–15 in a mild shock or 18–30 in a severe one, clipped to [190, 265]. Bid 1,000, α± = c/10. Units are not stated in the code; read them as MW.</li>
+          <li><b>Prices.</b> p₀ = $177.60/MWh against E<sub>ρ̃</sub>[Π] = 177.28 and E<sub>ρ</sub>[Π] = 103.04. 25 of 500 scenarios carry tail mass.</li>
+        </ul>
+        <div class="tbl-wrap">
+          <table class="wide">
+            <thead><tr><th>Test</th><th>Checks</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><th>D1 with insurance</th><td>Thm 6–8; Eq. (95), (109)</td><td>Planner allocation + constructed transfer is agent-optimal: (UM) gap <b>2.2e-15</b>. Market clears to 2.0e-10; γ<sub>k</sub> = γ to 1.7e-18. With Eq. (111)–(112) as printed the gap is 1.19.</td></tr>
+              <tr><th>D2 without insurance</th><td>§8.2.2, Eq. (94)</td><td>Eq. (94) fails: max |γ<sub>k</sub> − γ| = <b>1.5e-2</b>, allocations move up to 218.7 MW, agents' tail sets hold 21–29 scenarios against the planner's 25.</td></tr>
+              <tr><th>D3 transfers</th><td>Remarks 7–9; Eq. (113)</td><td>Slope 1 to 1.1e-16. Unreliable generators are net buyers of cover (−$9,426), reliable ones net sellers (+$9,875). Equal-share pooling sets every insured CVaR to −$16,348, which makes the load $142,932 worse: not Pareto-improving.</td></tr>
+              <tr><th>D4 heterogeneous β</th><td>Thm 9; Eq. (121)</td><td>β<sub>k</sub> ∈ {0.90, 0.95, 0.99}. Agents above β<sub>min</sub> hold a constant insured loss over the tail to 3.6e-12; equal-share would leave a spread of 4,500.</td></tr>
+              <tr><th>D5 risk weight</th><td>Remark 10</td><td>ε = 0 / 0.1 / 0.3 / 0.5 / 1: p₀ = 103.4 / 177.6 / 324.6 / 466.2 / 791.7 $/MWh while E[Π] stays near 100; tail premium 0 at ε = 0. The ε = 1 row is undefined off the tail (T11): print "—".</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ INCOMPLETE -->
+      <section id="incomplete">
+        <h2>Incomplete insurance markets <span class="id">I0–I9</span></h2>
+        <p>Same IM3 instance as E1 (summer 18:00, S = 500, ε = 0.3, β = 0.95). 19 agents: 6 solar, 6 wind, 6 thermal buses (1 coal-labelled, 3 gas, 2 nuclear) and the load. Four have a constant loss (the coal bus, one gas bus, both nuclear buses) and are trivially aligned. Job 9862318; every validation check passes.</p>
+        <div class="eq" role="math" aria-label="Definitions of the risk-sharing gap and the risk uplift">Δ(A) = min over clearing θ (Σθₖ = 0) of  Σₖ ρ(Lₖ* − Aθₖ) − ρ(ℓ*)      risk-sharing gap; ≥ 0, = 0 ⇔ decentralisable
+U(A) = Σₖ Vₖ^BR(A) − max over clearing θ of Σₖ fₖ(x*, θₖ)        risk uplift; 0 ≤ U ≤ Δ, = 0 ⇔ schedule is an equilibrium
+instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = agent k's loss at the planner's schedule and prices</div>
+
+        <div class="sub">
+          <h3><span class="id">I0</span>Validation on real data</h3>
+          <p class="read">Eq. (110) holds to 3.7e-9; E<sub>ρ̃</sub>[ℓ*] = ρ<sub>RA</sub>[ℓ*] to 1.5e-8; Σρ̃ = 1. With complete insurance Δ = −5.7e-6 and <b>U = 5.1e-5 $/h: Theorem 6 holds on IM3</b>. Fifteen proxy-revenue swaps (one per non-constant agent) give Δ = 2.3e-7, doing the job of 500 Arrow–Debreu securities (Proposition D).</p>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">I3</span>Standard contracts</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Instrument set</th><th class="n">J</th><th class="n">Rank</th><th class="n">Δ $/h</th><th>Share of Δ closed</th><th class="n">U $/h</th><th class="n">Agents with regret</th></tr></thead>
+              <tbody id="i3-body"></tbody>
+            </table>
+            <div class="tbl-caption">Energy-only U is 47% of Δ, tail certificate 16%, RT-price options 0.04%. Positions are bounded so each instrument pays at most 10·max|ℓ*| per scenario; since Δ ≥ 0, a zero found inside that box is a true zero.</div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3>What the suite shows</h3>
+          <ul class="tight">
+            <li><b>One contract is enough (I4).</b> Greedy design over 50 market instruments: a swap on total system loss ℓ* plus the bond takes Δ from 50,809 to 0 and U to 0. The run did not store position sizes; that is the obvious referee question.</li>
+            <li><b>Equilibrium is not efficient risk sharing (I5).</b> With five RT-price options every agent's regret is below $3.3/h, so the risk-aware schedule is an equilibrium. Wind and solar stay tail-misaligned ($6,747 and $2,706 of misalignment) and $9,453/h of risk sharing (19% of Δ) is lost.</li>
+            <li><b>Which securities matter (I1, I2).</b> Insuring the tail first closes Δ at 30 securities = |T⁺| + |T⁰|; random subsets need 475–500. König's theorem gives a lower bound of 20 for any working subset (minimum vertex cover, all on the tail side). Every non-constant generator is tail-misaligned; the load is strongly aligned. The Proposition E closed form matches the LP on 49/49 sets.</li>
+            <li><b>The bottleneck is span, not a counterparty (I7).</b> Letting the ISO hold the net position changes U by 0.00 for both the tail certificate and the price options.</li>
+            <li><b>Robust across ε, β, seasons (I6, I8).</b> Energy-only Δ is close to linear in ε (Δ/ε ≈ 161k–175k) and positive in every season-hour; exchange contracts and technology swaps close 100% in every case tested.</li>
+          </ul>
+          <div class="two">
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>ε, β</th><th class="n">Δ energy only</th><th class="n">Δ tail cert.</th><th class="n">U energy only</th></tr></thead>
+                <tbody>
+                  <tr><th>0.1, 0.95</th><td class="n">17,528</td><td class="n">3,575</td><td class="n">7,282</td></tr>
+                  <tr class="hl"><th>0.3, 0.95</th><td class="n">50,809</td><td class="n">10,731</td><td class="n">23,689</td></tr>
+                  <tr><th>0.5, 0.95</th><td class="n">80,425</td><td class="n">18,288</td><td class="n">35,702</td></tr>
+                  <tr><th>0.7, 0.95</th><td class="n">115,985</td><td class="n">26,647</td><td class="n">47,490</td></tr>
+                  <tr><th>0.9, 0.95</th><td class="n">145,225</td><td class="n">34,226</td><td class="n">53,147</td></tr>
+                  <tr><th>0.3, 0.90</th><td class="n">42,856</td><td class="n">7,382</td><td class="n">17,001</td></tr>
+                  <tr><th>0.3, 0.99</th><td class="n">59,488</td><td class="n">59,488</td><td class="n">32,607</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">I6, $/h. At β = 0.99 the whole tail is one day's copies, so the certificate degenerates to the bond.</div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Season, hour</th><th class="n">Δ energy only</th><th class="n">Δ tail cert.</th><th class="n">U energy only</th></tr></thead>
+                <tbody>
+                  <tr><th>Winter 08:00</th><td class="n">35,171</td><td class="n">7,521</td><td class="n">8,599</td></tr>
+                  <tr><th>Winter 18:00</th><td class="n">22,273</td><td class="n">137</td><td class="n">4,623</td></tr>
+                  <tr><th>Summer 08:00</th><td class="n">41,228</td><td class="n">4,000</td><td class="n">12,968</td></tr>
+                  <tr class="hl"><th>Summer 18:00</th><td class="n">50,809</td><td class="n">10,731</td><td class="n">23,689</td></tr>
+                </tbody>
+              </table>
+              <div class="tbl-caption">I8, $/h, ε = 0.3, β = 0.95. Δ(complete) = 0 in all four. Winter 18:00 has no solar output, so its six solar agents are idle.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub">
+          <h3><span class="id">I9</span>Is risk-aware clearing still worth it with incomplete insurance?</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Agents' ε</th><th class="n">E-welfare, RA − RN</th><th class="n">W(RA) − W(RN), complete</th><th class="n">Energy only</th><th class="n">Tail cert.</th><th class="n">Price options</th></tr></thead>
+              <tbody>
+                <tr><th>0.1</th><td class="n">−1,746</td><td class="n">+1,475</td><td class="n">+1,400 (94.9%)</td><td class="n">+1,436 (97.4%)</td><td class="n">+1,473 (99.9%)</td></tr>
+                <tr class="hl"><th>0.3</th><td class="n">−48,996</td><td class="n">+32,786</td><td class="n">+34,336 (104.7%)</td><td class="n">+32,665 (99.6%)</td><td class="n">+32,772 (100.0%)</td></tr>
+                <tr><th>0.5</th><td class="n">−355,522</td><td class="n">+144,765</td><td class="n">+151,606 (104.7%)</td><td class="n">+144,161 (99.6%)</td><td class="n">+156,273 (107.9%)</td></tr>
+                <tr><th>0.9</th><td class="n">−486,441</td><td class="n">+576,827</td><td class="n">+588,680 (102.1%)</td><td class="n">+574,431 (99.6%)</td><td class="n">+569,985 (98.8%)</td></tr>
+              </tbody>
+            </table>
+            <div class="tbl-caption">W<sub>A</sub>(x) = −min over clearing θ of Σ<sub>k</sub> ρ<sub>RA</sub>[L<sub>k</sub><sup>x</sup> − Aθ<sub>k</sub>]. Risk-aware wins under all 13 instrument sets at every ε. The complete column at ε = 0.3 reproduces E1 ($32,785.79). This scores allocations; it is not the welfare of an incomplete-market equilibrium.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ THEORY -->
+      <section id="theory">
+        <h2>Theory checks <span class="id">T1–T11</span></h2>
+        <p class="small">Adjudicated by <code>verify_theory.py</code> at ε = 0.1, 0.3, 0.5 (S = 200, Gurobi) and <code>verify_cvar_pricing.py</code>; each test passes only if the corrected statement is right. Details in <code>docs/THEORY_ERRATA.md</code>.</p>
+        <div class="tbl-wrap">
+          <table class="wide">
+            <thead><tr><th>Item</th><th>Where</th><th>Finding</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><th>T1 error</th><td>p. 19</td><td>Σ<sub>ω</sub> ρ̃<sub>ω</sub> = 1, not 1 + ε; ρ̃ is already a probability measure</td><td class="ci">measured 1.000000007</td></tr>
+              <tr><th>T2 error</th><td>p. 26</td><td>p₀ = λ, not λ/(1 + ε); this one reached the code and was fixed</td><td class="ci">old prices low by (1−ε)</td></tr>
+              <tr><th>T3, T4 error</th><td>Eq. (111)–(113)</td><td>Transfer sign is r = +L − ℓ/N − δ; the printed sign doubles exposure. Eq. (122) already uses the right sign.</td><td class="ci">6.1e-13 vs 1.2</td></tr>
+              <tr><th>T5 cleared</th><td>Eq. (122)</td><td>t* = Σt<sub>k</sub> is not circular: constant shifts of r are objective-neutral because Σρ̃ = 1</td><td class="ci">1.2e-15</td></tr>
+              <tr><th>T6, T7 typo</th><td>Eq. (68), (86); Lemma 5</td><td>Lagrangian needs t(Σγ − ε); Lemma 5 needs ε &gt; 0</td><td class="ci">algebra</td></tr>
+              <tr><th>T8 verified</th><td>Remark 11</td><td>Heterogeneous (ε<sub>k</sub>, β<sub>k</sub>) reduce to ε<sub>P</sub> = ε<sub>min</sub>, β<sub>P</sub> = φ<sub>min</sub>/(ε<sub>min</sub> + φ<sub>min</sub>); promotable to a result</td><td class="ci">β<sub>P</sub> = 0.957447; viol. 2.8e-9</td></tr>
+              <tr><th>T9 gap</th><td>Eq. (96)–(103)</td><td>The agent's insured program is flat in r at q = ρ̃; state (UM) as "attains the supremum"</td><td class="ci">LP unbounded w/o box</td></tr>
+              <tr><th>T10 gap</th><td>Eq. (63)–(65)</td><td>The agent's optimum exists only because α± &gt; 0; state it, or cap day-ahead quantities (the tail suite does)</td><td class="ci">slope −α</td></tr>
+              <tr><th>T11 gap</th><td>Eq. (107)</td><td>Needs ε &lt; 1: at ε = 1 only the (1 − β)S tail scenarios are priced and p₀ → VOLL</td><td class="ci">5/100 priced</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ BEFORE QUOTING -->
+      <section id="before-quoting">
+        <h2>Before quoting</h2>
+        <div class="two">
+          <div class="sub">
+            <h4>Do not claim</h4>
+            <ul class="tight">
+              <li>"Risk-aware clearing prevents lost load." Unserved energy is policy-invariant except under the start-up extension.</li>
+              <li>E1 as "0.136% of risk-adjusted welfare" (the denominator is gross VOLL value) or as "$287 M/yr" (ρ is not cash). Use 5.5% of system cost.</li>
+              <li>"Cuts the tail by $223,610/h" as a finding: it is 2,236,098 × δ. Quote the slope and the −4.56 exchange rate.</li>
+              <li>E2 rows as fuels. They are thermal buses with mixed fuels.</li>
+              <li>W3 "vanishes at both ends"; W4 "flat in VOLL"; W2 level 0 as a zero-asymmetry null.</li>
+              <li>E1's max|γ<sub>k</sub> − γ| = 0.012 as a misalignment measure: it includes constant-loss agents whose γ<sub>k</sub> is arbitrary.</li>
+              <li>IM3 tail numbers as scarcity events. Its tail is the quietest evenings.</li>
+            </ul>
+          </div>
+          <div class="sub">
+            <h4>Still open</h4>
+            <ul class="tight">
+              <li>E4: pin the training run's renewable bus lists in the test instance, then re-run E4 (about one hour).</li>
+              <li>I4: store the Δ-optimal portfolios and report swap position sizes.</li>
+              <li>I1 at the level of the 92 distinct days, so security counts are in days, not copies; name the T⁺ tail days (T⁰ is a single day).</li>
+              <li>Error bars for the IM3 single-draw results need the suite repeated over more seeds.</li>
+              <li>Paper edits: Conclusions "necessary" → "sufficient"; T1–T4 fixes; state ε ∈ (0, 1) and α± &gt; 0; state the common prior; cite Dahlin &amp; Jain (2020); state |Ω| = 500 drawn from 92 days; report the start-up extension separately.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="tooltip" id="tip" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var tip = document.getElementById("tip");
+  function fmt(v) { return Math.round(v).toLocaleString("en-US"); }
+  function showTip(lines, x, y) {
+    tip.textContent = "";
+    var v = document.createElement("div"); v.className = "tv"; v.textContent = lines[0]; tip.appendChild(v);
+    var k = document.createElement("div"); k.className = "tk"; k.textContent = lines[1]; tip.appendChild(k);
+    for (var i = 2; i < lines.length; i++) { var m = document.createElement("div"); m.className = "tm"; m.textContent = lines[i]; tip.appendChild(m); }
+    tip.hidden = false;
+    var r = tip.getBoundingClientRect();
+    var left = Math.min(x + 14, window.innerWidth - r.width - 8);
+    var top = y - r.height - 12; if (top < 8) top = y + 16;
+    tip.style.left = Math.max(8, left) + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function tickLabel(v) { return v === 0 ? "0" : (v >= 1000 ? (v / 1000) + "K" : String(v)); }
+
+  /* One ordinal-x series with 95% CI whiskers. cfg: levels, gap, lo, hi, base, ymax, step, W, H, xTitle, name, mark */
+  function drawSeries(host, cfg) {
+    /* Drawn at the host's real pixel width, so 11px text stays 11px on a phone. */
+    var W = Math.max(260, Math.round(host.getBoundingClientRect().width)), H = cfg.H;
+    var m = { l: 42, r: 10, t: 18, b: cfg.xTitle ? 42 : 26 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b, n = cfg.levels.length;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": cfg.aria });
+    function X(i) { return m.l + (i + 0.5) * pw / n; }
+    function Y(v) { return m.t + ph - (v / cfg.ymax) * ph; }
+    if (cfg.shadeTo != null) {
+      el("rect", { x: m.l, y: m.t, width: X(cfg.shadeTo) - m.l, height: ph, class: "band" }, svg);
+      if (cfg.shadeLabel.length * 6.7 < X(cfg.shadeTo) - m.l - 12) {
+        var st = el("text", { x: X(cfg.shadeTo) - 6, y: m.t + 13, "text-anchor": "end", "font-size": 11 }, svg); st.textContent = cfg.shadeLabel;
+      }
+    }
+    for (var v = 0; v <= cfg.ymax; v += cfg.step) {
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: v === 0 ? "axis" : "grid" }, svg);
+      var t = el("text", { x: m.l - 7, y: Y(v) + 4, "text-anchor": "end", "font-size": 11 }, svg); t.textContent = tickLabel(v);
+    }
+    if (cfg.mark != null) {
+      el("line", { x1: X(cfg.mark), x2: X(cfg.mark), y1: m.t, y2: m.t + ph, class: "marker" }, svg);
+      var mt = el("text", { x: X(cfg.mark) + 6, y: m.t + 13, "font-size": 11, class: "t-ink" }, svg); mt.textContent = cfg.markLabel;
+    }
+    var hover = el("line", { x1: 0, x2: 0, y1: m.t, y2: m.t + ph, class: "hover-line", visibility: "hidden" }, svg);
+    for (var i = 0; i < n; i++) {
+      el("line", { x1: X(i), x2: X(i), y1: Y(cfg.lo[i]), y2: Y(cfg.hi[i]), class: "ci" }, svg);
+      el("line", { x1: X(i) - 3, x2: X(i) + 3, y1: Y(cfg.lo[i]), y2: Y(cfg.lo[i]), class: "ci" }, svg);
+      el("line", { x1: X(i) - 3, x2: X(i) + 3, y1: Y(cfg.hi[i]), y2: Y(cfg.hi[i]), class: "ci" }, svg);
+    }
+    var d = "";
+    for (i = 0; i < n; i++) d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(cfg.gap[i]).toFixed(1);
+    el("path", { d: d, class: "line" }, svg);
+    for (i = 0; i < n; i++) {
+      el("circle", { cx: X(i), cy: Y(cfg.gap[i]), r: 4, class: "pt" + (i === cfg.base ? " base" : "") }, svg);
+      var xl = el("text", { x: X(i), y: m.t + ph + 17, "text-anchor": "middle", "font-size": 11 }, svg); xl.textContent = cfg.levels[i];
+    }
+    if (cfg.xTitle) { var xt = el("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, class: "t-ink" }, svg); xt.textContent = cfg.xTitle; }
+    for (i = 0; i < n; i++) {
+      (function (i) {
+        var lines = ["$" + fmt(cfg.gap[i]) + " /h", cfg.name + " = " + cfg.levels[i] + (i === cfg.base ? " (base)" : "") + (cfg.extra && cfg.extra[i] ? " " + cfg.extra[i] : ""),
+                     "95% CI [" + fmt(cfg.lo[i]) + ", " + fmt(cfg.hi[i]) + "]", "15/15 seeds improved"];
+        var hit = el("rect", { x: m.l + i * pw / n, y: m.t, width: pw / n, height: ph, class: "hit", tabindex: 0, "aria-label": lines.join(", ") }, svg);
+        function on(ev) {
+          hover.setAttribute("x1", X(i)); hover.setAttribute("x2", X(i)); hover.setAttribute("visibility", "visible");
+          var px, py;
+          if (ev && ev.clientX != null) { px = ev.clientX; py = ev.clientY; }
+          else { var b = hit.getBoundingClientRect(); px = b.left + b.width / 2; py = b.top + b.height * 0.3; }
+          showTip(lines, px, py);
+        }
+        function off() { hover.setAttribute("visibility", "hidden"); hideTip(); }
+        hit.addEventListener("pointermove", on); hit.addEventListener("pointerleave", off);
+        hit.addEventListener("focus", function () { on(null); }); hit.addEventListener("blur", off);
+      })(i);
+    }
+    host.appendChild(svg);
+  }
+  function fillTable(table, head, rows) {
+    var thead = document.createElement("thead"), tr = document.createElement("tr");
+    head.forEach(function (h, j) { var th = document.createElement("th"); th.textContent = h; if (j > 0) th.className = "n"; tr.appendChild(th); });
+    thead.appendChild(tr); table.appendChild(thead);
+    var tb = document.createElement("tbody");
+    rows.forEach(function (r) {
+      var tr2 = document.createElement("tr");
+      r.forEach(function (c, j) { var td = document.createElement(j === 0 ? "th" : "td"); td.textContent = c; if (j > 0) td.className = "n"; tr2.appendChild(td); });
+      tb.appendChild(tr2);
+    });
+    table.appendChild(tb);
+  }
+
+  /* W2: job 9883888, 15 seeds per level */
+  var W2 = { levels: ["0", "0.25", "0.4", "0.5", "1", "2", "4"],
+    gap: [1846.7, 2758.1, 2276.5, 2346.4, 5665.8, 8347.8, 9838.1],
+    lo: [1758.6, 2509.4, 2112.0, 2002.7, 3872.0, 5525.4, 7095.3],
+    hi: [1934.7, 3006.7, 2440.9, 2690.1, 7459.6, 11170.2, 12580.9] };
+  var w2host = document.querySelector("#chart-w2 .plot");
+  function drawW2() { w2host.textContent = ""; drawSeries(w2host, { levels: W2.levels, gap: W2.gap, lo: W2.lo, hi: W2.hi, base: 4, ymax: 14000, step: 2000, H: 270,
+    xTitle: "α⁺ / mc  (α⁻ = 0.4·mc)", name: "α⁺/mc", mark: 2, markLabel: "α⁺ = α⁻", shadeTo: 2, shadeLabel: "reversed: α⁺ < α⁻",
+    extra: ["", "", "(symmetric)", "", "", "", ""],
+    aria: "Line chart of CVaR welfare gain against the up-deviation price ratio. Gain is 2,277 dollars per hour at the symmetric point 0.4 and rises to 9,838 at 4." }); }
+  fillTable(document.querySelector("#chart-w2 table.data"), ["α⁺/mc", "Gain $/h", "95% CI low", "95% CI high"],
+    W2.levels.map(function (l, i) { return [l, fmt(W2.gap[i]), fmt(W2.lo[i]), fmt(W2.hi[i])]; }));
+
+  /* W7: job 9883888, 15 seeds per cell */
+  var W7 = [
+    { name: "p_stress", title: "Stress-regime probability", levels: ["0.02", "0.06", "0.12", "0.22", "0.35"], base: 2,
+      gap: [2284.8, 2816.8, 5665.8, 9694.4, 10134.0], lo: [2041.4, 2276.2, 3872.0, 7793.5, 8015.8], hi: [2528.2, 3357.5, 7459.6, 11595.3, 12252.1] },
+    { name: "stress_shift", title: "Stress depth (shift)", levels: ["−0.5", "−1.2", "−1.9", "−2.8", "−3.6"], base: 2,
+      gap: [3173.2, 3495.9, 5665.8, 7577.1, 8869.5], lo: [2370.4, 2468.3, 3872.0, 5236.9, 6523.7], hi: [3976.0, 4523.5, 7459.6, 9917.2, 11215.4] },
+    { name: "rho_wind", title: "Wind-farm correlation", levels: ["0.1", "0.4", "0.7", "0.9", "0.98"], base: null,
+      gap: [2602.7, 3232.3, 4967.5, 6098.0, 6383.6], lo: [2375.3, 2245.3, 3167.7, 4211.6, 4354.8], hi: [2830.0, 4219.2, 6767.3, 7984.4, 8412.4] },
+    { name: "common_mode_prob", title: "Common-mode outage probability", levels: ["0", "0.1", "0.3", "0.5", "0.7"], base: 2,
+      gap: [2393.3, 2692.6, 5665.8, 10989.3, 13447.7], lo: [2098.4, 2268.7, 3872.0, 8247.3, 10991.3], hi: [2688.1, 3116.4, 7459.6, 13731.3, 15904.0] }
+  ];
+  var w7host = document.querySelector("#chart-w7 .plot");
+  var rows7 = [], holders7 = [];
+  W7.forEach(function (s) {
+    var cell = document.createElement("div"); cell.className = "sm-cell";
+    var h = document.createElement("div"); h.className = "chart-title"; h.textContent = s.title; cell.appendChild(h);
+    var sub = document.createElement("div"); sub.className = "chart-sub"; sub.textContent = s.name + (s.base == null ? " (base 0.80 is not a sweep level)" : "") + ", lighter → heavier tail"; cell.appendChild(sub);
+    var holder = document.createElement("div"); cell.appendChild(holder); holders7.push(holder);
+    w7host.appendChild(cell);
+    s.levels.forEach(function (l, i) { rows7.push([s.name + " = " + l + (i === s.base ? " (base)" : ""), fmt(s.gap[i]), fmt(s.lo[i]), fmt(s.hi[i])]); });
+  });
+  function drawW7() {
+    W7.forEach(function (s, k) {
+      holders7[k].textContent = "";
+      drawSeries(holders7[k], { levels: s.levels, gap: s.gap, lo: s.lo, hi: s.hi, base: s.base, ymax: 16000, step: 4000, H: 200,
+        name: s.name, aria: "Gain rises from " + fmt(s.gap[0]) + " to " + fmt(s.gap[s.gap.length - 1]) + " dollars per hour as " + s.title.toLowerCase() + " increases." });
+    });
+  }
+  var lastW = -1, resizeTimer = null;
+  function renderAll() {
+    var w = Math.round(document.querySelector("main").getBoundingClientRect().width);
+    if (w === lastW) return;
+    lastW = w; hideTip(); drawW2(); drawW7();
+  }
+  renderAll();
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderAll, 150); });
+  fillTable(document.querySelector("#chart-w7 table.data"), ["Driver level", "Gain $/h", "95% CI low", "95% CI high"], rows7);
+
+  /* I3: job 9862318 */
+  var I3 = [
+    ["Energy only", 0, 0, 50809, 0, 23689, 14], ["Tail certificate", 2, 2, 10731, 78.9, 1756, 13], ["Tilt", 2, 2, 12658, 75.1, 12223, 13],
+    ["RT-price swap", 2, 2, 9453, 81.4, 3.6, 0], ["RT-price options", 5, 4, 9453, 81.4, 3.6, 0], ["ISO ladder", 7, 7, 499, 99.0, 0.4, 0],
+    ["ISO options", 7, 7, 0, 100, 0, 0], ["Load index", 8, 7, 0, 100, 0, 0], ["Technology PRS", 5, 5, 0, 100, 0, 0],
+    ["Weather index", 22, 18, 0, 100, 0, 0], ["Exchange (all)", 33, 27, 0, 100, 0, 0], ["Complete (AD)", 501, 500, 0, 100, 0, 0]
+  ];
+  var body = document.getElementById("i3-body");
+  I3.forEach(function (r) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("th"); th.textContent = r[0]; tr.appendChild(th);
+    [r[1], r[2], r[3]].forEach(function (v) { var td = document.createElement("td"); td.className = "n"; td.textContent = fmt(v); tr.appendChild(td); });
+    var tdb = document.createElement("td"); var wrap = document.createElement("div"); wrap.className = "bar-cell";
+    var track = document.createElement("div"); track.className = "bar-track";
+    if (r[4] > 0) { var bar = document.createElement("div"); bar.className = "bar"; bar.style.width = r[4] + "%"; track.appendChild(bar); }
+    var lab = document.createElement("span"); lab.className = "mono"; lab.textContent = r[4].toFixed(1) + "%";
+    wrap.appendChild(track); wrap.appendChild(lab); tdb.appendChild(wrap); tr.appendChild(tdb);
+    var tdu = document.createElement("td"); tdu.className = "n"; tdu.textContent = r[5] < 10 && r[5] > 0 ? r[5].toFixed(1) : fmt(r[5]); tr.appendChild(tdu);
+    var tdr = document.createElement("td"); tdr.className = "n"; tdr.textContent = String(r[6]); tr.appendChild(tdr);
+    body.appendChild(tr);
+  });
+})();
+</script>

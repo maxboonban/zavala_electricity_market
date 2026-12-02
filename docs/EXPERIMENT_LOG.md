@@ -5,6 +5,224 @@ cite directly in the paper. Newest entries first.
 
 ---
 
+## 2026-12-02 — Job 9883888: the W-suite headline at n=30, run alone after the licence incident
+
+Job **9883888**, `STAGES=main sbatch slurm_tail.sh`, node1819. It ran
+2026-12-01 17:58:19 → 2026-12-02 02:35:27 (31,003.6 s), with no other Gurobi
+job running.
+
+**Validity**
+- JSON status `complete`: **765 instances attempted, 0 failed**.
+- No `[skip]` lines and no licence recovery or abort in the job output.
+- Provenance: commit `3934583`, reported DIRTY on OSCAR. The per-seed
+  reproduction below shows no model change.
+- Preflight PASS: d_rho_RA = 1.522e-06, attributed to the T10 day-ahead cap,
+  as in every run since `78fc39b`.
+- `.err` carries cvxpy's "Solution may be inaccurate" warning from
+  `tail_model.py:107`, so at least one solve was accepted as
+  `optimal_inaccurate`. Python prints a warning once per location, so the
+  count is unknown; the rung used per solve is not stored in the JSON.
+
+**Reproducibility against job 9283898**
+- W1 per-seed results on the 29 seeds the two runs share: 493 numbers,
+  **max relative difference 0**.
+- Seed 2037, which 9283898 lost to `user_limit`, now solves, so **n = 30**.
+- Every sweep cell that was complete in 9283898 is identical here. Cells that
+  had lost seeds now have all 15. That moves the shared base cell
+  (adequacy 1.12, VOLL 1000, α⁺/mc 1, p_stress 0.12, …) from 5,591.5 (n=14) to
+  **5,665.8 (n=15)**.
+- **Correction to the 2026-11-19 entry:** the W7 `rho_wind = 0.98` cell had
+  **n = 4 of 15** in 9283898, not n = 19. It now has 15/15.
+
+All sweep cells (W2–W7) have n = 15, and **every seed improves at every
+level** (`frac_positive = 1.0` in all 38 cells).
+
+### W0 — structural ceiling (30 seeds)
+- max |ΔCVaR₀.₉₅[unserved]| = 1.02e-10 MW on a 236.14 MW base (rel
+  4.3e-13): unserved energy is policy-invariant.
+- 76.4% of tail cost is unreachable (unserved × VOLL). Reachable tail cost is
+  56,309 of 243,093 $, so a gap quoted as X% of tail cost is **4.24×** that
+  as a share of reachable cost.
+
+### W1 — paired headline (n = 30, ε = 0.3, β = 0.95)
+
+| risk-aware vs … | risk-neutral stochastic | deterministic |
+|---|---|---|
+| CVaR welfare gain, $ | **+6,147 [4,939, 7,356]**, p = 2.7e-11 | +8,431 [7,099, 9,763] |
+| % of tail cost | +2.45 [2.08, 2.81] | +3.22 [2.84, 3.60] |
+| % of reachable cost | **+10.48 [8.89, 12.06]** | — |
+| % of "total welfare" (code name; the denominator is the baseline's CVaR welfare) | +0.80 [0.64, 0.97] | +1.10 [0.92, 1.29] |
+| $/MWh served | +6.16 [4.95, 7.37] | +8.45 [7.11, 9.79] |
+| expected-welfare change | −1,307 [−1,563, −1,051] | +248 [−31, +527] (n.s.) |
+| seeds improved | 30/30, Wilcoxon p = 1.9e-9 | 30/30 |
+
+Every $1 of expected welfare given up buys $4.70 of CVaR welfare
+(6,147 / 1,307).
+
+**Prices, mean over the 30 seeds (range):**
+- day-ahead p₀ is **$136.89/MWh** (113.0–169.5) risk-neutral and
+  **$285.05/MWh** (206.7–341.0) risk-aware;
+- under risk-aware clearing, E_ρ[Π] = $126.43 and E_ρ̃[Π] = $285.37;
+- |p₀ − E_ρ̃[Π]| has mean $0.31 and max $1.06 (consistency holds under the
+  tilted measure, not the raw one);
+- all 500 scenarios are priced in every seed (ε < 1).
+
+**Scenario diagnostics, mean over the 30 seeds:**
+- corr(demand, renewable) −0.77;
+- net-load p95/p50 1.67 and p99/p50 1.81;
+- renewable CF 5th percentile 0.031;
+- P(physical shortfall) 8.0%; expected shortfall 13.1 MW.
+
+### W2 — asymmetry sweep, now with the symmetric control (15 seeds per level)
+
+| α⁺/mc | 0 | 0.25 | **0.4 (α⁺ = α⁻)** | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|---|
+| gap $ | 1,847 | 2,758 | **2,277** | 2,346 | 5,666 | 8,348 | 9,838 |
+| 95% CI | [1,759, 1,935] | [2,509, 3,007] | [2,112, 2,441] | [2,003, 2,690] | [3,872, 7,460] | [5,525, 11,170] | [7,095, 12,581] |
+| % reachable | 5.50 | 6.65 | 5.01 | 4.90 | 9.81 | 13.40 | 15.16 |
+
+- **At the exact symmetric point the gain is 2,277 $, 15/15 seeds.** That is
+  the CVaR re-positioning of the day-ahead quantile with no price asymmetry
+  at all.
+- From 0.4 upward the gain rises monotonically to 9,838.
+- If the re-positioning component is read as constant in α⁺, then at the
+  base (α⁺/mc = 1) 40% of the gain (2,277) needs no asymmetry and 60%
+  (3,389) is the asymmetry channel. At α⁺/mc = 4 the split is 23% / 77%.
+  That reading is an assumption, not a measured decomposition.
+- Below 0.4 the asymmetry is *reversed* (α⁺ < α⁻) and the gain is not
+  monotone: 1,847 at 0, 2,758 at 0.25. Level 0 is not a null (2026-12-01
+  item 2).
+
+### W3 — adequacy (15 seeds)
+- gap $ is 9,020 / 9,366 / 8,474 / 5,666 / 3,750 / 3,103 at adequacy 0.95 /
+  1.0 / 1.05 / 1.12 / 1.2 / 1.3.
+- It peaks near 1.0 and decays as capacity becomes abundant. Only that
+  right-hand claim is made (2026-12-01 item 3).
+
+### W4 — VOLL (15 seeds)
+- $/MWh is 14.93 / 8.36 / 5.67 / 6.06 / 11.09 at VOLL 200 / 500 / 1000 /
+  2000 / 5000.
+- The curve is U-shaped, not flat. The gain is positive at every VOLL and
+  largest at the lowest, so the result is not a high-VOLL artefact. The
+  "flat in VOLL" wording must still go.
+- % of tail cost falls with VOLL (12.8% → 1.4%) because VOLL inflates the
+  unreachable denominator.
+
+### W5 — decomposition of the tail loss (30 seeds)
+Risk-aware minus risk-neutral: tail loss **−6,246**. The components:
+
+| component | change ($) |
+|---|---|
+| energy | −1,104 |
+| dev_up | **−5,730** |
+| dev_dn | +1,256 |
+| load_dev | −1,659 |
+| −value | +990 |
+
+- The gain is mostly cheaper upward adjustment in the tail.
+- Components condition on each policy's own β-tail.
+- `unserved_cost` −4,348 is printed as a conditioning diagnostic, and
+  invariance is measured in the same run.
+
+### W6 — frontier (15 seeds)
+
+| ε | dE | dCVaR | p₀ $/MWh | dCVaR / (−dE) |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 138.39 | — |
+| 0.1 | −89 | +1,591 | 187.59 | 17.8 |
+| 0.2 | −422 | +3,474 | 235.74 | 8.2 |
+| 0.3 | −1,166 | +5,666 | 280.29 | 4.9 |
+| 0.5 | −4,126 | +10,143 | 370.23 | 2.5 |
+| 0.7 | −7,028 | +12,213 | 465.35 | 1.7 |
+| 0.9 | −8,536 | +12,642 | 551.22 | 1.5 |
+
+The frontier is concave: each step in ε buys less tail welfare per dollar of
+expected welfare. p₀ rises 4× from ε = 0 to 0.9. ε = 1 is excluded (T11).
+
+### W7 — tail-heaviness, four independent drivers (15 seeds per cell)
+
+| driver | levels | gap $ | Spearman (gap / reach%) | growth |
+|---|---|---|---|---|
+| p_stress | 0.02 → 0.35 | 2,285 → 10,134 | **+1.0** / +0.8 | 4.4× |
+| stress_shift | −0.5 → −3.6 | 3,173 → 8,870 | **+1.0** / +0.9 | 2.8× |
+| rho_wind | 0.1 → 0.98 | 2,603 → 6,384 | **+1.0** / +0.9 | 2.5× |
+| common_mode_prob | 0 → 0.7 | 2,393 → 13,448 | **+1.0** / +0.9 | 5.6× |
+
+The `rho_wind` row is now clean. In 9283898 its Spearman was +0.7 / +0.6,
+with a 0.98 cell at n=4. Here it is monotone like the other three.
+
+### What changes in the paper
+- Quote W1 at **n = 30** from this job. It supersedes the 9283898 n = 29
+  numbers, which it reproduces.
+- W7 may now quote all four drivers.
+- W2 should show the symmetric control and say what it does and does not
+  separate.
+- `figures/tail/*` were regenerated by this job from this JSON.
+- The W-suite results set (main, β = 0.99, start-up extension) is now
+  complete: main from this job, β = 0.99 and rampext from 9862345.
+
+### Audit while writing the evidence page (no new runs)
+
+All experiments, assumptions and prices are collected in
+**`docs/risk_aware_clearing_evidence.html`**, published as a private Artifact
+(https://claude.ai/artifact/HeNvtdkK23jaA9hnx2nTxi).
+Writing it meant re-reading the instance builders. That turned up the
+following.
+
+**1. E4 defect: the test instance re-selects its renewable buses.**
+- `im3_data.build_instance` ranks solar and wind buses by mean output at
+  *its own* drawn hours, and `exp_E4` builds train and test separately. So
+  the training commitment of renewable agent j is scored against whichever
+  bus is column j in the test instance.
+- Reproduced without pandas (`csv` + numpy 2.0.2, same `default_rng`
+  calls). The reimplementation recovers the headline instance's logged bus
+  lists exactly.
+- Over the 30 day-disjoint replications, **the selected bus set differs in
+  25/30 and the agent-to-bus order differs in 30/30**. Example, rep 1: the
+  wind sets differ by `bus_530021` vs `bus_701721`.
+- Thermal buses and the pinned load scale are identical in both halves. The
+  log line "the two instances describe the same physical system" holds for
+  those only.
+- The error enters only through renewable deviation charges, α ≤ 0.151
+  $/MWh against the load's 100. It is small next to the reported
+  differences, but it is a defect.
+- **Fix:** build the test instance with the training run's bus lists, then
+  re-run E4 (about 1 h). Until then quote E4 with this caveat.
+
+**2. Winter 18:00 has no solar.** Solar output is exactly 0 MW at every
+drawn winter-18:00 hour. The six "solar" agents in the winter-h18 E1/E2 run
+and in I8 are therefore zero-capacity columns: an arbitrary tie-break among
+all-zero buses. The run's meta lists `bus_100011`, `bus_100221`,
+`bus_100251`, `bus_100331`, `bus_100351` and `bus_100931`.
+
+**3. Correction to the 2026-11-18 E5 write-up.**
+- That entry says the unpaired bar is "~18× the ε=0.1 effect". It is not.
+- `exp_E5`'s "unpaired ±" is 1.96·sd/√30 of each method's own mean:
+  ±113,483 (ε=0.1) and ±113,778 (risk-neutral), against an effect of
+  31,643. That is **3.6×** each.
+- The claim that stands: the effect is smaller than either method's own
+  unpaired bar, while the paired bar (±4,765) is 0.15× the effect.
+
+**4. Tail-suite details that bound the claims.** Nothing here changes a
+number.
+- Policies are scored **in-sample**, on the same 500 scenarios they were
+  planned on. The only true holdout in the project is IM3's E4.
+- W7's `p_stress` and `common_mode_prob` sweeps change the number of RNG
+  calls, so marginal costs are redrawn between levels. The other sweeps keep
+  common random numbers.
+- At `rho_wind = 0.98` the copula's residual variance floors at zero, so the
+  wind marginal departs from its target Beta.
+- The base `rho_wind = 0.80` is not one of W7's sweep levels.
+- Scenario probabilities are Dirichlet(3, …, 3), near-uniform but not equal.
+
+**5. Two descriptions to keep straight.**
+- IM3's "renewable share 15.1%" is a share of available *capacity*:
+  6,510 / (6,510 + 36,733).
+- The W-suite's `renewable_penetration = 0.45` is a sizing target at calm
+  capacity factors; the realised share is not recorded.
+
+---
+
 ## 2026-12-01 (night, results) — What jobs 9862318, 9862348 and the valid stages of 9862345 show
 
 Which outputs are valid, and why the tail headline is not, is in the next
