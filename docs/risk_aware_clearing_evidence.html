@@ -178,6 +178,8 @@ ul.findings li b { display: block; margin-bottom: 3px; font-size: 15px; color: v
 details.defs > summary { cursor: pointer; color: var(--accent); font-size: 13px; width: fit-content; }
 details.defs[open] > summary { margin-bottom: 10px; }
 details.defs > .eq { margin-bottom: 10px; }
+ol.steps { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 8px; max-width: 80ch; font-size: 14px; color: var(--ink-2); }
+ol.steps b { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 
@@ -475,8 +477,10 @@ p₀ = λ (day-ahead)    p_ω = ν_ω / ρ̃_ω (real-time)    q_ω = ρ̃_ω (A
           <h3>Assumptions and prices</h3>
           <dl class="facts">
             <div><dt>Data</dt><dd>IM3 GO-WEST nodal files in <code>dataset/IM-3-GO-WEST</code>. Hourly load, solar and wind output for 125 buses (8,760 rows, treated as a non-leap year; the files do not state the year) and 280 thermal units with bus, fuel, capacity and heat rate. Solar and wind files are MW output, used directly as available capacity.</dd></div>
-            <div><dt>Scenario</dt><dd>One calendar day's values at the delivery hour (18:00 is row 18 of each day). Across scenarios the 12 selected renewable buses and the system load vary. Thermal capacity (no outages) and all prices are constant.</dd></div>
-            <div><dt>Day pools</dt><dd>Summer is June–August, 92 days. Winter is January–February plus December of the same data year, 90 days. S days are drawn with replacement (seed 2025) at equal probability 1/S.</dd></div>
+            <div><dt>Scenario</dt><dd>One calendar day's values at the delivery hour (18:00 is row 18 of each day): system load and the output of the 6 solar and 6 wind buses, 13 numbers in all. Thermal capacity (no outages) and all prices are the same in every scenario.</dd></div>
+            <div><dt>Data points</dt><dd>The files hold one year, so each season-hour has one observation per day: 92 in summer (June–August), 90 in winter (December plus January–February of the same year). The true distribution is continuous; these 92 points are everything the data say about it.</dd></div>
+            <div><dt>The 500 scenarios</dt><dd>S = 500 days are drawn from the 92 with replacement (seed 2025), each with probability 1/500. That is a bootstrap: 92 distinct days, each repeated 1–10 times (mean 5.4), which amounts to the empirical distribution with random weights. It adds no information and creates ties. Using the 92 days directly at 1/92 each would be cleaner.</dd></div>
+            <div><dt>Why summer 18:00</dt><dd>It was the code's default, not chosen by analysis. Checked afterwards: summer is the peak season, and 18:00 is the summer hour with the highest mean net load (load − solar − wind = 102 GW), just as solar falls from 9.7 to 3.9 GW. The other three season-hours run as robustness.</dd></div>
             <div><dt>Fleet</dt><dd>The top 6 solar and top 6 wind buses by mean output at the drawn hours (mean 6,510 MW available, 15.1% of available capacity). The 6 largest thermal buses, 36,733 MW, each aggregated with summed capacity and capacity-weighted cost, and labelled by its largest unit's fuel. 18 generators and one load make 19 agents, on a copper plate.</dd></div>
             <div><dt>Load level</dt><dd>The WECC load shape is kept and its level scaled so that firm thermal = 1.15 × the drawn peak: ×0.2363 at summer 18:00 (peak 31,942 MW, mean 26,818 MW). Each season-hour is scaled separately: 0.3193 at summer 08:00, 0.3259 at winter 18:00, 0.3274 at winter 08:00.</dd></div>
             <div><dt>Marginal cost</dt><dd>Heat rate × fuel price + VOM. Fuel: gas $3.00, coal $2.30, nuclear $0.65 per MMBtu (declared 2023-style parameters, not data). VOM: $2.00, $4.50, $2.40 per MWh. Heat rates are floored at 6.40, 8.80 and 10.40 MMBtu/MWh, and 270 of 280 units sit at the floor. Unit costs come out at gas $21.20, coal $24.74–26.27 and nuclear $9.16. Renewables pay VOM only (solar $0.50, wind $1.50) plus a 0.001-per-agent tie-break. Curtailment is free.</dd></div>
@@ -668,6 +672,37 @@ instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = a
           <p class="small">Agents are the 19 IM3 participants: 6 solar, 6 wind and 6 thermal buses, and the load. Four thermal buses have a constant loss and need no insurance. I0 checks (job 9862318): Eq. (110) holds to 3.7e-9; E<sub>ρ̃</sub>[ℓ*] = ρ<sub>RA</sub>[ℓ*] to 1.5e-8; Σρ̃ = 1; complete insurance gives Δ = −5.7e-6 and U = 5.1e-5 $/h; the 15 per-agent swaps give Δ = 2.3e-7; the Proposition E closed form matches the LP on 49/49 contract sets.</p>
         </details>
 
+        <details class="defs">
+          <summary>How the suite is implemented</summary>
+          <ol class="steps">
+            <li><b>Clear once.</b> Solve the risk-aware planner on the E1 instance (ε = 0.3, β = 0.95, δ = 0.1) and keep its schedule and prices p₀, Π(ω), γ(ω). Everything is measured at that schedule; I6, I8 and I9 also re-clear other instances.</li>
+            <li><b>Agents' losses.</b> For each of the 19 agents, L<sub>k</sub>(ω) = −u<sub>k</sub>(ω), the paper's Eq. (3)/(4) at the cleared quantities and prices. A generator earns (p₀ − c)·a + (Π(ω) − c)·(X(ω) − a) − α·|X(ω) − a|. The load gets (v − p₀)·a + (v − Π(ω))·(X(ω) − a) − α·|X(ω) − a|. Payments cancel, so Σ<sub>k</sub> L<sub>k</sub> = ℓ* (checked to 3.7e-9).</li>
+            <li><b>Preferences.</b> Every agent uses the planner's ρ = (1 − ε)E + ε·CVaR<sub>β</sub> and the same scenario probabilities.</li>
+            <li><b>Contracts.</b> A contract is a payoff column over the 500 scenarios; a contract set is a matrix A, priced at π = Aᵀρ̃, so the bond (paying 1 everywhere) costs 1. The library holds 65 distinct payoffs; constant or duplicate payoffs are merged.</li>
+            <li><b>Δ(A), one LP.</b> Choose a portfolio θ<sub>k</sub> for every agent, with Σ<sub>k</sub> θ<sub>k</sub> = 0 so every long position has a short, to minimise Σ<sub>k</sub> ρ(L<sub>k</sub> − Aθ<sub>k</sub>). CVaR is in Rockafellar–Uryasev form: one threshold and 500 shortfall variables per agent. Premiums cancel under clearing, so Δ does not depend on prices. Each agent's term is re-evaluated with an exact CVaR, then ρ(ℓ*) is subtracted.</li>
+            <li><b>U(A), 19 more LPs.</b> Each agent best-responds at the posted prices. It picks its own day-ahead quantity (≥ 0), real-time output within capacity and a portfolio in A, to maximise (1 − ε)E[u + Aθ] − πᵀθ − ε·CVaR<sub>β</sub>[−(u + Aθ)]. Regret is that best value minus the agent's value at the planner's schedule with its Δ-optimal portfolio, and U = Σ regret. An agent "has regret" when it exceeds 1e-7·|ρ(ℓ*)|, about $2.4/h.</li>
+            <li><b>Tails and alignment.</b> T⁺, T⁰ and T⁻ come from ℓ* alone. Probability is filled from the largest loss down until it reaches 1 − β; scenarios tied at the cut that share the last mass form T⁰. On IM3 the sizes are 20, 10 and 470. An agent is aligned when its insured loss ranks every T⁺ scenario at or above every T⁻ scenario. The violation graph links each tail/non-tail pair that some agent mis-orders. Its minimum vertex cover (König, via maximum matching) bounds how many scenario contracts any working subset needs.</li>
+            <li><b>Numerics.</b> Gurobi through cvxpy: barrier at 1e-10 with crossover off, then barrier at 1e-8 with crossover, then Gurobi defaults. Positions are capped so no contract pays more than 10·max|ℓ*| in any scenario. At π = Aᵀρ̃ some portfolio directions are exactly flat, and the cap keeps the LP bounded. Δ ≥ 0 always, so a zero found under the cap is a true zero.</li>
+          </ol>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Experiment</th><th>What is computed</th></tr></thead>
+              <tbody>
+                <tr><th>I0</th><td>Validation gates (Eq. 110, dual consistency, Σρ̃ = 1, day-ahead ≥ 0); Δ and U for complete insurance, for the 15 per-agent swaps, and for energy only.</td></tr>
+                <tr><th>I1</th><td>Bond plus scenario contracts on the first m scenarios of an ordering (tail-first, König-cover-first, non-tail-first, 8 random orders); Δ and U against m.</td></tr>
+                <tr><th>I2</th><td>Alignment margins c<sub>k</sub>, the violation graph and König cover, and the Proposition E closed form against the LP on every I1 subset.</td></tr>
+                <tr><th>I3</th><td>Δ, U, payoff rank and regret count for each named contract set.</td></tr>
+                <tr><th>I4</th><td>Greedy design. Starting from the bond, repeatedly add the market contract that lowers Δ most. There are 50 candidates; per-agent swaps and scenario contracts are excluded.</td></tr>
+                <tr><th>I5</th><td>Misalignment and regret, summed by technology, for each set.</td></tr>
+                <tr><th>I6</th><td>Re-clear at ε = 0.1–0.9 (β = 0.95) and at β = 0.90 and 0.99 (ε = 0.3), then recompute.</td></tr>
+                <tr><th>I7</th><td>Drop the clearing constraint so the ISO holds the net position. Compute each agent's best portfolio, then the ISO's residual risk.</td></tr>
+                <tr><th>I8</th><td>The same measurements on the four season-hour instances.</td></tr>
+                <tr><th>I9</th><td>Score both clearing rules' allocations with W<sub>A</sub>(x) = −min over clearing θ of Σ<sub>k</sub> ρ[L<sub>k</sub><sup>x</sup> − Aθ<sub>k</sub>], for agents with ε = 0.1, 0.3, 0.5 and 0.9. Each rule's contracts reference its own prices and tail.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
         <div class="sub">
           <h3><span class="id">I3</span>Evidence: each contract set</h3>
           <div class="tbl-wrap">
@@ -784,6 +819,7 @@ instruments A priced at π = Aᵀρ̃;  ρ = (1−ε)E + ε·CVaR_β;  Lₖ* = a
           <div class="sub">
             <h4>Still open</h4>
             <ul class="tight">
+              <li>IM3 scenarios: replace the 500 bootstrap draws with the 92 days at equal weight, or a fitted continuous model as a robustness check. Then re-run E1–E6 and I0–I9.</li>
               <li>E4: pin the training run's renewable bus lists in the test instance, then re-run E4 (about one hour).</li>
               <li>I4: store the Δ-optimal portfolios and report swap position sizes.</li>
               <li>I1 at the level of the 92 distinct days, so security counts are in days, not copies; name the T⁺ tail days (T⁰ is a single day).</li>

@@ -5,6 +5,70 @@ cite directly in the paper. Newest entries first.
 
 ---
 
+## 2026-12-02 (later) — How the IM3 scenarios are built, why summer 18:00, and what follows
+
+No new runs. These are answers to the author's questions, checked against the
+code and data.
+
+### What an IM3 scenario is, and how many data points exist
+- `dataset/IM-3-GO-WEST` holds one year of hourly values: 8,760 rows for
+  each of 125 buses (load, solar, wind) and 280 static thermal units. There
+  are no timestamps; the code treats the rows as a non-leap year.
+- A scenario is one calendar day's values at the delivery hour: system load
+  plus the 6 solar and 6 wind bus outputs, 13 numbers. Thermal capacity and
+  all prices are identical in every scenario.
+- A season-hour therefore has **one observation per day: 92 in summer, 90
+  in winter.** The true distribution is continuous; those points are all the
+  data say about it.
+- `_scenario_hours` draws S days from the pool, **with replacement whenever
+  the pool is smaller than S** (`replace = pool.size < n_scenarios`). At
+  S = 500 that is a bootstrap: 92 distinct days with multiplicities 1–10,
+  mean 5.43.
+  - This is the empirical distribution with multinomial random weights. It
+    adds no information and creates exact ties; the I0 tie set T⁰ is one day
+    drawn 10 times.
+  - S = 500 was carried over from the synthetic suites. Drawing with
+    replacement was never a deliberate modelling choice.
+- **Recommendation (author's decision):**
+  - Headline: use the 92 days directly at probability 1/92 each, i.e.
+    sample-average approximation on the data we have.
+  - Robustness: fit a continuous model and sample from it (e.g. a Gaussian
+    copula with fitted marginals, as the W-suite does), or widen the
+    window (17:00–19:00, or May–September).
+  - Either way, E1–E6 and I0–I9 must be re-run.
+
+### Why summer 18:00
+- **No documented rationale.** 18:00 is the default of `--hour-of-day` in
+  `run_im3_experiments.py`, and `slurm_im3.sh` sets `--season summer`.
+- Checked against the data now: unscaled system totals by hour, mean over
+  the season's days (numpy reproduction, no pandas).
+
+| hour | summer load GW | summer solar GW | summer wind GW | **summer net load GW** | winter net load GW |
+|---|---|---|---|---|---|
+| 16:00 | 114.4 | 13.04 | 7.02 | 94.3 | 69.5 |
+| 17:00 | **115.3** | 9.71 | 7.53 | 98.1 | 77.4 |
+| 18:00 | 113.9 | 3.85 | 7.79 | **102.2** | 83.4 |
+| 19:00 | 110.2 | 0.57 | 8.08 | 101.5 | **84.0** |
+| 20:00 | 106.3 | 0.00 | 8.42 | 97.9 | 82.7 |
+
+- In summer, mean load peaks at 17:00 and **mean net load
+  (load − solar − wind) peaks at 18:00**, just as solar collapses.
+- In winter both load and net load peak at 19:00.
+- The annual peak load is in August at 16:00 (140.8 GW, unscaled).
+- So summer 18:00 is defensible after the fact as the peak-season net-load
+  peak. It was not chosen by this analysis.
+- The choice does not create scarcity: the load is rescaled to a 15% margin
+  over the drawn peak, so the instance is never short at any hour.
+- Summer 18:00 is the most favourable of the four season-hours (E1 robustness
+  table), so quote the range.
+
+### Incomplete-markets implementation
+Written out step by step in the evidence page, under "How the suite is
+implemented" (`docs/risk_aware_clearing_evidence.html`). Every statement there
+was checked against `incomplete_markets.py` and `run_incomplete_experiments.py`.
+
+---
+
 ## 2026-12-02 — Job 9883888: the W-suite headline at n=30, run alone after the licence incident
 
 Job **9883888**, `STAGES=main sbatch slurm_tail.sh`, node1819. It ran
